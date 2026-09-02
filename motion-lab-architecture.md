@@ -1,0 +1,31 @@
+# motion-lab 아키텍처
+
+> **통합 스냅샷**: 전체 아키텍처를 한 파일에서 보는 스냅샷입니다. 세분화 원본은 [architecture-index](architecture-index)를 참조하세요.
+
+## 기술 스택
+Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Quaternius UAL(CC0 외부 애니메이션). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
+
+## 멀티 레포 구조
+`blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-3d-motion/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)
+
+## AnimationTree 블렌드 구조
+스탠스별 `BlendSpace1D`(`Loco_*`) → `Transition`(Stance) → `OneShot`(Action) 구조. 단발/유지 동작 전부를 OneShot 하나로 처리하고, 재생 대상은 GDScript 인자로 결정한다(ADR-001). 자세히: [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)
+
+## 캐릭터 동작 상태 관리
+별도 상태 머신 클래스 없이 `_action`/`_action_kind`/`_action_hold`/`_action_lock`/`_action_sticky`/`_action_next` 플래그 조합으로 표현한다. 자세히: [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)
+
+## 오르기 판정 지오메트리
+사전 배치 마커 없이 4단계 레이캐스트(벽 감지→높이→두께→분기)로 mantle/vault를 판정한다. 자세히: [motion-lab-arch-climbing-system](motion-lab-arch-climbing-system)
+
+## 구역 메타데이터 시스템
+`Area3D` + `zone` 메타데이터(Dictionary) + 중앙 `match` 분기로 17개 구역을 처리한다. 자세히: [motion-lab-arch-zone-system](motion-lab-arch-zone-system)
+
+## 헤드리스 테스트 하네스
+`SceneTree` 스크립트 모드의 골든패스 통합 테스트. 스켈레톤 포즈 실측으로 "실제로 움직이는가"까지 검증한다. 자세히: [motion-lab-arch-test-harness](motion-lab-arch-test-harness)
+
+## ADR
+| # | 제목 | 상태 |
+|---|------|------|
+| 001 | [단발/유지 동작을 상태 노드 나열 대신 단일 OneShot으로 처리](motion-lab-adr-001-single-oneshot-action-node) | Accepted |
+
+전체 목록: [adr-index](adr-index)

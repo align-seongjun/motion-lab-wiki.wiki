@@ -1,0 +1,19 @@
+# Blender-Godot 익스포트 파이프라인
+
+## 개요
+Blender가 원본(source of truth)이고, Godot 쪽 `.glb`는 항상 Blender에서 재생성 가능한 파생물이다.
+
+## 기능 요구사항
+
+### FR-ML-020: glTF 익스포트
+- **우선순위**: P0
+- **설명**: `blender/characters/*.blend`, `blender/animations/*.blend`를 glTF Binary(`.glb`)로 내보내 `godot-test/assets/characters/`, `godot-test/assets/animations/`에 반영한다.
+- **수용 기준**: 내보낸 `.glb`를 Godot이 재임포트해도 스켈레톤 계층·애니메이션 이름이 그대로 유지된다.
+
+### FR-ML-021: 소스-파생물 추적 분리
+- **우선순위**: P1
+- **설명**: `.blend`(원본)는 `blender/` 저장소가, `.glb`(파생물)는 `godot-test/` 저장소가 각각 독립적으로 git 추적한다(레포가 물리적으로 분리되어 있음, [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)).
+- **수용 기준**: `.blend`를 수정해도 `godot-test/` 쪽 `.glb`가 자동으로 갱신되지 않는다는 것, 즉 재익스포트가 수동 단계임을 문서로 명시한다.
+
+## 제약사항
+- 현재 익스포트는 수동 절차다. 자동화(빌드 스크립트 등)는 필요성이 확인되기 전까지 도입하지 않는다.

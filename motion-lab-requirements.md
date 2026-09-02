@@ -1,0 +1,71 @@
+# motion-lab 요구사항 명세
+
+> **통합 스냅샷**: 전체 요구사항을 한 파일에서 보는 스냅샷입니다. 세분화 원본은 [requirements-index](requirements-index)를 참조하세요.
+
+## 전체 개요
+motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임을 위한 캐릭터·애니메이션 기초 에셋을 준비·검증하는 프로젝트다. `blender/`(에셋 제작, source of truth)와 `godot-test/`(Godot 검증 플레이그라운드) 두 트랙으로 구성된다. 자세히: [motion-lab-req-overview](motion-lab-req-overview)
+
+## 캐릭터 리깅
+- FR-ML-001(P0) 여성 마네킹 베이스 리그(`mannequin_f`) — UAL 애니메이션과 리타겟 없이 호환
+- FR-ML-002(P1) 커스텀 포즈/애니메이션 확장(예: `custom/Hang`)
+
+자세히: [motion-lab-req-character-rig](motion-lab-req-character-rig)
+
+## 애니메이션 라이브러리
+- FR-ML-010(P0) UAL1/UAL2 라이브러리 통합, Godot `AnimationLibrary` 단위로 임포트
+- FR-ML-011(P1) 라이브러리 애니메이션 전량 사용 보장(죽은 에셋 금지)
+
+자세히: [motion-lab-req-animation-library](motion-lab-req-animation-library)
+
+## Blender-Godot 익스포트 파이프라인
+- FR-ML-020(P0) glTF(`.glb`) 익스포트, 스켈레톤·이름 보존
+- FR-ML-021(P1) 소스(`blender/`)-파생물(`godot-test/`) 추적 분리, 재익스포트는 수동
+
+자세히: [motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)
+
+## 이동·스탠스 시스템
+- FR-ML-030(P0) 12개 스탠스(맨손·검·방패·권총·마법·좀비·운반·횃불·랜턴·정장·웅크리기·수영)
+- FR-ML-031(P0) 스탠스별 이동 속도에 따른 애니메이션 블렌딩
+- FR-ML-032(P1) 웅크리기/수영 오버레이
+
+자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
+
+## 전투 시스템
+- FR-ML-040(P0) 스탠스별 기본 공격(콤보/단발)
+- FR-ML-041(P1) 전방 레이캐스트 타격 판정 + 피격 반응
+- FR-ML-042(P2) 권총 조준 유지 동작
+
+자세히: [motion-lab-req-combat-system](motion-lab-req-combat-system)
+
+## 파쿠르(오르기·매달리기)
+- FR-ML-050(P0) 자동 오르기(mantle)
+- FR-ML-051(P1) 넘어가기(vault)
+- FR-ML-052(P1) 매달리기(hang)
+
+자세히: [motion-lab-req-parkour-system](motion-lab-req-parkour-system)
+
+## 상호작용 구역
+- FR-ML-060(P0) 구역 감지 및 프롬프트
+- FR-ML-061(P0) 17개 구역별 고유 동작
+- FR-ML-062(P1) sticky 구역 명시적 탈출
+
+자세히: [motion-lab-req-interaction-zones](motion-lab-req-interaction-zones)
+
+## 자동 검증
+- FR-ML-070(P0) 스켈레톤 포즈 변화 검증
+- FR-ML-071(P0) 골든패스 전체 순회
+- FR-ML-072(P1) 애니메이션 전량 사용 커버리지
+
+자세히: [motion-lab-req-validation](motion-lab-req-validation)
+
+## 에셋 네이밍 규칙
+- FR-ML-080(P1) 캐릭터 파일명(`{역할}_{성별}`)
+- FR-ML-081(P1) 애니메이션 이름(`{라이브러리}/Category_Detail`)
+
+자세히: [motion-lab-req-asset-naming](motion-lab-req-asset-naming)
+
+## 외부 에셋 라이선스/출처
+- FR-ML-090(P0) 출처 라이선스 파일 동봉
+- FR-ML-091(P0) 현재 UAL1/UAL2 = Quaternius, CC0
+
+자세히: [motion-lab-req-licensing](motion-lab-req-licensing)
