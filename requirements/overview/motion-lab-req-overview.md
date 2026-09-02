@@ -9,9 +9,9 @@ motion-lab은 앞으로 만들 3D 게임에 쓰일 **캐릭터·애니메이션 
 ## 두 트랙
 
 ### 1. blender/ — 에셋 제작 (source of truth)
-- 캐릭터 베이스 메시·리그: `characters/mannequin_f.blend`
-- 애니메이션 라이브러리: `animations/ual1.blend`, `animations/ual2.blend`
-- 여기서 만든 결과물을 glTF(`.glb`)로 내보내 Godot 쪽으로 넘긴다.
+- 캐릭터 베이스 메시·리그: Mesh2Motion `human-mannequin-female`(Rigify deform, `DEF-*` 71본) 기반 — 벤더링 소스는 `vendor/mesh2motion/`
+- 애니메이션 라이브러리: `animations/`의 클립별 저작 `.blend` + 벤더링 소스를 `combine-and-export.py`로 병합한 단일 `m2m` 라이브러리
+- 여기서 만든 결과물을 glTF(`.glb`)로 내보내 Godot 쪽으로 넘긴다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
 
 ### 2. godot-test/ — 검증 플레이그라운드
 - Blender에서 넘어온 리그·애니메이션이 실제 캐릭터 컨트롤러에서 정상 동작하는지 검증하는 Godot 4.7 프로젝트.

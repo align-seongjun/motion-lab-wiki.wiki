@@ -7,7 +7,7 @@ Blender가 원본(source of truth)이고, Godot 쪽 `.glb`는 항상 Blender에�
 
 ### FR-ML-020: glTF 익스포트
 - **우선순위**: P0
-- **설명**: `blender/characters/*.blend`, `blender/animations/*.blend`를 glTF Binary(`.glb`)로 내보내 `godot-test/assets/characters/`, `godot-test/assets/animations/`에 반영한다.
+- **설명**: `blender/characters/*.blend`는 glTF Binary(`.glb`)로 내보내 `godot-test/assets/characters/`에 반영한다. 애니메이션은 `blender/animations/`의 클립별 저작 `.blend`(+ `blender/vendor/mesh2motion/`의 벤더링 소스)를 `python-scripts/combine-and-export.py`로 병합해 **단일 `.glb`(`m2m.glb`)** 하나로 내보내 `godot-test/assets/animations/`에 반영한다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
 - **수용 기준**: 내보낸 `.glb`를 Godot이 재임포트해도 스켈레톤 계층·애니메이션 이름이 그대로 유지된다.
 
 ### FR-ML-021: 소스-파생물 추적 분리
@@ -16,4 +16,5 @@ Blender가 원본(source of truth)이고, Godot 쪽 `.glb`는 항상 Blender에�
 - **수용 기준**: `.blend`를 수정해도 `godot-test/` 쪽 `.glb`가 자동으로 갱신되지 않는다는 것, 즉 재익스포트가 수동 단계임을 문서로 명시한다.
 
 ## 제약사항
-- 현재 익스포트는 수동 절차다. 자동화(빌드 스크립트 등)는 필요성이 확인되기 전까지 도입하지 않는다.
+- 현재 익스포트는 수동 절차다(`combine-and-export.py`를 사람이 실행). 추가 자동화(빌드 스크립트 등)는 필요성이 확인되기 전까지 도입하지 않는다.
+- `blender/vendor/mesh2motion/`는 upstream 스냅샷이다 — 직접 편집하지 않고, 저작은 `blender/animations/`의 파생 `.blend`에서 한다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
