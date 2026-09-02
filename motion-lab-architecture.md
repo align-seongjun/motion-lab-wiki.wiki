@@ -3,19 +3,19 @@
 > **통합 스냅샷**: 전체 아키텍처를 한 파일에서 보는 스냅샷입니다. 세분화 원본은 [architecture-index](architecture-index)를 참조하세요.
 
 ## 기술 스택
-Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Quaternius UAL(CC0 외부 애니메이션). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
+Blender + Rigify(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Mesh2Motion `mesh2motion-assets`(CC0 리그·메시·애니 소스, `combine-and-export.py`로 단일 `m2m.glb` 병합). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
 
 ## 멀티 레포 구조
-`blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-motion-lab/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)
+`blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-motion-lab/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. Mesh2Motion 원본은 `blender/vendor/mesh2motion/`에 human 카테고리 CC0 파일만 벤더링(+`SOURCES.md`). 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)
 
 ## AnimationTree 블렌드 구조
-스탠스별 `BlendSpace1D`(`Loco_*`) → `Transition`(Stance) → `OneShot`(Action) 구조. 단발/유지 동작 전부를 OneShot 하나로 처리하고, 재생 대상은 GDScript 인자로 결정한다(ADR-001). 자세히: [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)
+스탠스별 `BlendSpace1D`(`Loco_*`) → `Transition`(Stance) → `OneShot`(Action) 구조. 단발/유지 동작 전부를 OneShot 하나로 처리하고, 재생 대상은 GDScript 인자로 결정한다(ADR-001). 모든 클립은 단일 라이브러리 `m2m/{클립}`에서 온다(ADR-003). 자세히: [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)
 
 ## 캐릭터 동작 상태 관리
 별도 상태 머신 클래스 없이 `_action`/`_action_kind`/`_action_hold`/`_action_lock`/`_action_sticky`/`_action_next` 플래그 조합으로 표현한다. 자세히: [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)
 
 ## 오르기 판정 지오메트리
-사전 배치 마커 없이 4단계 레이캐스트(벽 감지→높이→두께→분기)로 mantle/vault를 판정한다. 자세히: [motion-lab-arch-climbing-system](motion-lab-arch-climbing-system)
+사전 배치 마커 없이 4단계 레이캐스트(벽 감지→높이→두께→분기)로 mantle/vault를 판정한다. 재생 클립은 `m2m`의 실제 parkour 클립(`Climb_Wall`·`Land_Three_Point`·`Ledge_Hang` 등)으로 교체 가능(ADR-003, 배선은 Phase 5 C8). 자세히: [motion-lab-arch-climbing-system](motion-lab-arch-climbing-system)
 
 ## 구역 메타데이터 시스템
 `Area3D` + `zone` 메타데이터(Dictionary) + 중앙 `match` 분기로 17개 구역을 처리한다. 자세히: [motion-lab-arch-zone-system](motion-lab-arch-zone-system)
@@ -27,5 +27,7 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 | # | 제목 | 상태 |
 |---|------|------|
 | 001 | [단발/유지 동작을 상태 노드 나열 대신 단일 OneShot으로 처리](motion-lab-adr-001-single-oneshot-action-node) | Accepted |
+| 002 | [커스텀 동작도 Blender에서 저작한다 (Godot `.tres` 직접 저작 폐지)](motion-lab-adr-002-blender-authored-custom-motions) | Superseded by ADR-003 |
+| 003 | [애니메이션·리그 소스를 mesh2motion CC0 라이브러리로 일원화](motion-lab-adr-003-mesh2motion-animation-source) | Accepted |
 
 전체 목록: [adr-index](adr-index)

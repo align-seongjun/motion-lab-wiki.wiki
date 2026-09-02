@@ -1,7 +1,7 @@
 # AnimationTree 블렌드 구조
 
 ## 개요
-`scenes/player/anim_set.gd`의 `AnimSet.build()`가 `AnimationNodeBlendTree`를 코드로 조립한다(씬 에디터에서 수동 배선하지 않음).
+`scenes/player/anim_set.gd`의 `AnimSet.build()`가 `AnimationNodeBlendTree`를 코드로 조립한다(씬 에디터에서 수동 배선하지 않음). 모든 클립은 단일 `AnimationLibrary` `m2m`에서 오며, 코드·노드의 애니메이션 참조는 `m2m/{클립}` 형태다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
 
 ## 구조
 

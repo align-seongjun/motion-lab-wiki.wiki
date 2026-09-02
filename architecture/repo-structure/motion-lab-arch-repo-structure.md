@@ -17,6 +17,9 @@ GitHub Wiki는 항상 부모 레포의 공개 범위를 물려받으므로, 코�
 ## 컨테이너 디렉토리
 `02-motion-lab/`(현재 primary working directory) 자체는 git 저장소가 아니다 — 위 네 개 remote를 로컬에 나란히 두는 컨테이너 폴더 역할만 한다. 프로젝트 메모리 파일(`CLAUDE.md`)도 하위 레포가 아니라 이 컨테이너에 둔다.
 
+## 벤더링: `blender/vendor/mesh2motion/`
+`blender/` 레포 안에 [Mesh2Motion `mesh2motion-assets`](https://github.com/Mesh2Motion/mesh2motion-app)의 **human 카테고리 CC0 파일만** 선별 복사해 둔다(리그·마네킹 여성 메시·클립별 `.blend`·`combine-and-export.py` 등, [motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source) 벤더링 대상 목록). 같은 디렉토리의 `SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을 명기한다. 이 트리는 upstream 스냅샷이라 직접 편집하지 않고, 저작 파생물은 `blender/animations/`·`blender/characters/`에 별도로 둔다([motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)).
+
 ## 근거
 - **왜 blender/godot-test를 하나의 레포로 합치지 않는가**: `.blend`(Blender 세션 종속)와 `.glb`/Godot 프로젝트(엔진 종속)는 각각 성격이 다른 대규모 바이너리를 다루고, 각각의 히스토리/LFS 대역폭을 독립적으로 관리하는 편이 낫다. 또한 향후 실제 게임 엔진이 Godot이 아닌 것으로 정해질 가능성이 있어, 애셋 원본(blender)과 특정 엔진 검증 코드(godot-test)를 미리 분리해둔다.
 
