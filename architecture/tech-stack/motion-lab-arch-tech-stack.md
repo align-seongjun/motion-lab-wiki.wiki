@@ -4,12 +4,12 @@
 
 | 영역 | 선택 | 비고 |
 |------|------|------|
-| 3D 모델링/애니메이션 | Blender + Rigify 애드온 | 정확한 버전은 로컬 Blender 세션에서 확인 필요(미기재). `human-mannequin-female`가 Rigify deform 스켈레톤(`DEF-*`)이라 Rigify 애드온 필요 |
+| 3D 모델링/애니메이션 | Blender | 정확한 버전은 로컬 Blender 세션에서 확인 필요(미기재). 저작 릭 `rig-human.blend`은 수제 컨트롤 릭이라 Rigify 애드온은 불필요(벤더 트리의 `rigify-human-template`은 참고용) |
 | 게임 엔진(검증용) | Godot 4.7 | `config/features=PackedStringArray("4.7", "GL Compatibility")` |
 | 렌더러 | GL Compatibility | 저사양/폭넓은 하드웨어 호환 목적으로 추정, 최종 게임 엔진이 확정되면 재검토 |
 | 에셋 교환 포맷 | glTF Binary(`.glb`) | Blender → Godot 파이프라인의 유일한 교환 포맷 |
 | 바이너리 버전 관리 | Git LFS | `*.blend`, `*.glb` 추적 대상([motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)) |
-| 외부 애니메이션·리그 소스 | Mesh2Motion `mesh2motion-assets`(CC0) | Quaternius human 팩 + M2M 추가 클립 + Rigify deform 릭 + 마네킹 여성 메시. `blender/vendor/mesh2motion/`에 벤더링([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source), [motion-lab-req-licensing](motion-lab-req-licensing)) |
+| 외부 애니메이션·리그 소스 | Mesh2Motion `mesh2motion-assets`(CC0) | Quaternius human 팩 + M2M 추가 클립 + `rig-human.blend` 컨트롤 릭(deform 66본, UE식) + 마네킹 여성 메시. `blender/vendor/mesh2motion/`에 벤더링([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source), [motion-lab-req-licensing](motion-lab-req-licensing)) |
 | 애니 병합 스크립트 | `python-scripts/combine-and-export.py` | 클립별 `.blend` + 벤더링 소스를 단일 `m2m.glb`로 병합 export(Blender에서 실행) |
 
 ## 근거

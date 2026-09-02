@@ -17,7 +17,7 @@
 ## 커버리지: `m2m` 병합 소스와 커스텀
 - 이동·전투·감정표현·상호작용 동작은 단일 라이브러리 `m2m`(Quaternius human 팩 + Mesh2Motion 추가 클립)에서 온다.
 - 병합 소스에 이미 있는 동작은 아무것도 저작하지 않고 커버리지 감사 매핑 + 코드 딕셔너리에 `m2m/{클립}` 이름만 등록한다.
-- 병합 소스 어디에도 없는 동작만, Mesh2Motion Rigify 릭(`human-mannequin-female`)에 Library Override + Action Editor로 **클립당 `.blend` 1개**를 `blender/animations/`에 저작한다(rotation 키프레임 + hip 위치 키프레임만). Godot `.tres`에 직접 키를 찍지 않는다.
+- 병합 소스 어디에도 없는 동작만, Mesh2Motion `rig-human.blend`(수제 컨트롤 릭 — deform 66본 + `DRV_*`/`CTRL_*` 레이어, Rigify 아님)를 Library Override로 링크 + Action Editor로 **클립당 `.blend` 1개**를 `blender/animations/`에 저작한다(`DRV_*`/`CTRL_*` 회전 키프레임 + hip 위치 키프레임만). Godot `.tres`에 직접 키를 찍지 않는다.
 - 저작 위치 판단 기준은 [motion-lab-req-animation-library](motion-lab-req-animation-library)의 "동작 저작 분기" 참고.
 
 ## 병합·재익스포트 시점

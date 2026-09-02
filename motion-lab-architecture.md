@@ -3,7 +3,7 @@
 > **통합 스냅샷**: 전체 아키텍처를 한 파일에서 보는 스냅샷입니다. 세분화 원본은 [architecture-index](architecture-index)를 참조하세요.
 
 ## 기술 스택
-Blender + Rigify(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Mesh2Motion `mesh2motion-assets`(CC0 리그·메시·애니 소스, `combine-and-export.py`로 단일 `m2m.glb` 병합). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
+Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Mesh2Motion `mesh2motion-assets`(CC0 리그·메시·애니 소스, `rig-human.blend` 수제 컨트롤 릭 + `combine-and-export.py`로 단일 `m2m.glb` 병합). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
 
 ## 멀티 레포 구조
 `blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-motion-lab/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. Mesh2Motion 원본은 `blender/vendor/mesh2motion/`에 human 카테고리 CC0 파일만 벤더링(+`SOURCES.md`). 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)

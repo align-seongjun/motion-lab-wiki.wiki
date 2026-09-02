@@ -11,7 +11,7 @@
 |------|-----|
 | **현재 Phase** | Phase 5 착수 — 애니메이션·리그 소스 mesh2motion 전면 이관([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)). Phase 4는 장르/플랫폼 미정이라 계속 보류 |
 | **마지막 갱신** | 2026-09-03 |
-| **다음 작업** | Phase 5 A(문서 개정)·B1(blender 브랜치 `feat/mesh2motion-animation-source` + `vendor/mesh2motion/` 벤더링 @ upstream `9ba8216` + `SOURCES.md`) 완료 → B2(`human-mannequin-female.blend` linked-library 검증, Blender 필요) → B3~B7 Blender 병합 빌드 → C Godot remap |
+| **다음 작업** | Phase 5 A·B1·B2 완료(벤더링 @ upstream `9ba8216`, linked-library 검증, ADR-003 스켈레톤 서술 정정) → **B3**(저작 파일 구성 — 캐릭터를 `characters/`에 배치, `animations/` 정리, 애니 `.blend`의 `rig-human-v2.blend` 링크 경로 `library-override-fix.py`로 재지정) → B4~B7 Blender 병합 빌드 → C Godot remap |
 
 ---
 
@@ -25,7 +25,7 @@
 | [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 3 — GitHub 연동(private 코드 + public 위키 캐리어) | [계획](motion-lab-plan-phase-3) | `motion-lab-blender`/`motion-lab-godot` private, `motion-lab-wiki` public(+Wiki) push 완료. 위키는 placeholder 병합 후 `main:master` push |
 | [x] 2026-09-03 | [x] blender@231f343 godot@cc36e73 2026-09-03 | [ ] | 3.x — 커스텀 동작 파이프라인 이관 (Godot `.tres` → Blender) | [ADR-002](motion-lab-adr-002-blender-authored-custom-motions) | `custom/Hang`을 `custom.blend`(스웨이 루프)로 재저작, `custom.glb`로 이관. 헤드리스 골든패스 실패 0건. 에디터 육안 확인 대기 |
 | [x] 2026-09-02 | [ ] | [ ] | 4 — 추가 에셋 확장(타겟 장르/플랫폼 확정 후) | [계획](motion-lab-plan-phase-4) | 장르/플랫폼 미정이라 착수 보류 |
-| [x] 2026-09-03 | [ ] | [ ] | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source). `ual1`/`ual2`/`custom` + `mannequin_f` 폐지 → Mesh2Motion Rigify 릭 + Quaternius/M2M 병합 단일 라이브러리. Phase 4보다 먼저(장르 무관). A1 완료 |
+| [x] 2026-09-03 | [ ] | [ ] | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source). `ual1`/`ual2`/`custom` + `mannequin_f` 폐지 → Mesh2Motion `rig-human.blend` 컨트롤 릭(deform 66본 UE식) + Quaternius/M2M 병합 단일 라이브러리 `m2m`. Phase 4보다 먼저(장르 무관). A·B1·B2 완료, B3 진행 예정 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -56,3 +56,5 @@
 | 2026-09-03 | 커스텀 동작 파이프라인 이관 — `custom/Hang`을 Godot `custom.tres` 직접 저작에서 Blender `custom.blend` → `custom.glb`로 재저작(머리 위로 뻗은 매달림 + 미세 스웨이 루프). `HANG_DROP`/`HANG_WALL_GAP` 재실측. ADR-002 작성, 동작 저작 분기 문서화. 헤드리스 골든패스 실패 0건 |
 | 2026-09-03 | Phase 5 착수 — `Climb_Wall` 도입 검토 중 `ual1`/`ual2`/`custom`이 모두 같은 Quaternius 풀에서 갈라진 것임을 확인, [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)(CC0)의 Rigify 릭 + Quaternius/M2M 병합 단일 라이브러리로 전면 이관 결정. ADR-003 작성, ADR-002 Superseded 표시, Phase 5 계획 수립. Godot 코드 클립 참조 커버리지 감사 완료(직접 매핑 88 / 갭 2). CC0/CC-BY-SA 라이선스 분류 완료 |
 | 2026-09-03 | Phase 5 A2~A5 완료 — 위키 requirements/architecture/guidelines/glossary와 통합 스냅샷을 단일 `m2m` 라이브러리 + Mesh2Motion Rigify 리그 + `blender/vendor/mesh2motion/` 벤더링 기준으로 개정. 단일 라이브러리 이름 `m2m` 확정. 코드/에셋 변경은 B·C에서 진행 |
+| 2026-09-03 | Phase 5 B1 완료 — blender `feat/mesh2motion-animation-source` 브랜치에 upstream `mesh2motion-assets@9ba8216`의 human 카테고리 CC0 파일 98개를 `vendor/mesh2motion/`에 벤더링(+`SOURCES.md`). blender@79cc268 |
+| 2026-09-03 | Phase 5 B2 완료 — Blender에서 `human-mannequin-female.blend`·`rig-human.blend` linked-library 검증(둘 다 0개, CC-SA 미참조). **스켈레톤이 ADR-003 초안과 다름을 발견** — "Rigify `DEF-*` 71본"이 아니라 deform 66본 UE식 네이밍(`DEF-` 없음) + `rig-human.blend`은 Rigify 아닌 수제 컨트롤 릭(`DRV_*`/`CTRL_*` 레이어). ADR-003·requirements·architecture·guidelines·glossary·`SOURCES.md` 정정 |

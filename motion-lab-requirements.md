@@ -6,8 +6,8 @@
 motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임을 위한 캐릭터·애니메이션 기초 에셋을 준비·검증하는 프로젝트다. `blender/`(에셋 제작, source of truth)와 `godot-test/`(Godot 검증 플레이그라운드) 두 트랙으로 구성된다. 자세히: [motion-lab-req-overview](motion-lab-req-overview)
 
 ## 캐릭터 리깅
-- FR-ML-001(P0) 여성 마네킹 베이스 리그 — Mesh2Motion `human-mannequin-female`(Rigify deform, `DEF-*` 71본), `m2m` 애니메이션과 리타겟 없이 호환
-- FR-ML-002(P1) 커스텀 포즈/애니메이션 확장 — 같은 Rigify 릭으로 클립당 `.blend` 저작
+- FR-ML-001(P0) 여성 마네킹 베이스 리그 — Mesh2Motion `human-mannequin-female`(deform 66본, UE식 네이밍, `DEF-` 접두 없음), `m2m` 애니메이션과 리타겟 없이 호환
+- FR-ML-002(P1) 커스텀 포즈/애니메이션 확장 — 같은 `rig-human.blend` 컨트롤 릭으로 클립당 `.blend` 저작
 
 자세히: [motion-lab-req-character-rig](motion-lab-req-character-rig)
 

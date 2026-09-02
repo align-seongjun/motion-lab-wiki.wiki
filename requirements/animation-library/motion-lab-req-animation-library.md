@@ -22,10 +22,10 @@
 | 상황 | 저작 위치 |
 |------|-----------|
 | `m2m` 병합 소스(Quaternius 팩·M2M 추가 클립)에 이미 있는 동작 | 아무것도 만들지 않고 커버리지 감사 매핑에 추가해 병합 대상에 포함 + 코드 딕셔너리(`STANCE_KEYS`·`EMOTE_KEYS` 등)에 `m2m/{클립}` 이름만 등록 |
-| 병합 소스 어디에도 없는 동작 | Mesh2Motion Rigify 릭에 Library Override + Action Editor로 **클립당 `.blend` 1개**를 저작(rotation 키프레임 + hip 위치 키프레임만) → `combine-and-export.py` 병합 대상에 추가 → 코드에 `m2m/…`로 등록 |
+| 병합 소스 어디에도 없는 동작 | Mesh2Motion `rig-human.blend`(수제 컨트롤 릭)를 Library Override로 링크 + Action Editor로 **클립당 `.blend` 1개**를 저작(`DRV_*`/`CTRL_*` 회전 키프레임 + hip 위치 키프레임만) → `combine-and-export.py` 병합 대상에 추가 → 코드에 `m2m/…`로 등록 |
 
 - **저작 위치는 항상 Blender다.** Godot `.tres`에 직접 키를 찍지 않는다(ADR-002에서 계승).
-- 저작 리그는 Mesh2Motion `human-mannequin-female`(Rigify deform, `DEF-*` 71본)다. `mannequin_f`(UE식 65본)로 저작하던 ADR-002의 메커니즘은 폐지됐다.
+- 저작 리그는 Mesh2Motion `rig-human.blend`(deform 66본 + `DRV_*` 드라이버 + `CTRL_*`/`POLE_*` IK 컨트롤, UE식 네이밍, Rigify 아님)다. `mannequin_f`(UE식 65본)로 저작하던 ADR-002의 메커니즘은 폐지됐다.
 - **루프 동작은 클립 이름 끝에 `_Loop`를 붙인다**(예: `Hang_Loop`). Godot glTF 임포터가 `_Loop` 접미사를 떼고(→ 클립 `Hang`) 루프 플래그를 켠다. 코드에서는 `_Loop` 없는 이름으로 참조한다. M2M 원본 클립 중 루프여야 하는데 접미사가 없는 것은 코드 측 `FORCE_LOOP` 테이블로 처리한다([motion-lab-req-validation](motion-lab-req-validation)).
 - "라이브러리에 있으면 코드 어딘가에서 반드시 쓴다"(FR-ML-011)는 병합 대상 선별 기준 그 자체다 — 별도 동작 목록 문서는 두지 않고, [헤드리스 커버리지 검사](motion-lab-req-validation)(FR-ML-072)를 "존재하는 클립"의 정본으로 삼는다.
 

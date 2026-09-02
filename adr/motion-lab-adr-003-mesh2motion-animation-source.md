@@ -16,10 +16,11 @@
   (`CC0-packs/Quaternius/Quaternius-human-packs.blend`) + Mesh2Motion 자체 추가분
   (`rigs/human/animation-human-*.blend`, 79개)이다. 즉 현재 프로젝트의 `ual1`/`ual2`와
   **같은 Quaternius 풀**을, 서로 다른 도구로 서로 다른 스켈레톤에 리타겟한 결과다.
-- Mesh2Motion 저장소(`mesh2motion-assets`)는 릭(Rigify deform, `DEF-*` 71본),
-  마네킹 여성 메시(`rig-variations/human-mannequin-female.blend`), 클립별 저작
-  `.blend`, 그리고 병합·export 파이프라인 스크립트(`python-scripts/combine-and-export.py`,
-  `rename-bones-map.py`)를 전부 CC0로 제공한다.
+- Mesh2Motion 저장소(`mesh2motion-assets`)는 저작용 컨트롤 릭
+  (`rigs/rig-human.blend` — deform 66본 + `DRV_*` 드라이버 66본 + `CTRL_*`/`POLE_*`
+  IK 컨트롤), 마네킹 여성 메시(`rig-variations/human-mannequin-female.blend`),
+  클립별 저작 `.blend`, 그리고 병합·export 파이프라인 스크립트
+  (`python-scripts/combine-and-export.py` 등)를 전부 CC0로 제공한다.
 
 현재 구조의 문제:
 
@@ -36,18 +37,23 @@
 **애니메이션과 리그의 단일 소스를 Mesh2Motion `mesh2motion-assets`(CC0)로 삼는다.**
 
 - **캐릭터 리그**: `mannequin_f`(UE식 65본)를 폐지하고, Mesh2Motion의
-  `human-mannequin-female`(Rigify deform, `DEF-*` 71본)를 베이스로 채택한다.
-  Godot 코드는 본 이름을 참조하지 않으므로(클립 이름만 참조) 스켈레톤 네이밍
-  변경은 코드에 영향이 없다. `DEF-*` 네이밍을 그대로 쓴다 — `rename-bones-map.py`로
-  재명명하는 단계는 두지 않는다(별도 유지 부담, 이득 없음).
+  `human-mannequin-female` 스켈레톤(deform 66본, UE식 네이밍 —
+  `root`/`pelvis`/`spine_01`~`03`/`clavicle_*`/`upperarm_*`/`thigh_*`/`ball_leaf_*`,
+  `DEF-` 접두 없음)을 베이스로 채택한다. 구 `mannequin_f`와 같은 네이밍 계열이고
+  본 수만 +1(`head_leaf`)이다. **Rigify가 아니다** — 저작용 `rig-human.blend`은
+  deform 본 위에 `DRV_*` 드라이버(deform가 `COPY_TRANSFORMS`로 추종) + `CTRL_*`/
+  `POLE_*` IK 컨트롤 레이어를 얹은 수제 릭이다(Rigify 애드온 불필요). Godot 코드는
+  본 이름을 참조하지 않으므로(클립 이름만 참조) 스켈레톤 교체는 코드에 영향이 없다.
+  본 이름은 재명명하지 않고 그대로 쓴다.
 - **애니메이션**: `ual1`/`ual2`/`custom` 세 라이브러리를 폐지하고, Quaternius human
   팩 + 필요한 Mesh2Motion 추가 클립을 `combine-and-export.py`로 병합해 **단일
   `.glb` 라이브러리** 하나로 내보낸다. Godot에는 라이브러리 1개로 임포트하고 코드
   참조는 `{lib}/{clip}`에서 새 단일 라이브러리 이름 기준으로 remap한다.
 - **저작 파이프라인**: "동작은 Blender에서 저작한다"는 원칙(ADR-002)은 유지한다.
   단 저작 리그·구조·병합 방식을 Mesh2Motion 것으로 바꾼다 — 클립당 `.blend` 1개
-  (Rigify 릭에 Library Override + Action Editor, rotation 키프레임 + hip 위치
-  키프레임만) → `combine-and-export.py`로 병합 export. `custom.blend`에
+  (`rig-human.blend`을 Library Override로 링크 + Action Editor, `DRV_*`/`CTRL_*`
+  회전 키프레임 + hip 위치 키프레임만) → `combine-and-export.py`로 deform 본만
+  병합 export. `custom.blend`에
   `mannequin_f` 리그로 저작하던 ADR-002의 메커니즘은 폐지한다.
 - **벤더링**: `mesh2motion-assets`에서 **human 카테고리의 CC0 파일만**
   `blender/vendor/mesh2motion/`에 선별 복사하고 `SOURCES.md`(upstream URL·커밋
@@ -89,9 +95,12 @@
   `player.tscn`의 클립 참조 ~90곳 remap, 캐릭터 메시 교체, `HANG_DROP`/`HANG_WALL_GAP`
   를 `Ledge_Hang` 포즈 기준으로 재실측. Godot 검증 플레이그라운드 로직 대부분을
   건드린다.
-- **스켈레톤 71본 / `DEF-*` 네이밍**: 본 수가 늘고(트위스트 본 등) 네이밍 규칙이
-  UE식에서 Rigify식으로 바뀐다. 나중에 UE-스켈레톤 전제의 외부 에셋을 섞으려면
-  그때 리타겟이 필요하다(현재 그런 계획 없음).
+- **스켈레톤 교체(65본 → 66본)**: deform 본 수가 1개 는다(`head_leaf`). 네이밍은
+  UE식 계열 그대로라 클립 remap은 사실상 1:1이지만, 본 계층/방향이 구
+  `mannequin_f`와 완전히 같다는 보장은 없어 B3에서 대조가 필요하다. 나중에
+  UE-스켈레톤 전제의 외부 에셋을 섞을 때도 리타겟 부담은 크지 않다.
+- **저작 릭 학습 비용**: 저작 시 `rig-human.blend`의 `DRV_*`/`CTRL_*` 레이어 구조를
+  이해해야 한다(구 `custom.blend`는 deform 본 직접 키잉이었다).
 - **네이티브 root motion 없음**: Mesh2Motion 릭은 root motion 미지원(ANIMATOR-README).
   `exported-model.glb`의 `_RM` 변형은 웹앱이 export 시 붙인 것이라, `.blend` 기반
   파이프라인에는 없다. RM이 필요하면 별도 처리.
@@ -107,8 +116,8 @@
 - [motion-lab-adr-002-blender-authored-custom-motions](motion-lab-adr-002-blender-authored-custom-motions):
   **이 ADR로 대체(Superseded)된다.** ADR-002의 핵심 원칙("Godot `.tres` 직접 저작
   폐지, 모든 동작은 Blender에서 저작")은 계승하되, 저작 리그(`mannequin_f` →
-  Mesh2Motion Rigify)·구조(`custom.blend` 단일 파일 → 클립별 `.blend` + 병합
-  스크립트)·`ual`/`custom` 이원 구성(→ 단일 라이브러리)을 모두 개정한다.
+  Mesh2Motion `rig-human.blend` 컨트롤 릭)·구조(`custom.blend` 단일 파일 → 클립별
+  `.blend` + 병합 스크립트)·`ual`/`custom` 이원 구성(→ 단일 라이브러리)을 모두 개정한다.
 
 ## 번복 조건
 
