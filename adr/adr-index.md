@@ -5,3 +5,4 @@
 | # | 제목 | 상태 | 일자 |
 |---|------|------|------|
 | 001 | [단발/유지 동작을 상태 노드 나열 대신 단일 OneShot으로 처리](motion-lab-adr-001-single-oneshot-action-node) | Accepted | 2026-09-02 |
+| 002 | [커스텀 동작도 Blender에서 저작한다 (Godot `.tres` 직접 저작 폐지)](motion-lab-adr-002-blender-authored-custom-motions) | Accepted | 2026-09-03 |
