@@ -11,7 +11,7 @@
 |------|-----|
 | **현재 Phase** | Phase 5 착수 — 애니메이션·리그 소스 mesh2motion 전면 이관([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)). Phase 4는 장르/플랫폼 미정이라 계속 보류 |
 | **마지막 갱신** | 2026-09-03 |
-| **다음 작업** | Phase 5 A(문서 개정) 완료 → B1(blender 브랜치 `feat/mesh2motion-animation-source` + `vendor/mesh2motion/` 벤더링 + `SOURCES.md`) → B2~B7 Blender 병합 빌드 → C Godot remap |
+| **다음 작업** | Phase 5 A(문서 개정)·B1(blender 브랜치 `feat/mesh2motion-animation-source` + `vendor/mesh2motion/` 벤더링 @ upstream `9ba8216` + `SOURCES.md`) 완료 → B2(`human-mannequin-female.blend` linked-library 검증, Blender 필요) → B3~B7 Blender 병합 빌드 → C Godot remap |
 
 ---
 
