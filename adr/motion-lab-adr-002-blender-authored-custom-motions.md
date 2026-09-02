@@ -1,7 +1,11 @@
 # ADR-002: 커스텀 동작도 Blender에서 저작한다 (Godot `.tres` 직접 저작 폐지)
 
 > 최초 작성일: 2026-09-03
-> 상태: Accepted
+> 상태: Superseded by [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) (2026-09-03)
+>
+> ADR-003이 이 결정의 핵심 원칙("Godot `.tres` 직접 저작 폐지, 모든 동작은
+> Blender에서 저작")은 계승하되, 저작 리그·구조·라이브러리 구성을 개정한다.
+> 아래 본문은 결정 당시 맥락으로 보존한다.
 
 ## 배경
 UAL에 없는 동작(첫 사례: 매달리기 `custom/Hang`)은 초기에 Godot 애니메이션
