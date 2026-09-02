@@ -11,7 +11,7 @@
 |------|-----|
 | **현재 Phase** | Phase 5 착수 — 애니메이션·리그 소스 mesh2motion 전면 이관([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)). Phase 4는 장르/플랫폼 미정이라 계속 보류 |
 | **마지막 갱신** | 2026-09-03 |
-| **다음 작업** | Phase 5 A2~A5(위키 세분화/통합 문서 개정) → B1(blender 브랜치 + 벤더링) → 이후 Blender 병합 빌드·Godot remap |
+| **다음 작업** | Phase 5 A(문서 개정) 완료 → B1(blender 브랜치 `feat/mesh2motion-animation-source` + `vendor/mesh2motion/` 벤더링 + `SOURCES.md`) → B2~B7 Blender 병합 빌드 → C Godot remap |
 
 ---
 
@@ -55,3 +55,4 @@
 | 2026-09-02 | Phase 3 완료 — GitHub 레포 3개(blender/godot private, wiki public) 생성·push, 위키 콘텐츠 병합 push |
 | 2026-09-03 | 커스텀 동작 파이프라인 이관 — `custom/Hang`을 Godot `custom.tres` 직접 저작에서 Blender `custom.blend` → `custom.glb`로 재저작(머리 위로 뻗은 매달림 + 미세 스웨이 루프). `HANG_DROP`/`HANG_WALL_GAP` 재실측. ADR-002 작성, 동작 저작 분기 문서화. 헤드리스 골든패스 실패 0건 |
 | 2026-09-03 | Phase 5 착수 — `Climb_Wall` 도입 검토 중 `ual1`/`ual2`/`custom`이 모두 같은 Quaternius 풀에서 갈라진 것임을 확인, [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)(CC0)의 Rigify 릭 + Quaternius/M2M 병합 단일 라이브러리로 전면 이관 결정. ADR-003 작성, ADR-002 Superseded 표시, Phase 5 계획 수립. Godot 코드 클립 참조 커버리지 감사 완료(직접 매핑 88 / 갭 2). CC0/CC-BY-SA 라이선스 분류 완료 |
+| 2026-09-03 | Phase 5 A2~A5 완료 — 위키 requirements/architecture/guidelines/glossary와 통합 스냅샷을 단일 `m2m` 라이브러리 + Mesh2Motion Rigify 리그 + `blender/vendor/mesh2motion/` 벤더링 기준으로 개정. 단일 라이브러리 이름 `m2m` 확정. 코드/에셋 변경은 B·C에서 진행 |

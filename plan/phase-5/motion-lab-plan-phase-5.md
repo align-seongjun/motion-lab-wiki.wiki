@@ -27,16 +27,15 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
 ### A. 위키 문서 개정 (`motion-lab-wiki`, main 직접 커밋)
 
 - [x] A1. ADR-003 작성 + `adr-index` 갱신 + ADR-002 Superseded 표시 — 2026-09-03
-- [ ] A2. requirements 개정 — `motion-lab-req-animation-library`(FR-ML-010/011, "동작 저작 분기" 표),
-  `motion-lab-req-character-rig`(FR-ML-001/002), `motion-lab-req-licensing`(FR-ML-090/091),
-  `motion-lab-req-export-pipeline`·`motion-lab-req-asset-naming` 점검 → 세분화 아카이빙·재생성
-  → `requirements-index` → 통합 스냅샷 `motion-lab-requirements.md`
-- [ ] A3. architecture 개정 — `motion-lab-arch-repo-structure`(`blender/vendor/`),
-  `motion-lab-arch-animation-tree`(단일 라이브러리명), `motion-lab-arch-tech-stack`(Blender 버전·Rigify),
-  `motion-lab-arch-climbing-system`(실제 parkour 클립) → 세분화 → 통합 `motion-lab-architecture.md`
-- [ ] A4. guidelines 개정 — `motion-lab-guide-asset-lifecycle`(벤더링·`combine-and-export.py` 파이프라인)
-  → 통합 `motion-lab-development-guidelines.md` + 프로젝트 `02-motion-lab/CLAUDE.md` 문구
-- [ ] A5. glossary — `UAL`/`Rigify`/`DEF- 본`/`mesh2motion`/`벤더링` 용어 추가·정리
+- [x] A2. requirements 개정 — animation-library(FR-ML-010/011 + 저작 분기 표), character-rig(FR-ML-001/002),
+  licensing(FR-ML-090/091 + 출처 체인), export-pipeline·asset-naming, overview·validation 잔여 참조 정리
+  → `requirements-index` → 통합 스냅샷 — 2026-09-03
+- [x] A3. architecture 개정 — repo-structure(`blender/vendor/mesh2motion/` 섹션), animation-tree(`m2m/` 참조 규칙),
+  tech-stack(Mesh2Motion 소스·Rigify·`combine-and-export.py`), climbing-system(실제 parkour 클립·`m2m/Ledge_Hang`)
+  → 통합 스냅샷 + ADR 표 002/003 반영 — 2026-09-03
+- [x] A4. guidelines 개정 — asset-lifecycle(벤더링 섹션 신설, `combine-and-export.py` 병합 파이프라인)
+  → 통합 `motion-lab-development-guidelines.md` + 프로젝트 `02-motion-lab/CLAUDE.md` `blender/` 행 — 2026-09-03
+- [x] A5. glossary — `mesh2motion`/`m2m`/`Rigify`/`DEF- 본`/`벤더링` 추가, `UAL`/`custom`은 "(폐지)" 표시로 보존 — 2026-09-03
 
 ### B. `blender/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
 
