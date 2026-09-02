@@ -19,7 +19,7 @@
 
 | 인지 | 대응 | 확인 | Phase | 계획 | 비고 |
 |------|------|------|-------|------|------|
-| [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 0 — 프로젝트 셋업 및 문서화 | [계획](motion-lab-plan-phase-0) | 위키 콘텐츠 + `02-3d-motion/CLAUDE.md` 완료. GitHub 연동은 Phase 3으로 분리 |
+| [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 0 — 프로젝트 셋업 및 문서화 | [계획](motion-lab-plan-phase-0) | 위키 콘텐츠 + `02-motion-lab/CLAUDE.md` 완료. GitHub 연동은 Phase 3으로 분리 |
 | [x] 2026-09-02 | [x] blender@6d78783 2026-09-02 | [x] 2026-09-02 | 1 — 캐릭터 베이스 + UAL 애니메이션 통합 | [계획](motion-lab-plan-phase-1) | 소급 기록. `mannequin_f` + UAL1/UAL2/custom 통합, Godot에서 로드 확인 |
 | [x] 2026-09-02 | [x] godot-test@a7e69fb 2026-09-02 | [x] 2026-09-02 | 2 — Godot 검증 플레이그라운드 | [계획](motion-lab-plan-phase-2) | 소급 기록. 헤드리스 골든패스 테스트 재실행 결과 실패 0건(구역 17개, 애니메이션 전량 사용 포함) |
 | [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 3 — GitHub 연동(private 코드 + public 위키 캐리어) | [계획](motion-lab-plan-phase-3) | `motion-lab-blender`/`motion-lab-godot` private, `motion-lab-wiki` public(+Wiki) push 완료. 위키는 placeholder 병합 후 `main:master` push |

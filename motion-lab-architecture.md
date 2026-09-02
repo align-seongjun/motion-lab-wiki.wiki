@@ -6,7 +6,7 @@
 Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Quaternius UAL(CC0 외부 애니메이션). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
 
 ## 멀티 레포 구조
-`blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-3d-motion/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)
+`blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-motion-lab/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)
 
 ## AnimationTree 블렌드 구조
 스탠스별 `BlendSpace1D`(`Loco_*`) → `Transition`(Stance) → `OneShot`(Action) 구조. 단발/유지 동작 전부를 OneShot 하나로 처리하고, 재생 대상은 GDScript 인자로 결정한다(ADR-001). 자세히: [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)

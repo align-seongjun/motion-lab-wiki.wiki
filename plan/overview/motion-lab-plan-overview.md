@@ -5,7 +5,7 @@ motion-lab은 최종 게임(장르·플랫폼 미정)의 캐릭터·애니메이
 
 ## 디렉토리 구조
 ```
-02-3d-motion/                    # 컨테이너(git 저장소 아님)
+02-motion-lab/                         # 컨테이너(git 저장소 아님)
 ├── blender/                     # git 저장소 — Blender 원본 에셋
 │   ├── characters/mannequin_f.blend
 │   └── animations/{ual1,ual2}.blend
