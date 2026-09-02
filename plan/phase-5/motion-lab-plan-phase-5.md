@@ -60,11 +60,10 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   `rig-variations/human-{sintel,sophia,jay,bunny}.blend`), `CC0-packs/psx-lowpoly/`,
   `graphic-design/`
 
-  **미결**: `animation-human-*.blend` 79개 + Quaternius 팩 전량을 다 넣으면 라이브러리
-  클립 수가 컨트롤러 참조보다 많아져 [FR-ML-011](motion-lab-req-animation-library)
-  커버리지 검사가 깨진다 → **커버리지 감사 매핑 대상 + 갭 대체 + (C8 진행 시)
-  parkour 클립**으로 한정. Quaternius 팩은 단일 `.blend`에 액션 다발이라 액션
-  단위 프루닝은 병합/임포트 단계에서 처리(B4).
+  **미결 → 해소**: 병합 대상은 [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)로
+  한정한다(Godot 참조 85개 → Quaternius 팩 79 + M2M 클립 3 + 자체 저작 `Hang` 1).
+  Quaternius 팩은 단일 `.blend`에 액션 다발이라 액션 단위 프루닝은 병합/임포트
+  단계에서 처리(B4). M2M 클립별 `.blend` 나머지 76개는 C8 진행 시 추가.
 - [x] B2. linked-library 검증 (Blender) — 2026-09-03. `human-mannequin-female.blend`·
   `rig-human.blend` 모두 linked library 0개·missing file 0개·override 0개, CC-SA 미참조. ✅
   **발견**: 스켈레톤이 ADR-003 서술("Rigify deform `DEF-*` 71본")과 달랐다 —
@@ -74,13 +73,17 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   requirements/architecture/guidelines/glossary 통합·세분화 문서를 이에 맞게 정정함
   (wiki 커밋). 저작·remap 전제(네이밍 UE식 유지 → 클립 이름 사실상 1:1)는 오히려 강화.
 - [ ] B3. 저작 파일 구성 — 캐릭터를 `characters/`에 배치(신규 파일명), `animations/`에 병합 소스 정리
-- [ ] B4. 커버리지 감사 결과대로 필요한 `animation-human-*.blend` 선별 → `combine-and-export.py`로 단일 `.glb` 병합 export
+- [ ] B4. [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)의 "B4 병합 대상"대로 Quaternius 팩 액션 프루닝 + `animation-human-{reject,sword-attack-air-vertical,rest-pose}.blend` 선별 → `combine-and-export.py`로 단일 `m2m.glb` 병합 export. M2M 클립별 액션명 공백은 `Underscore_Case`로 정규화
 - [ ] B5. 갭 2개 대체 반영 — `Idle_No`→`Reject`, `Sword_Heavy_Combo`→`Sword_Attack_Air_Vertical`;
   `_RM`만 있는 클립(`Shield_Dash`/`Sword_Dash`/`ClimbUp_1m`)은 root 베이크아웃
 - [ ] B6. `mannequin_f.blend`·`custom.blend`·`ual1.blend`·`ual2.blend` 폐지(git 이력 보존) + `.gitignore`/`.gitattributes` 정리
 - [ ] B7. 커밋 (인과관계 메시지)
 
 ### C. `godot-test/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
+
+> C3~C6·C9의 클립명 교체는 전부 [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)의
+> "리네임 목록"을 따른다 — 15개만 이름이 바뀌고 나머지는 `ual1|ual2` → `m2m` prefix 치환.
+> `player.gd` 참조는 grep 기준 84곳(테스트 코드 포함하면 더 많음).
 
 - [ ] C1. 브랜치 생성
 - [ ] C2. 새 캐릭터 `.glb` + 단일 애니 라이브러리 `.glb` 배치, `ual1`/`ual2`/`custom` `.glb`+`.import` 제거

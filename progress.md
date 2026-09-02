@@ -11,7 +11,7 @@
 |------|-----|
 | **현재 Phase** | Phase 5 착수 — 애니메이션·리그 소스 mesh2motion 전면 이관([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)). Phase 4는 장르/플랫폼 미정이라 계속 보류 |
 | **마지막 갱신** | 2026-09-03 |
-| **다음 작업** | Phase 5 A·B1·B2 완료(벤더링 @ upstream `9ba8216`, linked-library 검증, ADR-003 스켈레톤 서술 정정) → **B3**(저작 파일 구성 — 캐릭터를 `characters/`에 배치, `animations/` 정리, 애니 `.blend`의 `rig-human-v2.blend` 링크 경로 `library-override-fix.py`로 재지정) → B4~B7 Blender 병합 빌드 → C Godot remap |
+| **다음 작업** | Phase 5 A·B1·B2 + [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) 완료(Godot 참조 85개 → Quaternius 79 + M2M 3 + 자체 저작 1, 리네임 15개) → **B3**(저작 파일 구성 — 캐릭터를 `characters/`에 배치, `animations/` 정리, 애니 `.blend`의 `rig-human-v2.blend` 링크 경로 `library-override-fix.py`로 재지정) → B4~B7 Blender 병합 빌드 → C Godot remap |
 
 ---
 
@@ -58,3 +58,4 @@
 | 2026-09-03 | Phase 5 A2~A5 완료 — 위키 requirements/architecture/guidelines/glossary와 통합 스냅샷을 단일 `m2m` 라이브러리 + Mesh2Motion Rigify 리그 + `blender/vendor/mesh2motion/` 벤더링 기준으로 개정. 단일 라이브러리 이름 `m2m` 확정. 코드/에셋 변경은 B·C에서 진행 |
 | 2026-09-03 | Phase 5 B1 완료 — blender `feat/mesh2motion-animation-source` 브랜치에 upstream `mesh2motion-assets@9ba8216`의 human 카테고리 CC0 파일 98개를 `vendor/mesh2motion/`에 벤더링(+`SOURCES.md`). blender@79cc268 |
 | 2026-09-03 | Phase 5 B2 완료 — Blender에서 `human-mannequin-female.blend`·`rig-human.blend` linked-library 검증(둘 다 0개, CC-SA 미참조). **스켈레톤이 ADR-003 초안과 다름을 발견** — "Rigify `DEF-*` 71본"이 아니라 deform 66본 UE식 네이밍(`DEF-` 없음) + `rig-human.blend`은 Rigify 아닌 수제 컨트롤 릭(`DRV_*`/`CTRL_*` 레이어). ADR-003·requirements·architecture·guidelines·glossary·`SOURCES.md` 정정 |
+| 2026-09-03 | Phase 5 커버리지 감사표 작성 — 이전 세션에서 숫자("88/2")만 남고 실제 대응표가 없던 것을 재구성. Godot 클립 참조 85개(`ual1` 42 + `ual2` 42 + `custom` 1)를 Quaternius 팩 액션 87개 + M2M 클립별 `.blend` 79개에 매핑. 결과: Quaternius 직접 70 / Quaternius 리네임 9 / `_RM` root베이크 3(`ClimbUp_1m`·`Shield_Dash`·`Sword_Dash`) / M2M 갭 대체 2(`Idle_No`→`Reject`, `Sword_Heavy_Combo`→`Sword_Attack_Air_Vertical`) / 자체 저작 1(`Hang`). `m2m` 라이브러리는 upstream 정본 이름 유지. `plan/phase-5/motion-lab-plan-phase-5-coverage-audit.md` |
