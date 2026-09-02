@@ -85,15 +85,16 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   - Quaternius 팩은 편집 불필요한 vendor 스냅샷이라 복사하지 않음 — `quaternius.glb` 빌드가 vendor 경로에서 직접 읽는다.
   - `mannequin_f.blend`·`ual*.blend`·`custom.blend` 폐지는 B6. `.gitattributes`는 `*.blend` LFS 전역 커버라 변경 없음.
   - **[ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) 반영**: `custom/Hang` → `m2m/Ledge_Hang`으로 결정되어 `animation-human-ledge-hang.blend`가 `m2m` 소스 4번째로 추가됨 → B4에서 `animations/`로 복사·relink.
-- [ ] B4. **`quaternius.glb` 빌드** ([커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) "빌드 대상"). `blender/scripts/build-quaternius.py` 신규 작성:
-  `Quaternius-human-packs.blend`(87 액션) 열어 → 화이트리스트 밖 액션 제거(드랍 5: `Idle_ShakeOff`/`Roll_RM`/`Hit_Knockback_RM`/`Sword_Attack_RM`/`Sword_Regular_C_RM`) →
-  `_RM` 3개(`ClimbUp_1m_RM`/`Shield_Dash_RM`/`Sword_Dash_RM`)의 `root` 본 location fcurve 제거 + `_RM` 떼서 리네임 →
-  남은 82개를 NLA 트랙으로 armature에 실어 `export_def_bones=True`로 `godot-test/assets/animations/quaternius.glb` export.
-- [ ] B5. **`m2m.glb` 빌드**. `animation-human-ledge-hang.blend`를 `animations/`로 복사·relink(B3 relink 스크립트 재사용) →
-  `animations/`의 M2M 클립 `.blend` 4개(`reject`/`sword-attack-air-vertical`/`rest-pose`/`ledge-hang`)를 벤더 `combine-and-export.py` 패턴으로 append → 익스포터 샘플러가 deform로 베이크 →
-  액션명 공백 정규화(`Rest Pose`→`Rest_Pose`, `Ledge Hang`→`Ledge_Hang`) → `godot-test/assets/animations/m2m.glb` export.
-- [ ] B6. `mannequin_f.blend`·`custom.blend`·`ual1.blend`·`ual2.blend` 폐지(git 이력 보존) + `.gitignore`/`.gitattributes` 정리 + `.blend1` 잔여 정리
-- [ ] B7. 커밋 (인과관계 메시지 — 벤더링/저작/빌드 분리)
+- [x] B4. **`quaternius.glb` 빌드** — blender@8507216 2026-09-03. `blender/scripts/build-quaternius.py`:
+  `Quaternius-human-packs.blend`(87 액션) → 드랍 5(`Idle_ShakeOff` 미참조 + `Roll_RM`/`Hit_Knockback_RM`/`Sword_Attack_RM`/`Sword_Regular_C_RM`) →
+  `_RM` 3개(`ClimbUp_1m_RM`/`Shield_Dash_RM`/`Sword_Dash_RM`)의 `pose.bones["root"].*` fcurve 전부 제거(제자리화, 다른 로코모션 클립과 동일) + `_RM` 떼서 리네임 →
+  82개를 NLA 트랙으로 armature에 실어 `export_def_bones=True`로 export. `godot-test/assets/animations/quaternius.glb`(5.2MB, 66본, mesh 없음).
+  **발견**: 일부 팩 액션(`Crouch_Walk` 등)이 오브젝트명(`Armature`)과 이름이 겹치는 빈 두 번째 slot을 갖고 있어, NLA strip이 그 빈 slot에 자동 바인딩되면 클립이 2키프레임으로 export됨 → strip마다 fcurve를 실제로 가진 slot으로 `action_slot` 명시 바인딩. 정적 조준 포즈(`Pistol_Aim_*` 3개)는 원본이 무모션이라 2키가 정상.
+- [x] B5. **`m2m.glb` 빌드** — blender@8507216 2026-09-03. `blender/scripts/build-m2m.py`:
+  `animation-human-ledge-hang.blend`를 `animations/`로 복사·relink(basename 매칭) → M2M 클립 `.blend` 4개(`reject`/`sword-attack-air-vertical`/`rest-pose`/`ledge-hang`) 액션을 `rig-human-v2.blend`(컨트롤 릭) 베이스에 append → NLA(위 slot 바인딩 동일) → `export_def_bones`가 제약 결과를 deform로 샘플·베이크 →
+  액션명 공백 정규화(`Rest Pose`→`Rest_Pose`, `Ledge Hang`→`Ledge_Hang`) → `godot-test/assets/animations/m2m.glb`(0.3MB, 66본, mesh 없음). 두 glb의 66본 스켈레톤은 이름·순서까지 동일.
+- [x] B6. blender@8507216 2026-09-03 — `characters/mannequin_f.blend`·`animations/{custom,ual1,ual2}.blend` `git rm`(LFS 이력 보존). `.gitignore`(`*.blend1`)·`.gitattributes`(`*.blend` LFS 전역)는 이미 커버라 변경 없음. `.blend1` 잔여 정리.
+- [x] B7. 커밋 2건 — blender@11dc62f(B3 저작 파일 stage), blender@8507216(B4/B5 빌드 스크립트 + B6 폐지). 아직 push 안 함.
 
 ### C. `godot-test/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
 
