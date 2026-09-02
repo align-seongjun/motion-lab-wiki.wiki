@@ -6,19 +6,19 @@
 motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임을 위한 캐릭터·애니메이션 기초 에셋을 준비·검증하는 프로젝트다. `blender/`(에셋 제작, source of truth)와 `godot-test/`(Godot 검증 플레이그라운드) 두 트랙으로 구성된다. 자세히: [motion-lab-req-overview](motion-lab-req-overview)
 
 ## 캐릭터 리깅
-- FR-ML-001(P0) 여성 마네킹 베이스 리그 — Mesh2Motion `human-mannequin-female`(deform 66본, UE식 네이밍, `DEF-` 접두 없음), `m2m` 애니메이션과 리타겟 없이 호환
-- FR-ML-002(P1) 커스텀 포즈/애니메이션 확장 — 같은 `rig-human.blend` 컨트롤 릭으로 클립당 `.blend` 저작
+- FR-ML-001(P0) 여성 마네킹 베이스 리그 — Mesh2Motion `human-mannequin-female`(deform 66본, UE식 네이밍, `DEF-` 접두 없음), `quaternius`·`m2m` 애니메이션과 리타겟 없이 호환
+- FR-ML-002(P1) 커스텀 포즈/애니메이션 확장 — 두 소스에 없는 동작만 `rig-human.blend` 컨트롤 릭으로 저작(현재 0개)
 
 자세히: [motion-lab-req-character-rig](motion-lab-req-character-rig)
 
 ## 애니메이션 라이브러리
-- FR-ML-010(P0) 단일 라이브러리 `m2m`(Quaternius human 팩 + M2M 추가 클립 병합), Godot `AnimationLibrary` 1개로 임포트
-- FR-ML-011(P1) 라이브러리 애니메이션 전량 사용 보장(죽은 에셋 금지, 커버리지 감사로 병합 대상 선별)
+- FR-ML-010(P0) 출처별 2개 라이브러리 — `quaternius`(Quaternius 팩 프루닝분) + `m2m`(M2M 자체 클립), Godot `AnimationLibrary` 2개로 임포트 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries))
+- FR-ML-011(P1) 두 라이브러리 애니메이션 전량 사용 보장(죽은 에셋 금지, 커버리지 감사로 클립 선별)
 
 자세히: [motion-lab-req-animation-library](motion-lab-req-animation-library)
 
 ## Blender-Godot 익스포트 파이프라인
-- FR-ML-020(P0) glTF(`.glb`) 익스포트, 스켈레톤·이름 보존 — 애니는 `combine-and-export.py`로 단일 `m2m.glb` 병합
+- FR-ML-020(P0) glTF(`.glb`) 익스포트, 스켈레톤·이름 보존 — 애니는 출처별 2개(`quaternius.glb` + `m2m.glb`)로 빌드
 - FR-ML-021(P1) 소스(`blender/`)-파생물(`godot-test/`) 추적 분리, 재익스포트는 수동
 
 자세히: [motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)
@@ -59,8 +59,8 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 자세히: [motion-lab-req-validation](motion-lab-req-validation)
 
 ## 에셋 네이밍 규칙
-- FR-ML-080(P1) 캐릭터 파일명(`{역할}_{성별}`, 신규 파일명은 Phase 5 B3에서 확정)
-- FR-ML-081(P1) 애니메이션 이름(`m2m/Category_Detail`)
+- FR-ML-080(P1) 캐릭터 파일명(게임 export는 `{역할}_{성별}`; Blender 저작·링크 타겟 릭은 `rig-human-v2.blend`)
+- FR-ML-081(P1) 애니메이션 이름(`quaternius/Category_Detail` 또는 `m2m/Category_Detail`)
 
 자세히: [motion-lab-req-asset-naming](motion-lab-req-asset-naming)
 

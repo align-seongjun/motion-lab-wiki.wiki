@@ -1,7 +1,7 @@
 # AnimationTree 블렌드 구조
 
 ## 개요
-`scenes/player/anim_set.gd`의 `AnimSet.build()`가 `AnimationNodeBlendTree`를 코드로 조립한다(씬 에디터에서 수동 배선하지 않음). 모든 클립은 단일 `AnimationLibrary` `m2m`에서 오며, 코드·노드의 애니메이션 참조는 `m2m/{클립}` 형태다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
+`scenes/player/anim_set.gd`의 `AnimSet.build()`가 `AnimationNodeBlendTree`를 코드로 조립한다(씬 에디터에서 수동 배선하지 않음). 클립은 출처별 `AnimationLibrary` 2개 — `quaternius`(Quaternius 팩 풀)와 `m2m`(M2M 자체 클립) — 에서 오며, 코드·노드의 애니메이션 참조는 `quaternius/{클립}` 또는 `m2m/{클립}` 형태다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). `AnimationPlayer`는 두 라이브러리를 한 네임스페이스로 합쳐 재생한다.
 
 ## 구조
 

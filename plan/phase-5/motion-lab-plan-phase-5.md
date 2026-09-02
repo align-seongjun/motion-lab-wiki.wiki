@@ -1,13 +1,15 @@
 # Phase 5 — 애니메이션·리그 소스 mesh2motion 전면 이관
 
-> 근거: [ADR-003](motion-lab-adr-003-mesh2motion-animation-source)
+> 근거: [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) ·
+> [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)
 
 ## 목표
 
 `ual1`/`ual2`/`custom` 3개 애니메이션 라이브러리와 `mannequin_f` 리그를 폐지하고,
 [Mesh2Motion `mesh2motion-assets`](https://github.com/Mesh2Motion/mesh2motion-app)(CC0)의
-마네킹 여성 리그(`rig-human.blend` 수제 컨트롤 릭 + deform 66본) + Quaternius human 팩
-+ Mesh2Motion 추가 클립을 병합한 **단일 애니메이션 라이브러리**로 이관한다.
+마네킹 여성 리그(`rig-human.blend` 수제 컨트롤 릭 + deform 66본)와,
+**출처별 2개 애니메이션 라이브러리**로 이관한다([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)):
+`quaternius.glb`(Quaternius human 팩 프루닝분) + `m2m.glb`(Mesh2Motion 자체 클립).
 
 ## 선행 관계
 
@@ -16,11 +18,12 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
 
 ## 범위
 
-- 애니 소스 일원화(같은 Quaternius 풀을 `ual*` + `custom` 두 갈래로 관리하던 것 통합)
+- 애니 소스를 Mesh2Motion CC0 벤더 트리로 일원화(같은 Quaternius 풀을 `ual*` + `custom` 두 갈래로 관리하던 것 정리)
+- 애니 라이브러리를 출처별 2개로 재구성 — 벤더 풀(`quaternius`, 동결) / M2M 저작분(`m2m`, 가변) ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries))
 - 캐릭터 리그 교체(구 `mannequin_f` UE식 65본 → M2M deform 66본, UE식 네이밍 유지 + `DRV_*`/`CTRL_*` 저작 레이어)
-- 저작 파이프라인 교체(`custom.blend` 단일 파일 → 클립별 `.blend` + `combine-and-export.py`)
+- 자체 저작 클립 폐기(`custom/Hang` → `m2m/Ledge_Hang`)
 - Godot 검증 플레이그라운드의 클립 참조 전면 remap
-- parkour 흉내 동작을 실제 클립으로 교체(선택)
+- parkour 흉내 동작을 실제 클립으로 교체(선택, C8)
 
 ## 작업 항목
 
@@ -36,6 +39,7 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
 - [x] A4. guidelines 개정 — asset-lifecycle(벤더링 섹션 신설, `combine-and-export.py` 병합 파이프라인)
   → 통합 `motion-lab-development-guidelines.md` + 프로젝트 `02-motion-lab/CLAUDE.md` `blender/` 행 — 2026-09-03
 - [x] A5. glossary — `mesh2motion`/`m2m`/`Rigify`/`DEF- 본`/`벤더링` 추가, `UAL`/`custom`은 "(폐지)" 표시로 보존 — 2026-09-03
+- [x] A6. ADR-004 작성(출처별 2개 라이브러리, 단일 `m2m.glb` 병합 폐기) + adr-index/통합 스냅샷 ADR 표 + ADR-003/002에 개정 주석. requirements(animation-library FR-ML-010/011·저작 분기 표, character-rig, export-pipeline FR-ML-020, asset-naming FR-ML-080/081, validation FR-ML-072, licensing, overview, requirements-index) / architecture(animation-tree, climbing-system, tech-stack, repo-structure) / guidelines(asset-lifecycle) / glossary(`quaternius` 신설, `m2m`·`custom`·`UAL` 개정) → 통합 스냅샷 3개. 커버리지 감사표를 `quaternius`/`m2m` 2라이브러리 기준으로 전면 개정. plan/overview 잔여 참조 — 2026-09-03
 
 ### B. `blender/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
 
@@ -60,10 +64,12 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   `rig-variations/human-{sintel,sophia,jay,bunny}.blend`), `CC0-packs/psx-lowpoly/`,
   `graphic-design/`
 
-  **미결 → 해소**: 병합 대상은 [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)로
-  한정한다(Godot 참조 85개 → Quaternius 팩 79 + M2M 클립 3 + 자체 저작 `Hang` 1).
-  Quaternius 팩은 단일 `.blend`에 액션 다발이라 액션 단위 프루닝은 병합/임포트
-  단계에서 처리(B4). M2M 클립별 `.blend` 나머지 76개는 C8 진행 시 추가.
+  **미결 → 해소**: 빌드 대상은 [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)로
+  한정한다. [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)로
+  출처별 2개 라이브러리로 개정 — `quaternius.glb`(Quaternius 팩 82개) + `m2m.glb`(M2M
+  클립 4개: `reject`/`sword-attack-air-vertical`/`rest-pose`/`ledge-hang`).
+  Quaternius 팩은 단일 `.blend`에 액션 다발이라 액션 단위 프루닝은 빌드 단계에서
+  처리(B4). M2M 클립별 `.blend` 나머지 75개는 C8 진행 시 추가.
 - [x] B2. linked-library 검증 (Blender) — 2026-09-03. `human-mannequin-female.blend`·
   `rig-human.blend` 모두 linked library 0개·missing file 0개·override 0개, CC-SA 미참조. ✅
   **발견**: 스켈레톤이 ADR-003 서술("Rigify deform `DEF-*` 71본")과 달랐다 —
@@ -72,38 +78,50 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   `CTRL_*`/`POLE_*`, deform가 `COPY_TRANSFORMS`로 `DRV_*` 추종). ADR-003 및
   requirements/architecture/guidelines/glossary 통합·세분화 문서를 이에 맞게 정정함
   (wiki 커밋). 저작·remap 전제(네이밍 UE식 유지 → 클립 이름 사실상 1:1)는 오히려 강화.
-- [ ] B3. 저작 파일 구성 — 캐릭터를 `characters/`에 배치(신규 파일명), `animations/`에 병합 소스 정리
-- [ ] B4. [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)의 "B4 병합 대상"대로 Quaternius 팩 액션 프루닝 + `animation-human-{reject,sword-attack-air-vertical,rest-pose}.blend` 선별 → `combine-and-export.py`로 단일 `m2m.glb` 병합 export. M2M 클립별 액션명 공백은 `Underscore_Case`로 정규화
-- [ ] B5. 갭 2개 대체 반영 — `Idle_No`→`Reject`, `Sword_Heavy_Combo`→`Sword_Attack_Air_Vertical`;
-  `_RM`만 있는 클립(`Shield_Dash`/`Sword_Dash`/`ClimbUp_1m`)은 root 베이크아웃
-- [ ] B6. `mannequin_f.blend`·`custom.blend`·`ual1.blend`·`ual2.blend` 폐지(git 이력 보존) + `.gitignore`/`.gitattributes` 정리
-- [ ] B7. 커밋 (인과관계 메시지)
+- [x] B3. 저작 파일 구성 — 2026-09-03.
+  - `vendor/.../rigs/rig-human.blend`(CTRL_COG 컨트롤 릭 + Mannequin 메시, 본 141 = deform 66 + DRV 66 + IK 컨트롤) → `characters/rig-human-v2.blend` 복사.
+  - 병합 소스 M2M 클립 3개(`animation-human-{reject,sword-attack-air-vertical,rest-pose}.blend`)를 `animations/`로 복사.
+  - **발견**: 그 3개의 라이브러리 override 참조가 `//` 상대경로가 아니라 upstream 저자 머신의 Windows 절대경로(`C:\git\mesh2motion-assets\rigs\rig-human.blend`)였다 — 벤더 `library-override-fix.py`의 `startswith("//")` 조건으론 안 잡힘. basename 매칭으로 relink 스크립트 작성해 `//../characters/rig-human-v2.blend`로 재지정, override(armature/Mannequin)·액션 해소 확인(`is_missing=false`).
+  - Quaternius 팩은 편집 불필요한 vendor 스냅샷이라 복사하지 않음 — `quaternius.glb` 빌드가 vendor 경로에서 직접 읽는다.
+  - `mannequin_f.blend`·`ual*.blend`·`custom.blend` 폐지는 B6. `.gitattributes`는 `*.blend` LFS 전역 커버라 변경 없음.
+  - **[ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) 반영**: `custom/Hang` → `m2m/Ledge_Hang`으로 결정되어 `animation-human-ledge-hang.blend`가 `m2m` 소스 4번째로 추가됨 → B4에서 `animations/`로 복사·relink.
+- [ ] B4. **`quaternius.glb` 빌드** ([커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) "빌드 대상"). `blender/scripts/build-quaternius.py` 신규 작성:
+  `Quaternius-human-packs.blend`(87 액션) 열어 → 화이트리스트 밖 액션 제거(드랍 5: `Idle_ShakeOff`/`Roll_RM`/`Hit_Knockback_RM`/`Sword_Attack_RM`/`Sword_Regular_C_RM`) →
+  `_RM` 3개(`ClimbUp_1m_RM`/`Shield_Dash_RM`/`Sword_Dash_RM`)의 `root` 본 location fcurve 제거 + `_RM` 떼서 리네임 →
+  남은 82개를 NLA 트랙으로 armature에 실어 `export_def_bones=True`로 `godot-test/assets/animations/quaternius.glb` export.
+- [ ] B5. **`m2m.glb` 빌드**. `animation-human-ledge-hang.blend`를 `animations/`로 복사·relink(B3 relink 스크립트 재사용) →
+  `animations/`의 M2M 클립 `.blend` 4개(`reject`/`sword-attack-air-vertical`/`rest-pose`/`ledge-hang`)를 벤더 `combine-and-export.py` 패턴으로 append → 익스포터 샘플러가 deform로 베이크 →
+  액션명 공백 정규화(`Rest Pose`→`Rest_Pose`, `Ledge Hang`→`Ledge_Hang`) → `godot-test/assets/animations/m2m.glb` export.
+- [ ] B6. `mannequin_f.blend`·`custom.blend`·`ual1.blend`·`ual2.blend` 폐지(git 이력 보존) + `.gitignore`/`.gitattributes` 정리 + `.blend1` 잔여 정리
+- [ ] B7. 커밋 (인과관계 메시지 — 벤더링/저작/빌드 분리)
 
 ### C. `godot-test/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
 
 > C3~C6·C9의 클립명 교체는 전부 [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit)의
-> "리네임 목록"을 따른다 — 15개만 이름이 바뀌고 나머지는 `ual1|ual2` → `m2m` prefix 치환.
+> "리네임 목록"을 따른다 — `직접`은 `ual1|ual2` → `quaternius` prefix 치환, 아래 15개만
+> 이름도 바뀐다(그중 `Idle_No`/`Sword_Heavy_Combo`/`Hang`/`A_TPose`는 `m2m/`로).
 > `player.gd` 참조는 grep 기준 84곳(테스트 코드 포함하면 더 많음).
 
 - [ ] C1. 브랜치 생성
-- [ ] C2. 새 캐릭터 `.glb` + 단일 애니 라이브러리 `.glb` 배치, `ual1`/`ual2`/`custom` `.glb`+`.import` 제거
-- [ ] C3. `player.tscn` — `AnimationLibrary` ExtResource·`libraries/*` 항목·`AnimationTree` 블렌드 노드 클립명 교체, `Mannequin` 노드 메시 교체
+- [ ] C2. 새 캐릭터 `.glb` + 애니 라이브러리 `.glb` **2개**(`quaternius.glb`·`m2m.glb`) 배치 + `.import`(둘 다 `animation_library`), `ual1`/`ual2`/`custom` `.glb`+`.import` 제거. 게임 캐릭터 export 파일명 확정
+- [ ] C3. `player.tscn` — `AnimationLibrary` ExtResource 2개·`libraries/*` 항목(`quaternius`/`m2m`)·`AnimationTree` 블렌드 노드 클립명 교체, `Mannequin` 노드 메시 교체
 - [ ] C4. `anim_set.gd` — `STANCES` 포인트 테이블 + `FORCE_LOOP` 클립명 remap
-- [ ] C5. `player.gd` — 클립 참조 ~90곳 remap(`STANCE_KEYS`·`EMOTE_KEYS`·전투·구역·climb/hang)
+- [ ] C5. `player.gd` — 클립 참조 ~90곳 remap(`STANCE_KEYS`·`EMOTE_KEYS`·전투·구역·climb/hang), `quaternius/` vs `m2m/` 분기
 - [ ] C6. `scenes/stage/stage.gd`·`scenes/stage/dummy.gd` remap
-- [ ] C7. `HANG_DROP`/`HANG_WALL_GAP` 재실측 — `Ledge_Hang` 포즈 기준
-- [ ] C8. (선택) `_start_climb`/`_advance_climb`를 실제 클립(`Climb_Wall`·`ClimbUp_1m_RM`·`Land_Three_Point`)으로 교체 — 범위 판단 후 별 task로 분리 가능
-- [ ] C9. `test_playground.gd` — 기대 클립명·커버리지 검사(`A_TPose`→`Rest_Pose`) 갱신
+- [ ] C7. `HANG_DROP`/`HANG_WALL_GAP` 재실측 — `m2m/Ledge_Hang` 포즈 기준
+- [ ] C8. (선택) `_start_climb`/`_advance_climb`를 실제 클립으로 교체 — 이때 필요한 M2M parkour 클립(`Climb_Wall`·`Land_Three_Point` 등)을 `m2m.glb` 빌드에 추가. 범위 판단 후 별 task로 분리 가능
+- [ ] C9. `test_playground.gd` — 기대 클립명·커버리지 검사(`A_TPose`→`m2m/Rest_Pose` 제외 필터, 두 라이브러리 순회) 갱신
 - [ ] C10. 헤드리스 골든패스 테스트 통과 확인
 - [ ] C11. 커밋
 
 ### D. 통합 검증·문서 마감
 
-- [ ] D1. 전체 헤드리스 골든패스 테스트 실패 0건 + 커버리지 검사 통과(단일 라이브러리 전량 사용)
+- [ ] D1. 전체 헤드리스 골든패스 테스트 실패 0건 + 커버리지 검사 통과(`quaternius`·`m2m` 두 라이브러리 전량 사용)
 - [ ] D2. Godot 에디터에서 캐릭터 메시·애니 블렌딩 시각 확인 (사용자)
 - [ ] D3. `progress.md` 갱신 (대응 커밋 해시, 확인 체크)
 
 ## 완료 기준
 
-헤드리스 골든패스 실패 0건 + 커버리지 검사 통과 + 사용자 시각 확인 완료 +
-위키 세분화/통합 문서 정합성 확보(ADR-003과 requirements/guidelines가 어긋나지 않음).
+헤드리스 골든패스 실패 0건 + 커버리지 검사 통과(`quaternius`·`m2m` 전량 사용) +
+사용자 시각 확인 완료 + 위키 세분화/통합 문서 정합성 확보(ADR-003/004와
+requirements/guidelines가 어긋나지 않음).

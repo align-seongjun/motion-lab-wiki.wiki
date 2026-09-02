@@ -4,7 +4,7 @@
 |------|----------|
 | 전체 개요 | [motion-lab-req-overview](motion-lab-req-overview) |
 | 캐릭터 리깅 | [motion-lab-req-character-rig](motion-lab-req-character-rig) |
-| 애니메이션 라이브러리(m2m 단일) | [motion-lab-req-animation-library](motion-lab-req-animation-library) |
+| 애니메이션 라이브러리(출처별 2개: quaternius + m2m) | [motion-lab-req-animation-library](motion-lab-req-animation-library) |
 | Blender-Godot 익스포트 파이프라인 | [motion-lab-req-export-pipeline](motion-lab-req-export-pipeline) |
 | 이동·스탠스 시스템 | [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system) |
 | 전투 시스템 | [motion-lab-req-combat-system](motion-lab-req-combat-system) |

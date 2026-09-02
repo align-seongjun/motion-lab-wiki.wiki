@@ -21,4 +21,4 @@
 - Scott Petrovic — Mesh2Motion 프로젝트 메인테이너.
 
 ## 제약사항
-- 커스텀으로 자작한 애니메이션(`m2m` 병합 소스에 없어 직접 저작한 클립)은 자체 제작으로 간주한다 — 베이스 리그·메시는 Mesh2Motion(CC0) 유래다.
+- 커스텀으로 자작한 애니메이션(두 소스에 없어 직접 저작한 클립)은 자체 제작으로 간주한다 — 베이스 리그·메시는 Mesh2Motion(CC0) 유래다. 현재 자체 저작 클립은 0개다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)).

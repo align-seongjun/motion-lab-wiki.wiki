@@ -17,7 +17,7 @@
 - **vault**: 턱보다 높은 정점을 가진 2차 베지어 포물선으로 이동 — 다리가 턱을 스치지 않게 여유(`CLIMB_VAULT_ARC`)를 둔다.
 
 ## 재생 클립
-mantle/vault/hang의 시각 동작은 `m2m` 단일 라이브러리에서 온다. `mannequin_f` 시절 `NinjaJump_Start`/`ClimbUp_1m`로 자세만 흉내 내던 것을, Mesh2Motion이 제공하는 실제 parkour 클립(`Climb_Wall`·`ClimbUp_1m_RM`·`Land_Three_Point`·`Ledge_Hang` 등)으로 교체할 수 있다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source); 실제 배선 여부·범위는 Phase 5 C8에서 판단). `_RM` 변형만 있는 클립은 root 트랙 베이크아웃 후 사용한다.
+mantle/vault/hang의 시각 동작은 `quaternius`·`m2m` 라이브러리에서 온다. `mannequin_f` 시절 `NinjaJump_Start`/`ClimbUp_1m`로 자세만 흉내 내던 것을, 실제 parkour 클립으로 교체할 수 있다 — 현재 hang은 `m2m/Ledge_Hang`(M2M 클립, `custom/Hang` 대체, [motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)), 나머지(`Climb_Wall`·`Land_Three_Point` 등)는 Phase 5 C8에서 `m2m` 라이브러리에 추가 배선 여부·범위를 판단한다. Quaternius 팩에 `_RM` 변형만 있는 climb 클립은 root 베이크아웃 후 `quaternius` 라이브러리에 들어간다.
 
 ## 설계 결정
 **왜 마커 기반이 아니라 지오메트리 실측인가**: 레벨(Stage)에 파쿠르 지점을 하나하나 마킹해두는 대신 충돌 형상만으로 판정하므로, 새 지형을 추가해도 별도 파쿠르 메타데이터 없이 즉시 동작한다. 대가는 판정 로직 자체가 복잡해진다는 것 — 타이밍/거리 상수([motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)의 관련 상수들)가 실측값에 맞춰 촘촘히 튜닝되어 있어, 캐릭터 스케일이나 hang 포즈(`m2m/Ledge_Hang`)를 바꾸면 이 상수들도 다시 재야 한다(`HANG_DROP`, `HANG_WALL_GAP` 주석 참고).

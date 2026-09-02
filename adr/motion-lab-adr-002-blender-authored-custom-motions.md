@@ -6,6 +6,11 @@
 > ADR-003이 이 결정의 핵심 원칙("Godot `.tres` 직접 저작 폐지, 모든 동작은
 > Blender에서 저작")은 계승하되, 저작 리그·구조·라이브러리 구성을 개정한다.
 > 아래 본문은 결정 당시 맥락으로 보존한다.
+>
+> 추가 (2026-09-03, [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)):
+> 유일한 자체 저작 클립이던 `custom/Hang`이 M2M `Ledge_Hang`으로 대체되면서, 이
+> ADR이 규정하던 Blender 수제 저작 경로는 **실사용처가 없는 유휴 상태**가 됐다.
+> "Godot `.tres`에 직접 키를 찍지 않는다"는 원칙만 남는다.
 
 ## 배경
 UAL에 없는 동작(첫 사례: 매달리기 `custom/Hang`)은 초기에 Godot 애니메이션

@@ -9,9 +9,9 @@
 
 | 항목 | 값 |
 |------|-----|
-| **현재 Phase** | Phase 5 착수 — 애니메이션·리그 소스 mesh2motion 전면 이관([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)). Phase 4는 장르/플랫폼 미정이라 계속 보류 |
+| **현재 Phase** | Phase 5 착수 — 애니메이션·리그 소스 mesh2motion 전면 이관([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)). 라이브러리 패키징은 출처별 2개(`quaternius`+`m2m`)로 개정([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)). Phase 4는 장르/플랫폼 미정이라 계속 보류 |
 | **마지막 갱신** | 2026-09-03 |
-| **다음 작업** | Phase 5 A·B1·B2 + [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) 완료(Godot 참조 85개 → Quaternius 79 + M2M 3 + 자체 저작 1, 리네임 15개) → **B3**(저작 파일 구성 — 캐릭터를 `characters/`에 배치, `animations/` 정리, 애니 `.blend`의 `rig-human-v2.blend` 링크 경로 `library-override-fix.py`로 재지정) → B4~B7 Blender 병합 빌드 → C Godot remap |
+| **다음 작업** | Phase 5 A·B1·B2·B3 + [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) 완료. **설계 개정**: 단일 `m2m.glb` → 출처별 2개(`quaternius.glb` 벤더 풀 82개 / `m2m.glb` M2M 자체 클립 4개), `custom/Hang`→`m2m/Ledge_Hang`(자체 저작 0), 커스텀 병합 스크립트 불필요 — [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) + 위키 전면 개정(A6). → **B4**(`blender/scripts/build-quaternius.py` → `quaternius.glb`) → B5(`m2m.glb`) → B6~B7 → C Godot remap(2 라이브러리) |
 
 ---
 
@@ -25,7 +25,7 @@
 | [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 3 — GitHub 연동(private 코드 + public 위키 캐리어) | [계획](motion-lab-plan-phase-3) | `motion-lab-blender`/`motion-lab-godot` private, `motion-lab-wiki` public(+Wiki) push 완료. 위키는 placeholder 병합 후 `main:master` push |
 | [x] 2026-09-03 | [x] blender@231f343 godot@cc36e73 2026-09-03 | [ ] | 3.x — 커스텀 동작 파이프라인 이관 (Godot `.tres` → Blender) | [ADR-002](motion-lab-adr-002-blender-authored-custom-motions) | `custom/Hang`을 `custom.blend`(스웨이 루프)로 재저작, `custom.glb`로 이관. 헤드리스 골든패스 실패 0건. 에디터 육안 확인 대기 |
 | [x] 2026-09-02 | [ ] | [ ] | 4 — 추가 에셋 확장(타겟 장르/플랫폼 확정 후) | [계획](motion-lab-plan-phase-4) | 장르/플랫폼 미정이라 착수 보류 |
-| [x] 2026-09-03 | [ ] | [ ] | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source). `ual1`/`ual2`/`custom` + `mannequin_f` 폐지 → Mesh2Motion `rig-human.blend` 컨트롤 릭(deform 66본 UE식) + Quaternius/M2M 병합 단일 라이브러리 `m2m`. Phase 4보다 먼저(장르 무관). A·B1·B2 완료, B3 진행 예정 |
+| [x] 2026-09-03 | [ ] | [ ] | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source)+[ADR-004](motion-lab-adr-004-provenance-split-animation-libraries). `ual1`/`ual2`/`custom` + `mannequin_f` 폐지 → M2M `rig-human.blend` 컨트롤 릭(deform 66본 UE식) + 출처별 2개 라이브러리(`quaternius` 벤더 풀 / `m2m` M2M 자체 클립). Phase 4보다 먼저. A·B1·B2·B3 완료, B4 진행 예정 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -59,3 +59,5 @@
 | 2026-09-03 | Phase 5 B1 완료 — blender `feat/mesh2motion-animation-source` 브랜치에 upstream `mesh2motion-assets@9ba8216`의 human 카테고리 CC0 파일 98개를 `vendor/mesh2motion/`에 벤더링(+`SOURCES.md`). blender@79cc268 |
 | 2026-09-03 | Phase 5 B2 완료 — Blender에서 `human-mannequin-female.blend`·`rig-human.blend` linked-library 검증(둘 다 0개, CC-SA 미참조). **스켈레톤이 ADR-003 초안과 다름을 발견** — "Rigify `DEF-*` 71본"이 아니라 deform 66본 UE식 네이밍(`DEF-` 없음) + `rig-human.blend`은 Rigify 아닌 수제 컨트롤 릭(`DRV_*`/`CTRL_*` 레이어). ADR-003·requirements·architecture·guidelines·glossary·`SOURCES.md` 정정 |
 | 2026-09-03 | Phase 5 커버리지 감사표 작성 — 이전 세션에서 숫자("88/2")만 남고 실제 대응표가 없던 것을 재구성. Godot 클립 참조 85개(`ual1` 42 + `ual2` 42 + `custom` 1)를 Quaternius 팩 액션 87개 + M2M 클립별 `.blend` 79개에 매핑. 결과: Quaternius 직접 70 / Quaternius 리네임 9 / `_RM` root베이크 3(`ClimbUp_1m`·`Shield_Dash`·`Sword_Dash`) / M2M 갭 대체 2(`Idle_No`→`Reject`, `Sword_Heavy_Combo`→`Sword_Attack_Air_Vertical`) / 자체 저작 1(`Hang`). `m2m` 라이브러리는 upstream 정본 이름 유지. `plan/phase-5/motion-lab-plan-phase-5-coverage-audit.md` |
+| 2026-09-03 | Phase 5 B3 완료 — Blender 파일 구성. `vendor/.../rig-human.blend`(CTRL_COG 컨트롤 릭 141본 + Mannequin 메시) → `characters/rig-human-v2.blend` 복사. M2M 갭 클립 3개(`reject`/`sword-attack-air-vertical`/`rest-pose`)를 `animations/`로 복사. 그 3개의 라이브러리 override 참조가 upstream 저자 Windows 절대경로(`C:\git\...\rig-human.blend`)라 basename 매칭 relink 스크립트로 `//../characters/rig-human-v2.blend` 재지정, override·액션 해소 확인 |
+| 2026-09-03 | Phase 5 설계 개정 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)) — 단일 `m2m.glb` 병합 폐기 → 출처별 2개 라이브러리. B3에서 벤더 파일 구조 조사 결과: Quaternius 팩(87 액션)은 deform 66본 직접 키잉·제약 0개로 무손질에 가깝게 쓸 수 있고, M2M 자체 클립만 컨트롤 릭 키잉이라 굽기 필요. `.glb`는 부분 갱신 불가라 통짜 병합 시 클립 하나 수정에도 전체 재빌드+큰 LFS blob 재커밋. → `quaternius.glb`(팩 프루닝 82개, 동결) + `m2m.glb`(M2M 클립 4개, 가변). `custom/Hang`→`m2m/Ledge_Hang`으로 자체 저작 클립 0개. 커스텀 병합 스크립트 불필요. ADR-004 작성 + 위키 requirements/architecture/guidelines/glossary/통합 스냅샷 3개 + 커버리지 감사표 전면 개정(A6) |

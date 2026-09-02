@@ -12,16 +12,18 @@
 - 애니메이션·리그·마네킹 여성 메시의 단일 소스는 [Mesh2Motion `mesh2motion-assets`](https://github.com/Mesh2Motion/mesh2motion-app)(CC0)다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
 - upstream에서 **human 카테고리 CC0 파일만** 선별 복사한다(ADR-003 "벤더링 대상" 목록). 다른 종족 릭과 CC-BY-SA 서브트리는 제외한다.
 - 같은 디렉토리의 `SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을 명기한다. upstream을 새로 당길 때 이 파일을 갱신한다.
-- **벤더 트리는 직접 편집하지 않는다.** 저작은 항상 `blender/animations/`·`blender/characters/`의 파생 `.blend`에서 한다.
+- **벤더 트리는 직접 편집하지 않는다.** 저작은 항상 `blender/animations/`·`blender/characters/`·`blender/scripts/`의 파생물에서 한다.
 
-## 커버리지: `m2m` 병합 소스와 커스텀
-- 이동·전투·감정표현·상호작용 동작은 단일 라이브러리 `m2m`(Quaternius human 팩 + Mesh2Motion 추가 클립)에서 온다.
-- 병합 소스에 이미 있는 동작은 아무것도 저작하지 않고 커버리지 감사 매핑 + 코드 딕셔너리에 `m2m/{클립}` 이름만 등록한다.
-- 병합 소스 어디에도 없는 동작만, Mesh2Motion `rig-human.blend`(수제 컨트롤 릭 — deform 66본 + `DRV_*`/`CTRL_*` 레이어, Rigify 아님)를 Library Override로 링크 + Action Editor로 **클립당 `.blend` 1개**를 `blender/animations/`에 저작한다(`DRV_*`/`CTRL_*` 회전 키프레임 + hip 위치 키프레임만). Godot `.tres`에 직접 키를 찍지 않는다.
+## 커버리지: `quaternius` / `m2m` 라이브러리
+출처별 2개 라이브러리다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)):
+- **`quaternius`** — Quaternius 팩(`Quaternius-human-packs.blend`)에서 참조되는 액션만 남긴 것. Quaternius에 있는 동작이 필요하면 `quaternius.glb` 빌드 화이트리스트 + 커버리지 감사 매핑 + 코드 딕셔너리에 `quaternius/{클립}` 등록.
+- **`m2m`** — Quaternius에 없어 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에서 가져온 것. 해당 `.blend`를 `blender/animations/`에 복사·relink 후 `m2m.glb` 빌드 대상에 추가 + 코드에 `m2m/{클립}` 등록.
+- 두 소스 어디에도 없는 동작만 `rig-human.blend` 컨트롤 릭으로 직접 저작한다(현재 0개). Godot `.tres`에 직접 키를 찍지 않는다.
 - 저작 위치 판단 기준은 [motion-lab-req-animation-library](motion-lab-req-animation-library)의 "동작 저작 분기" 참고.
 
-## 병합·재익스포트 시점
-- `blender/animations/`의 클립별 `.blend`(+ 벤더링 소스)를 `python-scripts/combine-and-export.py`로 병합해 **단일 `m2m.glb`** 하나로 내보낸다. 클립을 추가/수정했다면 이 스크립트를 다시 돌려 `godot-test/assets/animations/m2m.glb`를 갱신한다.
+## 빌드·재익스포트 시점
+- **`quaternius.glb`** — `blender/scripts/`의 단일 소스 스크립트(팩 파일 열어 액션 프루닝 + `_RM` 3개 root 베이크아웃 → `export_def_bones` export). Quaternius 팩은 벤더링 후 사실상 안 바뀌므로 한 번 빌드하면 동결. 참조 클립 목록이 늘 때만 다시 돌린다.
+- **`m2m.glb`** — `blender/animations/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합. 클립을 추가/수정하면 이것만 다시 돌려 `godot-test/assets/animations/m2m.glb`를 갱신한다(통짜 glb 재빌드 부담이 작은 쪽에만 국한된다).
 - `blender/characters/`의 캐릭터 `.blend`를 수정했다면 대응 `.glb`를 `godot-test/assets/characters/`로 수동 재익스포트한다.
 - 자동 동기화는 없다([motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)). 재익스포트/재병합 후에는 반드시 [motion-lab-req-validation](motion-lab-req-validation)의 헤드리스 테스트를 돌려 리그·애니메이션 배선과 커버리지가 깨지지 않았는지 확인한다.
 

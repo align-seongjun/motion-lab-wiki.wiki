@@ -19,7 +19,7 @@ motion-lab은 최종 게임(장르·플랫폼 미정)의 캐릭터·애니메이
 ## 패키지/의존성
 - Godot 4.7 (GL Compatibility) — 별도 애드온 없이 순정 GDScript.
 - Blender — 버전 미확인(추후 확인).
-- 외부 애니메이션: Quaternius UAL(CC0).
+- 외부 애니메이션·리그: Mesh2Motion `mesh2motion-assets`(CC0) — Quaternius human 팩 + M2M 클립. 출처별 라이브러리 2개(`quaternius`/`m2m`)로 빌드([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). (구 Quaternius UAL은 Phase 5에서 폐지)
 
 ## 리스크
 - **레포 이름 미확정**: `blender`/`godot-test`가 실제 GitHub 레포로 옮겨갈 때 이름이 바뀔 수 있다([motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)) — 문서 내 remote 이름은 그때 갱신이 필요하다.

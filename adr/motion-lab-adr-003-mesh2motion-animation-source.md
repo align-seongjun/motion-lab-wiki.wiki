@@ -2,6 +2,13 @@
 
 > 최초 작성일: 2026-09-03
 > 상태: Accepted
+>
+> 개정 (2026-09-03): 아래 "결정"의 **라이브러리 패키징 하위 결정(단일 `.glb`
+> 라이브러리 하나로 병합)** 은 [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)로
+> 대체됐다 — 출처별 2개(`quaternius` + `m2m`)로 분리한다. 나머지(소스 일원화,
+> 스켈레톤 교체, 저작 파이프라인, human-only 벤더링, 커버리지 갭 대체 클립 선정)는
+> 그대로 유효하다. 또한 `custom/Hang` 자체 저작은 M2M `Ledge_Hang`으로 대체돼
+> 없어졌다.
 
 ## 배경
 
@@ -46,9 +53,11 @@
   본 이름을 참조하지 않으므로(클립 이름만 참조) 스켈레톤 교체는 코드에 영향이 없다.
   본 이름은 재명명하지 않고 그대로 쓴다.
 - **애니메이션**: `ual1`/`ual2`/`custom` 세 라이브러리를 폐지하고, Quaternius human
-  팩 + 필요한 Mesh2Motion 추가 클립을 `combine-and-export.py`로 병합해 **단일
-  `.glb` 라이브러리** 하나로 내보낸다. Godot에는 라이브러리 1개로 임포트하고 코드
-  참조는 `{lib}/{clip}`에서 새 단일 라이브러리 이름 기준으로 remap한다.
+  팩 + 필요한 Mesh2Motion 추가 클립으로 라이브러리를 재구성한다. Godot 코드 참조는
+  `{lib}/{clip}`에서 새 라이브러리 이름 기준으로 remap한다.
+  → **[ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)로 개정**:
+  단일 `.glb` 하나가 아니라 출처별 2개(`quaternius.glb` = Quaternius 팩 프루닝분,
+  `m2m.glb` = M2M 자체 저작 클립)로 나눈다.
 - **저작 파이프라인**: "동작은 Blender에서 저작한다"는 원칙(ADR-002)은 유지한다.
   단 저작 리그·구조·병합 방식을 Mesh2Motion 것으로 바꾼다 — 클립당 `.blend` 1개
   (`rig-human.blend`을 Library Override로 링크 + Action Editor, `DRV_*`/`CTRL_*`
@@ -63,15 +72,19 @@
 
 ### 커버리지 갭 (대체 결정)
 
-현재 Godot 코드가 참조하는 클립 중 Mesh2Motion에 대응이 없는 2개:
+현재 Godot 코드가 참조하는 클립 중 Quaternius 팩에 대응이 없어 M2M 자체 클립으로
+대체하는 것 — 이들은 `m2m` 라이브러리로 간다([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)):
 
-| 폐지되는 참조 | 대체 | 비고 |
+| 폐지되는 참조 | 대체 (`m2m/…`) | 비고 |
 |---|---|---|
 | `ual2/Idle_No` | `Reject` (거부 제스처) | 완전 동일하진 않음. 필요 시 후속 자작 |
 | `ual2/Sword_Heavy_Combo` | `Sword_Attack_Air_Vertical` | 강공격 2번째 프리셋. 필요 시 후속 자작 |
+| `custom/Hang` | `Ledge_Hang` (`animation-human-ledge-hang.blend`) | ADR-004에서 결정. 자체 저작 `custom.blend` 재저작 대신 M2M 턱 매달림 클립 채택. 포즈가 정확히 같진 않음 → `HANG_DROP`/`HANG_WALL_GAP` 재실측(Phase 5 C7) |
+| `ual*/A_TPose` | `Rest_Pose` (`animation-human-rest-pose.blend`) | 기준 포즈. 커버리지 검사 제외 |
 
-`Shield_Dash`/`Sword_Dash`는 `_RM` 변형만 존재 → root 트랙을 베이크아웃해 사용.
-`ClimbUp_1m`도 `ClimbUp_1m_RM`만 존재 → 동일 처리.
+`Shield_Dash`/`Sword_Dash`는 Quaternius 팩에 `_RM` 변형만 존재 → root 트랙을
+베이크아웃해 `quaternius` 라이브러리에 넣는다. `ClimbUp_1m`도 `ClimbUp_1m_RM`만
+존재 → 동일 처리.
 
 ## 근거
 
@@ -117,7 +130,8 @@
   **이 ADR로 대체(Superseded)된다.** ADR-002의 핵심 원칙("Godot `.tres` 직접 저작
   폐지, 모든 동작은 Blender에서 저작")은 계승하되, 저작 리그(`mannequin_f` →
   Mesh2Motion `rig-human.blend` 컨트롤 릭)·구조(`custom.blend` 단일 파일 → 클립별
-  `.blend` + 병합 스크립트)·`ual`/`custom` 이원 구성(→ 단일 라이브러리)을 모두 개정한다.
+  `.blend` + 빌드 스크립트)·`ual`/`custom` 이원 구성(→ 출처별 2개 라이브러리
+  `quaternius`+`m2m`, [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries))을 모두 개정한다.
 
 ## 번복 조건
 
