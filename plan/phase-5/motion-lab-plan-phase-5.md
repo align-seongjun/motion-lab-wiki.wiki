@@ -40,8 +40,30 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
 
 ### B. `blender/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
 
-- [ ] B1. 브랜치 생성 + `vendor/mesh2motion/`에 CC0 확인 파일만 선별 복사 + `SOURCES.md`
-  (upstream URL·커밋 SHA `9ba8216`·파일별 CC0·CC-SA 서브트리 제외 명기)
+- [ ] B1. 브랜치 생성 + `vendor/mesh2motion/`에 **human 카테고리 CC0 파일만** 선별 복사 + `SOURCES.md`
+  (upstream URL·커밋 SHA `9ba8216`·파일별 CC0·제외 항목 명기)
+
+  **벤더링 대상 (human only):**
+  - `rigs/rig-human.blend` — human 마스터 릭(스켈레톤 + 모델 + 기본 애니)
+  - `rigs/human/animation-human-*.blend` — Mesh2Motion human 추가 클립 (B4에서 커버리지 기준 하위 선별)
+  - `rigs/human-pose/human-poses.blend` — 포즈 레퍼런스
+  - `rig-variations/human-mannequin-female.blend` — 마네킹 여성 메시(캐릭터)
+  - `rig-bone-templates/rigify-human-template.{blend,glb}` + `game-ready-fix.txt`
+  - `CC0-packs/Quaternius/Quaternius-human-packs.blend` + `License.txt`
+  - `3d-models/model-mannequin-female.blend` — 마네킹 여성 모델링 원본 (선택)
+  - `python-scripts/combine-and-export.py` (+ `rename-bones-map.py`, `library-override-fix.py`)
+  - 루트 `LICENSE`, `ANIMATOR-README.md`, `MODELER-README.md`
+
+  **제외:** 다른 종족 릭(`rig-{bird,dragon,fox,horse,kaiju,shark,snake,spider}*`,
+  대응 `rig-variations`/`3d-models`), CC-BY-SA 서브트리(`3d-models/CC-SA/`,
+  `rig-variations/human-{sintel,sophia,jay,bunny}.blend`), `CC0-packs/psx-lowpoly/`,
+  `graphic-design/`
+
+  **미결**: `animation-human-*.blend` 79개 + Quaternius 팩 전량을 다 넣으면 라이브러리
+  클립 수가 컨트롤러 참조보다 많아져 [FR-ML-011](motion-lab-req-animation-library)
+  커버리지 검사가 깨진다 → **커버리지 감사 매핑 대상 + 갭 대체 + (C8 진행 시)
+  parkour 클립**으로 한정. Quaternius 팩은 단일 `.blend`에 액션 다발이라 액션
+  단위 프루닝은 병합/임포트 단계에서 처리(B4).
 - [ ] B2. `human-mannequin-female.blend` linked-library 검증 — CC-SA `.blend` 미참조 확인 (Blender에서 확인)
 - [ ] B3. 저작 파일 구성 — 캐릭터를 `characters/`에 배치(신규 파일명), `animations/`에 병합 소스 정리
 - [ ] B4. 커버리지 감사 결과대로 필요한 `animation-human-*.blend` 선별 → `combine-and-export.py`로 단일 `.glb` 병합 export

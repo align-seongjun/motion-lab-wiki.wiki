@@ -49,10 +49,11 @@
   (Rigify 릭에 Library Override + Action Editor, rotation 키프레임 + hip 위치
   키프레임만) → `combine-and-export.py`로 병합 export. `custom.blend`에
   `mannequin_f` 리그로 저작하던 ADR-002의 메커니즘은 폐지한다.
-- **벤더링**: `mesh2motion-assets`에서 CC0로 확인된 파일만 `blender/vendor/mesh2motion/`
-  에 선별 복사하고 `SOURCES.md`(upstream URL·커밋 SHA·파일별 라이선스)를 둔다.
-  저장소의 CC-BY-SA 서브트리(`3d-models/CC-SA/`, `rig-variations/human-{sintel,sophia,jay,bunny}.blend`)
-  는 **의도적으로 제외**한다.
+- **벤더링**: `mesh2motion-assets`에서 **human 카테고리의 CC0 파일만**
+  `blender/vendor/mesh2motion/`에 선별 복사하고 `SOURCES.md`(upstream URL·커밋
+  SHA·파일별 라이선스)를 둔다. 다른 종족 릭(bird/dragon/fox/horse/kaiju/shark/
+  snake/spider)과 저장소의 CC-BY-SA 서브트리(`3d-models/CC-SA/`,
+  `rig-variations/human-{sintel,sophia,jay,bunny}.blend`)는 **제외**한다.
 
 ### 커버리지 갭 (대체 결정)
 
