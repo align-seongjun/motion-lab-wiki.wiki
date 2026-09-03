@@ -8,8 +8,8 @@ Blender가 원본(source of truth)이고, Godot 쪽 `.glb`는 항상 Blender에�
 ### FR-ML-020: glTF 익스포트
 - **우선순위**: P0
 - **설명**: `blender/characters/*.blend`는 glTF Binary(`.glb`)로 내보내 `godot-test/assets/characters/`에 반영한다. 애니메이션은 **출처별 2개 `.glb`**로 빌드해 `godot-test/assets/animations/`에 반영한다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)):
-  - `quaternius.glb` — `blender/vendor/mesh2motion/CC0-packs/Quaternius/Quaternius-human-packs.blend`에서 참조 클립만 남기고 `_RM` 3개 root 베이크아웃 후 export (단일 소스 스크립트)
-  - `m2m.glb` — `blender/animations/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합 export
+  - `quaternius.glb` — `blender/animations/quaternius/*.blend` 82개(팩에서 `extract-quaternius.py`로 1회 추출, 프루닝·`_RM` 베이크아웃 반영)를 순회 append 후 export ([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files))
+  - `m2m.glb` — `blender/animations/m2m/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합 export
 - **수용 기준**: 내보낸 두 `.glb`를 Godot이 재임포트해도 스켈레톤 계층·애니메이션 이름이 그대로 유지된다.
 
 ### FR-ML-021: 소스-파생물 추적 분리

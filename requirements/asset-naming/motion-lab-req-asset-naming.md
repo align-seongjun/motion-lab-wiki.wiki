@@ -17,4 +17,4 @@ Blender 원본과 Godot 파생물 사이에서 이름이 어긋나면 애니메�
 
 ## 제약사항
 - 두 라이브러리에 들어가는 애니메이션 **클립 이름**(glb 내부, 코드 참조값)은 원본(Quaternius·Mesh2Motion) 명명을 그대로 따르고 임의로 바꾸지 않는다 — 향후 upstream 갱신을 받을 때 이름이 어긋나지 않게 하기 위함. 공백이 든 M2M 액션명(`Rest Pose`·`Ledge Hang`)만 `Underscore_Case`로 정규화한다.
-- 단, `blender/animations/`의 M2M 클립 **작업본 파일명**은 프로젝트 규칙으로 정리한다 — `m2m-<클립>.blend`(= `m2m.glb`로 묶이는 소스임을 표시). 벤더 원본명과의 대응은 `blender/PIPELINE.md`·`build-m2m.py`의 `CLIPS` 테이블에 있다. (파일명만 정리, 클립 이름은 위 규칙대로 원본 유지)
+- 단, `blender/animations/`의 클립 **작업본 파일**은 프로젝트 규칙으로 정리한다 — **출처는 디렉토리**(`animations/m2m/`, `animations/quaternius/`), 클립명은 파일명(kebab-case, 접두사 없음): `animations/m2m/reject.blend`, `animations/quaternius/crouch-walk.blend`. 벤더/팩 원본명과의 대응은 `blender/PIPELINE.md`·`build-*.py`의 `CLIPS` 테이블에 있다. (파일명만 정리, glb 내부 클립 이름은 위 규칙대로 원본 유지)

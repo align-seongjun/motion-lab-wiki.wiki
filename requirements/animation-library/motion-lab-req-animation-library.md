@@ -5,16 +5,16 @@
 
 | 라이브러리 | 출처 | 성격 |
 |---|---|---|
-| **`quaternius`** | 벤더링된 Quaternius human 팩(`Quaternius-human-packs.blend`) 풀에서 참조 클립만 프루닝 + `_RM` 3개 root 베이크아웃 → `quaternius.glb` | 벤더 스냅샷. 한 번 빌드 후 사실상 동결 |
-| **`m2m`** | Mesh2Motion 자체 저작 클립(`rigs/human/animation-human-*.blend`) 중 Quaternius 풀에 없는 것 → `m2m.glb`. 현재 `Reject`/`Sword_Attack_Air_Vertical`/`Rest_Pose`/`Ledge_Hang` 4개, Phase 5 C8에서 parkour 클립 추가 | 저작/추가 버킷. 가변 |
+| **`quaternius`** | `blender/animations/quaternius/*.blend` 82개 — Quaternius 팩에서 `extract-quaternius.py`로 1회 추출(프루닝·`_RM` 3개 root 베이크아웃 반영) → `quaternius.glb` | `m2m`과 동일 저작 모델. 추출 스크립트 재실행은 upstream 재동기화 시에만 ([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)) |
+| **`m2m`** | `blender/animations/m2m/*.blend` — Mesh2Motion 자체 저작 클립 중 Quaternius 풀에 없는 것 → `m2m.glb`. 현재 `Reject`/`Sword_Attack_Air_Vertical`/`Rest_Pose`/`Ledge_Hang` 4개, Phase 5 C8에서 parkour 클립 추가 | 저작/추가 버킷. 가변 |
 
 ## 기능 요구사항
 
 ### FR-ML-010: 출처별 2개 애니메이션 라이브러리
 - **우선순위**: P0
 - **설명**: 애니메이션은 두 갈래로 빌드한다([motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)):
-  - `quaternius.glb` — `blender/vendor/mesh2motion/CC0-packs/Quaternius/Quaternius-human-packs.blend`에서 참조되지 않는 액션을 제거하고 `_RM` 3개의 root 트랙을 베이크아웃한 뒤 `export_def_bones`로 export. 단일 소스라 커스텀 병합 없음.
-  - `m2m.glb` — `blender/animations/`의 M2M 클립별 저작 `.blend`(벤더 `combine-and-export.py` 패턴)를 append → 익스포터 샘플러가 deform 본으로 베이크 → export.
+  - `quaternius.glb` — `blender/animations/quaternius/*.blend` 82개(팩에서 `extract-quaternius.py`로 추출, 프루닝·`_RM` 베이크아웃 반영됨)를 순회 append → `export_def_bones`로 export. 커스텀 병합 없음.
+  - `m2m.glb` — `blender/animations/m2m/`의 M2M 클립별 저작 `.blend`(벤더 `combine-and-export.py` 패턴)를 append → 익스포터 샘플러가 deform 본으로 베이크 → export.
   Godot에는 `res://assets/animations/{quaternius,m2m}.glb`를 `AnimationLibrary` importer로 **2개** 임포트한다.
 - **수용 기준**: 두 라이브러리의 애니메이션이 Godot의 `AnimationPlayer`에 이름 충돌 없이 로드되고, 코드는 `quaternius/{클립}`·`m2m/{클립}` 문자열로 참조한다.
 
@@ -29,9 +29,9 @@
 
 | 상황 | 처리 |
 |------|-----------|
-| Quaternius 팩에 이미 있는 동작 | `quaternius.glb` 빌드의 프루닝 화이트리스트에 추가 + 커버리지 감사 매핑 + 코드 딕셔너리에 `quaternius/{클립}` 등록 |
-| Quaternius 팩엔 없지만 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에 있는 동작 | 해당 `.blend`를 `blender/animations/`에 복사·relink → `m2m.glb` 빌드 대상에 추가 + 코드에 `m2m/{클립}` 등록 (예: `Ledge_Hang`) |
-| 두 소스 어디에도 없는 동작 (현재 사례 없음) | Mesh2Motion `rig-human.blend` 컨트롤 릭을 Library Override로 링크 + Action Editor로 **클립당 `.blend` 1개**를 `blender/animations/`에 저작 → `m2m.glb` 빌드 대상에 추가 → 코드에 `m2m/{클립}` 등록 |
+| Quaternius 팩에 이미 있는 동작 | `extract-quaternius.py`가 이미 82개를 뽑아 `blender/animations/quaternius/`에 둠. 팩에서 더 필요하면 DROP 조정 후 재추출 + `build-quaternius.py` `CLIPS`에 행 추가 + 커버리지 감사 매핑 + 코드에 `quaternius/{클립}` 등록 |
+| Quaternius 팩엔 없지만 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에 있는 동작 | 해당 `.blend`를 `blender/animations/m2m/`에 복사·relink → `m2m.glb` 빌드 대상에 추가 + 코드에 `m2m/{클립}` 등록 (예: `Ledge_Hang`) |
+| 두 소스 어디에도 없는 동작 (현재 사례 없음) | Mesh2Motion `rig-human.blend` 컨트롤 릭을 Library Override로 링크 + Action Editor로 **클립당 `.blend` 1개**를 `blender/animations/m2m/`에 저작 → `m2m.glb` 빌드 대상에 추가 → 코드에 `m2m/{클립}` 등록 |
 
 - **저작 위치는 항상 Blender다.** Godot `.tres`에 직접 키를 찍지 않는다(ADR-002에서 계승).
 - 자체 저작 클립은 현재 프로젝트에 **0개**다 — `custom/Hang`이 `m2m/Ledge_Hang`으로 대체됐다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). 저작이 다시 필요해지면 저작 리그는 Mesh2Motion `rig-human.blend`(deform 66본 + `DRV_*` 드라이버 + `CTRL_*`/`POLE_*` IK 컨트롤, UE식 네이밍, Rigify 아님)다.

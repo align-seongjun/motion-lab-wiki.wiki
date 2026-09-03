@@ -10,7 +10,7 @@ motion-lab은 앞으로 만들 3D 게임에 쓰일 **캐릭터·애니메이션 
 
 ### 1. blender/ — 에셋 제작 (source of truth)
 - 캐릭터 베이스 메시·리그: Mesh2Motion `human-mannequin-female`(deform 66본, UE식 네이밍, `DEF-` 접두 없음; 저작은 `rig-human.blend` 수제 컨트롤 릭) 기반 — 벤더링 소스는 `vendor/mesh2motion/`
-- 애니메이션 라이브러리: 출처별 2개 — `quaternius`(Quaternius 팩 프루닝분) + `m2m`(M2M 자체 클립) ([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries))
+- 애니메이션 라이브러리: 출처별 2개 — `quaternius` + `m2m`, 둘 다 `blender/animations/<출처>/` 클립별 `.blend`에서 빌드 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files))
 - 여기서 만든 결과물을 glTF(`.glb`)로 내보내 Godot 쪽으로 넘긴다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
 
 ### 2. godot-test/ — 검증 플레이그라운드

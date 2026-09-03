@@ -172,22 +172,22 @@ prefix만 바뀌는 `직접`(대부분)은 `ual1|ual2` → `quaternius`. 아래 
 
 ## 빌드 대상
 
-### `quaternius.glb` (B4)
+### `quaternius.glb` (B4 → B9)
 
 `Quaternius-human-packs.blend`(액션 87개)에서:
 - 위 표의 `Q` 소스 클립 **79개**(이름 그대로 70 + 리네임 9) + `_RM` **3개**
   (`ClimbUp_1m_RM`/`Shield_Dash_RM`/`Sword_Dash_RM` → root 베이크아웃 → `_RM` 제거) = **82개**
 - **드랍 5개**: `Idle_ShakeOff`(미참조), `Roll_RM`·`Hit_Knockback_RM`·`Sword_Attack_RM`·`Sword_Regular_C_RM`(non-RM 채택분의 RM 중복)
-- 팩은 단일 `.blend`라 파일 단위 프루닝 불가 — 액션 화이트리스트로 남길 것만 유지 후 `export_def_bones` export
+- [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)에 따라 이 82개가 `blender/animations/quaternius/*.blend`로 추출됨(`extract-quaternius.py`, run-once). 드랍 5·`_RM` 3개 처리는 추출 시점에 반영. `build-quaternius.py`의 `CLIPS` 82행이 이 목록의 정본이며, 빌드는 82파일 순회 append → `export_def_bones` export
 
 ### `m2m.glb` (B4)
 
-`vendor/mesh2motion/rigs/human/`에서 `blender/animations/`로 복사·relink한 클립별 `.blend` **4개**
-(작업본 파일명은 `m2m-<클립>.blend` 규칙, 벤더 원본 대응은 `blender/PIPELINE.md`):
-- `m2m-reject.blend` ← `animation-human-reject.blend` (`Reject`)
-- `m2m-sword-attack-air-vertical.blend` ← `animation-human-sword-attack-air-vertical.blend` (`Sword_Attack_Air_Vertical`)
-- `m2m-rest-pose.blend` ← `animation-human-rest-pose.blend` (`Rest Pose` → `Rest_Pose`)
-- `m2m-ledge-hang.blend` ← `animation-human-ledge-hang.blend` (`Ledge Hang` → `Ledge_Hang`)
+`vendor/mesh2motion/rigs/human/`에서 `blender/animations/m2m/`로 복사·relink한 클립별 `.blend` **4개**
+(출처는 디렉토리, 파일명은 클립명 kebab; 벤더 원본 대응은 `blender/PIPELINE.md`):
+- `animations/m2m/reject.blend` ← `animation-human-reject.blend` (`Reject`)
+- `animations/m2m/sword-attack-air-vertical.blend` ← `animation-human-sword-attack-air-vertical.blend` (`Sword_Attack_Air_Vertical`)
+- `animations/m2m/rest-pose.blend` ← `animation-human-rest-pose.blend` (`Rest Pose` → `Rest_Pose`)
+- `animations/m2m/ledge-hang.blend` ← `animation-human-ledge-hang.blend` (`Ledge Hang` → `Ledge_Hang`)
 
 벤더 `combine-and-export.py` 패턴으로 append → 익스포터 샘플러가 deform로 베이크 → export.
 

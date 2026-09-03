@@ -10,7 +10,7 @@
 | 에셋 교환 포맷 | glTF Binary(`.glb`) | Blender → Godot 파이프라인의 유일한 교환 포맷 |
 | 바이너리 버전 관리 | Git LFS | `*.blend`, `*.glb` 추적 대상([motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)) |
 | 외부 애니메이션·리그 소스 | Mesh2Motion `mesh2motion-assets`(CC0) | Quaternius human 팩 + M2M 추가 클립 + `rig-human.blend` 컨트롤 릭(deform 66본, UE식) + 마네킹 여성 메시. `blender/vendor/mesh2motion/`에 벤더링([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source), [motion-lab-req-licensing](motion-lab-req-licensing)) |
-| 애니 빌드 | 출처별 2개 `.glb`([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)) | `quaternius.glb` = Quaternius 팩 프루닝+`_RM` 베이크아웃 후 export(단일 소스 스크립트); `m2m.glb` = `blender/animations/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합. 둘 다 Blender에서 실행 |
+| 애니 빌드 | 출처별 2개 `.glb`([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)) | 둘 다 `blender/animations/<출처>/`의 클립별 `.blend`에서. `quaternius/`는 팩에서 `extract-quaternius.py`로 1회 추출한 82개(프루닝·`_RM` 베이크아웃 반영); `m2m/`는 벤더 `combine-and-export.py` 패턴. 둘 다 Blender에서 실행 |
 
 ## 근거
 - **glTF를 교환 포맷으로 선택**: Blender와 Godot 양쪽에서 1급 지원하는 포맷 중 스켈레톤·애니메이션·머티리얼을 가장 손실 없이 왕복할 수 있다.

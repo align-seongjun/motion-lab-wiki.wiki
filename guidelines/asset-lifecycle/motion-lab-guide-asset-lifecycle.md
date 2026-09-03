@@ -16,14 +16,14 @@
 
 ## 커버리지: `quaternius` / `m2m` 라이브러리
 출처별 2개 라이브러리다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)):
-- **`quaternius`** — Quaternius 팩(`Quaternius-human-packs.blend`)에서 참조되는 액션만 남긴 것. Quaternius에 있는 동작이 필요하면 `quaternius.glb` 빌드 화이트리스트 + 커버리지 감사 매핑 + 코드 딕셔너리에 `quaternius/{클립}` 등록.
-- **`m2m`** — Quaternius에 없어 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에서 가져온 것. 해당 `.blend`를 `blender/animations/`에 복사·relink 후 `m2m.glb` 빌드 대상에 추가 + 코드에 `m2m/{클립}` 등록.
-- 두 소스 어디에도 없는 동작만 `rig-human.blend` 컨트롤 릭으로 직접 저작한다(현재 0개). Godot `.tres`에 직접 키를 찍지 않는다.
+- **`quaternius`** — Quaternius 팩에서 `extract-quaternius.py`로 1회 추출한 `blender/animations/quaternius/*.blend` 82개. Quaternius에 있는 동작을 더 쓰려면 DROP 조정 후 재추출 + `build-quaternius.py` `CLIPS` + 커버리지 감사 매핑 + 코드에 `quaternius/{클립}` 등록.
+- **`m2m`** — Quaternius에 없어 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에서 가져온 것. 해당 `.blend`를 `blender/animations/m2m/`에 복사·relink 후 `m2m.glb` 빌드 대상에 추가 + 코드에 `m2m/{클립}` 등록.
+- 두 소스 어디에도 없는 동작만 `rig-human.blend` 컨트롤 릭으로 직접 저작한다(`blender/animations/m2m/`, 현재 0개). Godot `.tres`에 직접 키를 찍지 않는다.
 - 저작 위치 판단 기준은 [motion-lab-req-animation-library](motion-lab-req-animation-library)의 "동작 저작 분기" 참고.
 
 ## 빌드·재익스포트 시점
-- **`quaternius.glb`** — `blender/scripts/`의 단일 소스 스크립트(팩 파일 열어 액션 프루닝 + `_RM` 3개 root 베이크아웃 → `export_def_bones` export). Quaternius 팩은 벤더링 후 사실상 안 바뀌므로 한 번 빌드하면 동결. 참조 클립 목록이 늘 때만 다시 돌린다.
-- **`m2m.glb`** — `blender/animations/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합. 클립을 추가/수정하면 이것만 다시 돌려 `godot-test/assets/animations/m2m.glb`를 갱신한다(통짜 glb 재빌드 부담이 작은 쪽에만 국한된다).
+- **`quaternius.glb`** — `build-quaternius.py`가 `blender/animations/quaternius/*.blend` 82개를 순회 append → `export_def_bones` export. 프루닝·`_RM` 베이크아웃은 `extract-quaternius.py`(run-once)가 이미 반영. 클립을 추가/수정하면 해당 파일 + `build-quaternius.py` 재실행. 팩 재추출은 upstream 재동기화 시에만([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)의 절차).
+- **`m2m.glb`** — `blender/animations/m2m/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합. 클립을 추가/수정하면 이것만 다시 돌려 `godot-test/assets/animations/m2m.glb`를 갱신한다.
 - `blender/characters/`의 캐릭터 `.blend`를 수정했다면 대응 `.glb`를 `godot-test/assets/characters/`로 수동 재익스포트한다.
 - 자동 동기화는 없다([motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)). 재익스포트/재병합 후에는 반드시 [motion-lab-req-validation](motion-lab-req-validation)의 헤드리스 테스트를 돌려 리그·애니메이션 배선과 커버리지가 깨지지 않았는지 확인한다.
 
