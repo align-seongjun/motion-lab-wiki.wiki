@@ -18,7 +18,7 @@ GitHub Wiki는 항상 부모 레포의 공개 범위를 물려받으므로, 코�
 `02-motion-lab/`(현재 primary working directory) 자체는 git 저장소가 아니다 — 위 네 개 remote를 로컬에 나란히 두는 컨테이너 폴더 역할만 한다. 프로젝트 메모리 파일(`CLAUDE.md`)도 하위 레포가 아니라 이 컨테이너에 둔다.
 
 ## 벤더링: `blender/vendor/mesh2motion/`
-`blender/` 레포 안에 [Mesh2Motion `mesh2motion-assets`](https://github.com/Mesh2Motion/mesh2motion-app)의 **human 카테고리 CC0 파일만** 선별 복사해 둔다(리그·마네킹 여성 메시·클립별 `.blend`·`combine-and-export.py` 등, [motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source) 벤더링 대상 목록). 같은 디렉토리의 `SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을 명기한다. 이 트리는 upstream 스냅샷이라 직접 편집하지 않는다.
+`blender/` 레포 안에 [Mesh2Motion `mesh2motion-assets`](https://github.com/Mesh2Motion/mesh2motion-app)의 **human 카테고리 CC0 파일만** 선별 복사해 둔다(리그·마네킹 여성 메시·클립별 `.blend`·`combine-and-export.py` 등, [motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source) 벤더링 대상 목록). 같은 디렉토리의 `SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을, `USED.md`에 그중 파이프라인이 실제로 쓰는 7개만 명기한다. 이 트리는 upstream 스냅샷이라 직접 편집하지 않는다.
 
 ## 저작 파생물: `blender/characters/` · `blender/animations/` · `blender/scripts/`
 
