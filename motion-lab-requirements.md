@@ -45,8 +45,8 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 자세히: [motion-lab-req-parkour-system](motion-lab-req-parkour-system)
 
 ## 상호작용 구역
-- FR-ML-060(P0) 구역 감지 및 프롬프트
-- FR-ML-061(P0) 17개 구역별 고유 동작
+- FR-ML-060(P0) 구역 감지 및 프롬프트 (`ZoneManifest.ZONES` 정본, id 집합 일치)
+- FR-ML-061(P0) 구역별 고유 동작 (현재 17개, 6 district 배치)
 - FR-ML-062(P1) sticky 구역 명시적 탈출
 
 자세히: [motion-lab-req-interaction-zones](motion-lab-req-interaction-zones)

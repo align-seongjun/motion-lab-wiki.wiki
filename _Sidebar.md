@@ -5,13 +5,13 @@
 ### 요구사항
 - [전체 개요](motion-lab-req-overview)
 - [캐릭터 리깅](motion-lab-req-character-rig)
-- [애니메이션 라이브러리(UAL1/UAL2/커스텀)](motion-lab-req-animation-library)
+- [애니메이션 라이브러리(quaternius + m2m)](motion-lab-req-animation-library)
 - [Blender-Godot 익스포트 파이프라인](motion-lab-req-export-pipeline)
 - [이동·스탠스 시스템](motion-lab-req-locomotion-system)
 - [전투 시스템](motion-lab-req-combat-system)
 - [파쿠르(오르기·매달리기)](motion-lab-req-parkour-system)
 - [상호작용 구역](motion-lab-req-interaction-zones)
-- [자동 검증(헤드리스 골든패스 테스트)](motion-lab-req-validation)
+- [자동 검증(골든패스 + 클립 단위)](motion-lab-req-validation)
 - [에셋 네이밍 규칙](motion-lab-req-asset-naming)
 - [외부 에셋 라이선스/출처](motion-lab-req-licensing)
 
@@ -24,6 +24,7 @@
 - [오르기 판정 지오메트리](motion-lab-arch-climbing-system)
 - [구역 메타데이터 시스템](motion-lab-arch-zone-system)
 - [헤드리스 테스트 하네스](motion-lab-arch-test-harness)
+- [클립 인스펙터](motion-lab-arch-clip-inspector)
 
 ### 가이드라인
 - [.blend 저장·익스포트·추적 워크플로우](motion-lab-guide-asset-lifecycle)
@@ -35,6 +36,8 @@
 - [Phase 2 — Godot 검증 플레이그라운드](motion-lab-plan-phase-2)
 - [Phase 3 — GitHub 연동(private 코드 + public 위키 캐리어)](motion-lab-plan-phase-3)
 - [Phase 4 — 추가 에셋 확장(타겟 장르/플랫폼 확정 후)](motion-lab-plan-phase-4)
+- [Phase 5 — 애니메이션·리그 소스 mesh2motion 전면 이관](motion-lab-plan-phase-5)
+- [Phase 6 — 검증 플레이그라운드 재설계](motion-lab-plan-phase-6)
 
 ### 기타
 - [용어 사전](motion-lab-glossary)

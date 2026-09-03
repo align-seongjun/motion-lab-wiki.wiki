@@ -98,27 +98,34 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
 
 ### 6D. 문서 마감 (`motion-lab-wiki`, 코드 머지 후 · 전부 제자리 편집)
 
-- [ ] 6D1. architecture — `arch-test-harness`(매니페스트 기반 제약 재작성, 3-스크립트 분리,
-  `run_all.gd`/`run.sh`/`tests/golden/`), `arch-zone-system`(`ZoneManifest` 단일 정본, district),
-  `arch-animation-tree`(stale `ActionAnim` → `ActionA`/`ActionB`/`ActionMix`), `arch-clip-inspector`
-  (신규), `architecture-index`
-- [ ] 6D2. requirements — `req-validation` FR-ML-072~075 확정, `req-interaction-zones`
-  (제약 → `ZoneManifest`, 수용 기준 "매니페스트 기준", district 그룹핑, 17 존 유지),
-  `requirements-index`
-- [ ] 6D3. 통합 스냅샷 재생성 — `motion-lab-architecture.md`, `motion-lab-requirements.md`.
-  `motion-lab-development-guidelines.md`는 asset-lifecycle 한 줄 추가 시에만
-- [ ] 6D4. `setup/motion-lab-setup-placeholder.md` → `setup/motion-lab-setup.md` 실제화
-- [ ] 6D5. `glossary`(클립 인스펙터/ClipProbe/존 매니페스트/골든 스냅샷/루프 이음매),
-  `Home.md`/`_Sidebar.md`(링크 + `_archive` 잔여 문구 정정 + stale 참조 정리)
-- [ ] 6D6. `plan-index`/`motion-lab-plan.md`/`plan-overview`(디렉토리 트리 갱신) + 이 문서 확정
-- [ ] 6D7. `progress.md` — 대응 `[x]` + 레포별 커밋 해시, 변경 로그, 현재 상태 표
+- [x] 6D1. architecture — `arch-test-harness` 재작성(스크립트 5종 + `run.sh` 게이트 + golden,
+  "17 하드코딩" 제약 폐기), `arch-zone-system`(`ZoneManifest` 정본 + district + 제약),
+  `arch-animation-tree`(`ActionAnim` → `ActionA`/`ActionB`/`ActionMix`), `arch-clip-inspector`
+  신설, `architecture-index` 행 추가
+- [x] 6D2. requirements — `req-validation` FR-ML-072~075(6D-0c), `req-interaction-zones`
+  (개요·FR-060/061·제약을 `ZoneManifest`+district 기준으로), `requirements-index`
+- [x] 6D3. 통합 스냅샷 — `motion-lab-architecture.md`(animation-tree/zone-system/test-harness/
+  clip-inspector/ADR 표), `motion-lab-requirements.md`(자동 검증·상호작용 구역 절)
+- [x] 6D4. `setup/motion-lab-setup.md` 실제화(빌드 3스크립트·`run.sh`·인스펙터), placeholder
+  `git rm`, 프로젝트 `CLAUDE.md` 경로 갱신
+- [x] 6D5. `glossary`(클립 인스펙터·`ClipProbe`·`ZoneManifest`·골든 스냅샷·루프 이음매·district),
+  `Home.md`(setup 링크 + 갱신 규칙 절을 제자리 편집 원칙으로 재작성), `plan-index`/`plan-overview`
+  stale 참조 정리 (`_archive`, `mannequin_f` 트리)
+- [x] 6D6. `plan-index`·`motion-lab-plan.md`·`plan-overview` + 이 문서 확정
+- [ ] 6D7. `progress.md` 대응 `[x]` + 레포별 커밋 해시 — godot 브랜치 머지 시점에 최종화
 
 ## 완료 기준
 
 `bash godot-test/tests/run.sh` 종료 코드 0 + 캡처 로그에 allowlist 밖 WARNING/ERROR 없음
-(= 골든패스 fails 0, 86 클립 전부 재생+변형, 이음매 < SEAM_MAX, golden 일치, 매니페스트 ↔ 씬
-1:1, 인스펙터 스모크 통과) + 사용자 육안 패스(인스펙터로 86 클립 순람 + 재설계 세트장 순회) +
-위키 세분화/통합 문서 정합성(`grep`으로 "== 17"/"17개 구역"/"ActionAnim"/"_archive/" 잔여 없음).
+(= 골든패스 fails 0, 클립 85개(−`Rest_Pose`) 전부 재생+변형·rig 무결·golden 일치,
+매니페스트 ↔ 씬 1:1, 인스펙터 스모크 통과) — **자동분 충족(~31s)**.
+남은 것: 사용자 육안 패스(인스펙터로 86 클립 순람 + 재설계 세트장 순회) + 위키 활성 문서
+정합성(현행 arch/req/index/스냅샷에 "== 17 하드코딩"/"단일 `ActionAnim`"/"_archive로 이동"
+서술이 남지 않음 — ADR-001~005·완료된 Phase 문서·progress 변경 로그의 역사적 언급은 보존) +
+godot 브랜치 PR·머지 → `progress.md` 대응 `[x]`.
+
+이음매·`max_bone_pos` 리포트가 드러낸 클립 품질 이슈는 golden으로 잠근 뒤 "하나씩 고치자"
+단계에서 다룬다(범위 내 완료 판정 대상 아님 — 측정·회귀 잠금까지가 Phase 6).
 
 ## 리스크
 

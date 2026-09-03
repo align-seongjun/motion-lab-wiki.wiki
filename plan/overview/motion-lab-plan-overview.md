@@ -7,18 +7,20 @@ motion-lab은 최종 게임(장르·플랫폼 미정)의 캐릭터·애니메이
 ```
 02-motion-lab/                         # 컨테이너(git 저장소 아님)
 ├── blender/                     # git 저장소 — Blender 원본 에셋
-│   ├── characters/mannequin_f.blend
-│   └── animations/{ual1,ual2}.blend
+│   ├── characters/mannequin.blend
+│   ├── animations/quaternius/*.blend  # 82 클립 (extract-quaternius.py 추출)
+│   ├── animations/m2m/*.blend         # 4 클립
+│   └── vendor/mesh2motion/            # CC0 벤더 스냅샷
 ├── godot-test/                  # git 저장소 — Godot 검증 플레이그라운드
 │   ├── assets/{characters,animations}/*.glb
-│   ├── scenes/{player,stage,ui}/
-│   └── tests/test_playground.gd
-└── motion-lab-wiki.wiki/        # 이 위키(로컬 스캐폴드, 추후 public carrier repo에 push)
+│   ├── scenes/{player,stage,ui,inspector}/
+│   └── tests/*.gd + tests/run.sh + tests/golden/clip_metrics.json
+└── motion-lab-wiki.wiki/        # 이 위키(public carrier repo의 Wiki로 push)
 ```
 
 ## 패키지/의존성
-- Godot 4.7 (GL Compatibility) — 별도 애드온 없이 순정 GDScript.
-- Blender — 버전 미확인(추후 확인).
+- Godot 4.7 (GL Compatibility, 검증됨 4.7.2) — 별도 애드온 없이 순정 GDScript.
+- Blender 5.2.1 LTS.
 - 외부 애니메이션·리그: Mesh2Motion `mesh2motion-assets`(CC0) — Quaternius human 팩 + M2M 클립. 출처별 라이브러리 2개(`quaternius`/`m2m`)로 빌드([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). (구 Quaternius UAL은 Phase 5에서 폐지)
 
 ## 리스크

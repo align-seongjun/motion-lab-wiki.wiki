@@ -1,22 +1,45 @@
 # 헤드리스 테스트 하네스
 
 ## 개요
-`tests/test_playground.gd`는 Godot의 `SceneTree` 스크립트 모드로 동작하는 골든패스 테스트다. 별도 테스트 프레임워크(GUT 등) 없이 순수 GDScript로 씬을 조작하고 결과를 단언한다.
+`godot-test/tests/`의 스크립트들은 Godot의 `SceneTree` 스크립트 모드로 도는 순수 GDScript 검증이다. 별도 테스트 프레임워크(GUT 등) 없이 씬을 조작하고 결과를 단언한다. `tests/run.sh`가 전부를 묶어 실행하고 실패·경고를 게이트한다.
 
-## 실행 방법
-```
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . \
-    --script tests/test_playground.gd
-```
+## 스크립트 구성
 
-## 구조
-- `_run()`이 전체 시나리오를 순서대로 수행하는 단일 진입점 — 씬 로드 → 스켈레톤 확보 → 이동 검증 → 스탠스 전환 → 감정표현/전투/구르기 → 점프/낙하/착지 → 17개 구역 순회 → 물/트램폴린 → 파쿠르 → 웅크리기/슬라이드 → 스탠스별 전투 콤보 → 더미 피격 → 애니메이션 커버리지.
-- `_check(label, ok, detail)`이 개별 단언을 기록하고 실패 시 `fails`를 증가시킨다. 마지막에 `quit(1 if fails > 0 else 0)`로 종료 코드를 결정한다.
-- `_step(n)`으로 물리 프레임을 진행시키고, `_tap(action)`으로 입력을 한 프레임 눌렀다 뗀다 — 실제 사용자 입력과 동일한 타이밍으로 시뮬레이션한다.
-- `_pose()`가 스켈레톤 본 회전 스냅샷을 뜨고, 전후 비교(`_same`)로 "애니메이션이 실제로 뼈를 움직였는가"를 검증한다 — 파라미터 이름만 맞고 실제로는 재생 안 되는 회귀를 잡기 위한 핵심 장치.
+| 스크립트 | 역할 | FR |
+|---|---|---|
+| `tests/test_playground.gd` | 골든패스 통합 순회 — 세트장 전체를 자동 조작 | FR-ML-070 / 071 |
+| `tests/test_clips.gd` | 클립 단위 — 두 라이브러리 전 클립을 raw 재생·측정 | FR-ML-072 / 073 / 074 / 075 |
+| `tests/test_stage.gd` | 매니페스트 ↔ 빌드된 씬 1:1 정합 | FR-ML-060 / 061 뒷받침 |
+| `tests/test_clip_inspector.gd` | 클립 인스펙터 씬 부팅·열거 스모크 | — |
+| `tests/test_clip_probe_smoke.gd` | `ClipProbe` 열거·측정 스모크 | — |
+| `tests/run.sh` | `--import` + 위 전부 순차 실행 + 경고 게이트 | FR-ML-075 |
+
+## 골든패스(`test_playground.gd`)
+
+- `_run()`이 전체 시나리오를 순서대로 수행하는 단일 진입점 — 씬 로드 → 스켈레톤 확보 → 이동 → 스탠스 전환 → 감정표현/전투/구르기 → 점프/낙하/착지 → 구역 순회 → 물/트램폴린 → 파쿠르 → 웅크리기/슬라이드 → 스탠스별 콤보 → 더미 피격 → 애니메이션 커버리지.
+- `_check(label, ok, detail)`이 개별 단언을 기록하고 실패 시 `fails`를 증가시킨다. 마지막에 `quit(1 if fails > 0 else 0)`.
+- `_step(n)`으로 물리 프레임을 진행, `_tap(action)`으로 입력을 한 프레임 눌렀다 뗀다.
+- `_pose()`가 본 회전 스냅샷을 뜨고 전후 비교로 "애니메이션이 실제로 뼈를 움직였는가"를 본다.
+- 구역 개수·id·파쿠르/도장 텔레포트 좌표는 `ZoneManifest`(`ZONES`/`ANCHORS`)에서 읽는다 — 씬을 재배치해도 매직 넘버·오프셋이 어긋나지 않는다([motion-lab-adr-006-data-driven-zone-manifest](motion-lab-adr-006-data-driven-zone-manifest)).
+
+## 클립 단위(`test_clips.gd`)
+
+`ClipProbe`(`scenes/inspector/clip_probe.gd`, 인스펙터 씬과 공유)로 두 라이브러리에서 런타임 열거한 전 클립(−`m2m/Rest_Pose`)을 빈 `AnimationPlayer`에 raw로 얹어 1/30초 스텝 재생하며 잰다:
+
+- **재생·변형 + rig 무결성**(FR-ML-073): 시작 대비 중간 포즈가 달라지는가(`Pistol_Aim_*` 정적 홀드는 제외), 66본 전부 유한한가, 본 로컬 포즈 위치 크기가 한계 미만인가.
+- **배선 커버리지**(FR-ML-072): 열거한 클립이 `player.gd`/`anim_set.gd` 소스나 `AnimSet.loop_clips()`에 있는가 — 소스 텍스트 grep이 아니라 라이브 클립 목록이 기준.
+- **루프 이음매**(FR-ML-074): `anim_set.gd`가 `LOOP_LINEAR`로 강제하는 클립의 시작-끝 포즈 차(`loop_seam_deg`). **현재는 리포트만** — 임계값 확정·재튜닝은 후속(감 조정)이고, golden이 값을 회귀 잠근다.
+- **회귀 스냅샷**(FR-ML-075): 측정값을 커밋된 `tests/golden/clip_metrics.json`과 허용오차 내 대조. `--update-golden` / `MOTIONLAB_UPDATE_GOLDEN=1`로만 재생성.
+
+## 게이트(`run.sh`)
+
+`--import`(un-allowlisted `WARNING`/`ERROR` 스캔) 후 각 테스트를 순서대로 돌려, `실패 N건`(N>0)·비정상 종료·allowlist 밖 `WARNING:`/`ERROR:`/`SCRIPT ERROR:`/`USER ERROR:`가 하나라도 있으면 비정상 종료한다. allowlist는 헤드리스 더미 렌더러가 종료 시 내는 무해한 정리 노이즈 몇 줄뿐. "실패 0 / 경고 0"이 완료 기준이다. (에디터를 열어둔 채 돌리면 `--import`가 락 경합으로 멈출 수 있으니 게이트용으로는 에디터를 닫는다.)
 
 ## 설계 결정
-**왜 유닛 테스트가 아니라 골든패스 통합 테스트인가**: 이 프로젝트의 리스크는 개별 함수 로직보다 "애니메이션 이름 오타", "트리 배선 실수", "구역 메타데이터 누락"처럼 여러 컴포넌트가 맞물려야 드러나는 종류다. 세트장 전체를 한 번에 순회하는 통합 테스트 하나가 이런 회귀를 더 잘 잡는다([motion-lab-req-validation](motion-lab-req-validation)).
+**왜 유닛 테스트가 아니라 골든패스 통합 테스트인가**: 이 프로젝트의 리스크는 개별 함수 로직보다 "애니메이션 이름 오타", "트리 배선 실수", "구역 메타데이터 누락"처럼 여러 컴포넌트가 맞물려야 드러나는 종류다. 세트장 전체를 한 번에 순회하는 통합 테스트가 이런 회귀를 잘 잡는다([motion-lab-req-validation](motion-lab-req-validation)).
+
+**왜 `run_all.gd`(GDScript 러너)가 아니라 셸 집계인가**: `run.sh`가 이미 단일 종료 코드를 주고, 스크립트마다 별도 프로세스라 한쪽이 죽어도 나머지가 돈다. GDScript로 여러 `SceneTree`를 한 프로세스에서 순차 실행하는 추상화를 따로 두지 않는다.
 
 ## 제약
-- 이 테스트는 씬 하나(`playground.tscn`)와 그 안의 고정된 구역 배치(17개)에 강하게 결합되어 있다 — 씬 구조가 바뀌면 `_collect_zones` 등 순회 로직도 함께 갱신해야 한다.
+- 골든패스·클립 테스트는 관측 가능한 결과(스켈레톤 포즈, `_action` 클립명, 구역 id, `ClipProbe` 측정값)에만 단언하고 `player.gd`의 사설 필드에 새로 결합하지 않는다 — [Phase 7](motion-lab-plan-phase-6)의 컨트롤러 FSM 분해 때 이 테스트들이 회귀 안전망이 되어야 하기 때문이다.
+- 클립 테스트는 85 클립을 헤드리스로 스텝해 실행이 수 초~수십 초 늘어난다 — `test_playground.gd`와 별도 스크립트로 둔다.
