@@ -20,3 +20,9 @@ Phase 0~2는 이 위키가 생기기 전에 이미 완료된 상태에서 소급
 
 ## Phase 4 — 추가 에셋 확장(타겟 장르/플랫폼 확정 후)
 장르/플랫폼 미정이라 착수 보류. [motion-lab-plan-phase-4](motion-lab-plan-phase-4)
+
+## Phase 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 (완료)
+`ual1`/`ual2`/`custom` + `mannequin_f` 폐지 → M2M 컨트롤 릭(deform 66본 UE식) + 출처별 2개 라이브러리(`quaternius` 82 / `m2m` 4) + `mannequin.glb`. Phase 4보다 먼저 진행. [motion-lab-plan-phase-5](motion-lab-plan-phase-5)
+
+## Phase 6 — 검증 플레이그라운드 재설계 (세트장·클립 인스펙터·테스트 강화)
+세트장 레이아웃 재설계(데이터 주도 `ZoneManifest`), 클립 육안 검증 씬 신설, 자동 테스트 방법론 강화(커버리지 소스 grep → 런타임 재생). Phase 7(`player.gd` FSM 분해)의 안전망. [motion-lab-plan-phase-6](motion-lab-plan-phase-6)
