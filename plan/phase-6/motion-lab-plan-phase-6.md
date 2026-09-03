@@ -49,15 +49,10 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
 
 ### 6D-0. 결정 문서 (`motion-lab-wiki`, main 직접 커밋 — 구현 전 선행)
 
-- [ ] 6D-0a. [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) 작성 — 구역 배치+메타를
-  `ZoneManifest`로 추출, `stage.gd`와 헤드리스 테스트가 공유, `== 17` 하드코딩 폐기.
-  `adr-index` 갱신
-- [ ] 6D-0b. [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) 작성 — 컨트롤러 비의존
-  클립 인스펙터 씬 + 공유 `ClipProbe`, `playground.tscn` 단일 `main_scene` 유지, golden
-  스냅샷 + 경고 게이트. `adr-index` 갱신
-- [ ] 6D-0c. `req-validation` 개정 — FR-ML-073(클립별 재생+rig 무결성), FR-ML-074(루프 이음매
-  연속성), FR-ML-075(회귀 스냅샷+0-경고 게이트) 추가. FR-ML-072 수용 기준을 런타임
-  `AnimationLibrary` 열거로 재서술. `requirements-index` 갱신
+- [x] 6D-0a. [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) 작성 + `adr-index` 갱신 — wiki@7630b69
+- [x] 6D-0b. [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) 작성 + `adr-index` 갱신 — wiki@7630b69
+- [x] 6D-0c. `req-validation` 개정 — FR-ML-073/074/075 추가, FR-ML-072 런타임 열거로 재서술,
+  `requirements-index` + 통합 스냅샷 반영 — wiki@b5fa9fb
 
 ### 6B. 클립 인스펙터 (`godot-test`, 브랜치 `feat/phase-6-playground-redesign`)
 
