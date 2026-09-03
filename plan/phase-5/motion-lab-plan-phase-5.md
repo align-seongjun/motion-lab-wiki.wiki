@@ -95,6 +95,7 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   액션명 공백 정규화(`Rest Pose`→`Rest_Pose`, `Ledge Hang`→`Ledge_Hang`) → `godot-test/assets/animations/m2m.glb`(0.3MB, 66본, mesh 없음). 두 glb의 66본 스켈레톤은 이름·순서까지 동일.
 - [x] B6. blender@8507216 2026-09-03 — `characters/mannequin_f.blend`·`animations/{custom,ual1,ual2}.blend` `git rm`(LFS 이력 보존). `.gitignore`(`*.blend1`)·`.gitattributes`(`*.blend` LFS 전역)는 이미 커버라 변경 없음. `.blend1` 잔여 정리.
 - [x] B7. 커밋 2건 — blender@11dc62f(B3 저작 파일 stage), blender@8507216(B4/B5 빌드 스크립트 + B6 폐지). 아직 push 안 함.
+- [x] B8. **캐릭터 메시 빌드** — blender@7bb7807 2026-09-03. B4/B5가 armature-only만 내놓아 Godot에 렌더할 캐릭터 메시가 없던 누락분. `scripts/build-character.py`: `rig-human-v2.blend`에서 Armature + `Mannequin` 메시 선택(컨트롤 릭 위젯 메시 제외), 액션 전량 제거, `export_def_bones`로 141본 → 66 deform본 → `godot-test/assets/characters/mannequin.glb`(0.49MB). 스켈레톤 66본이 `quaternius.glb`/`m2m.glb`와 이름·순서까지 동일함을 확인. 벤더 Mannequin이 validator가 고쳐야 하는 지오메트리를 갖고 있어 export 전 `mesh.validate()` 호출. 파일명 `mannequin.glb` 확정(구 `mannequin_f.glb`와 구분, uid 신규).
 
 ### C. `godot-test/` 레포 (브랜치 `feat/mesh2motion-animation-source`)
 
