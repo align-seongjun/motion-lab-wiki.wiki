@@ -68,24 +68,15 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
 
 ### 6A. 세트장 재설계 (`godot-test`, 같은 브랜치)
 
-- [ ] 6A1. `scenes/stage/zone_manifest.gd` — `class_name ZoneManifest`. `const ZONES`(17행:
-  `{id,title,e?,q?}` + `{district,pos,size,rot}`) + `const ANCHORS`(parkour_step/mantle/hang/vault,
-  dojo_dummy, spawn) + `static func meta(row)` → `{id,title,e?,q?}`만
-- [ ] 6A2. `stage.gd` `_ready` 재작성 — 바닥 → district 빌더 6개 → `ZONES` 순회하며 기존
-  `_zone(...)` 호출. 프리미티브+모든 헬퍼 재사용. plaza hub를 원점 + `Vector3(0,0.05,4.0)` 레인 유지
-- [ ] 6A3. `_district_locomotion` — 직선+커브, 거리 마커, 경사, 0.3/0.6/0.9m 계단, 끝에 `water`,
-  옆 `push` 트랙
-- [ ] 6A4. `_district_parkour` — 순차: 도움닫기 → 0.6 step → 1.2 mantle → 2.2 hang+climb → 얇은
-  벽 vault → 낙하 → `trampoline` → 착지. 슬라이드 램프. `ANCHORS` 서브 앵커 노출
-- [ ] 6A5. `_district_arena` — 경계 링, 더미 2–3개(다양한 거리), 무기 거치대, `dojo` 중앙,
-  `range` 권총 레인+표적, `spellcircle` 인접
-- [ ] 6A6. `_district_village` — 밀집 클러스터: farm tree chest workshop bench rail graveyard
-  drive throw stage. bench/rail `rot` 유의미 유지, cart 그룹 유지, 존 중심 ≥ ~1.5m 간격
-- [ ] 6A7. `_district_state_corner` + `_district_hub` — 감정표현 보드 + 개방 패드; crouch 패드 ↔
-  water 가장자리 ↔ trampoline 인접; hub = spawn + `lever` 표지판 + 도움말
-- [ ] 6A8. `tests/test_playground.gd` — `zones.size() == ZoneManifest.ZONES.size()` + id 집합
-  일치. 파쿠르/도장 텔레포트를 `ZoneManifest.ANCHORS`에서. `_reset_ground` 원점 그대로
-- [ ] 6A9. 골든패스 재실행 + 에디터 육안 순회 (0 fails, 0 errors, 66본, 두 라이브러리 전량 참조)
+- [x] 6A1–6A8. godot@f1e9936. `zone_manifest.gd`(`ZoneManifest`: `ZONES` 17행 + `ANCHORS` +
+  `meta`/`ids`). `stage.gd` 재작성 — 6 district 빌더(Hub/Locomotion/Parkour/Arena/Village/
+  StateCorner) + `ZONES` 순회 `_zone` 호출, 모든 헬퍼 재사용(`_sign`만 world pos 인자).
+  Locomotion: 경사·0.3/0.6/0.9 계단·거리 마커·물·밀기 트랙. Parkour: 0.6→1.2→2.2→얇은 벽→
+  낙하대→점프대→슬라이드 램프, `ANCHORS` 좌표와 짝. Arena: 링·더미 3·무기 거치대·도장·
+  사격 레인·마법진. Village: 10 단발 구역 밀집(chest/작업대/벤치 좌석 non-collide로 레이캐스트
+  회피, 나무 줄기는 구역 뒤로). `test_playground.gd`: `ZONES.size()` + id 집합 일치 + `ANCHORS`
+  텔레포트. `_reset_ground` 원점 불변.
+- [x] 6A9(자동분). 골든패스 실패 0 · 경고 0 · 두 라이브러리 전량 참조. **에디터 육안 순회는 사용자 몫.**
 
 ### 6C. 테스트 강화 (`godot-test`, 같은 브랜치)
 
@@ -99,8 +90,9 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
 - [ ] 6C4. `tests/golden/clip_metrics.json`(신규, 커밋) — 6C3 리포트값을 현재값+허용오차로
   golden 고정. `JSON.stringify` 직렬화, `--update-golden`/`MOTIONLAB_UPDATE_GOLDEN=1` 재생성.
   **임계값 튜닝/재조정 안 함**
-- [ ] 6C6. `test_stage.gd` — 매니페스트 ↔ 빌드된 씬 1:1(id별 Area3D 1개, district 노드, 그룹,
-  존 아래 바닥)
+- [x] 6C6. `tests/test_stage.gd` — godot@f1e9936. 매니페스트 ↔ 빌드된 씬 1:1(구역 17개, id별
+  Area3D 1개 + 메타 페이로드 일치 + district 소속, 존 아래 바닥, `pushable`/`cart` 그룹, 도장 더미).
+  통과
 - [ ] 6C7. `tests/run.sh`(신규) — `--import` clean + `run_all.gd` + `^(WARNING|ERROR|SCRIPT
   ERROR|USER ERROR)` allowlist 밖 매치 시 비정상 종료. allowlist 기준선 확립
 
