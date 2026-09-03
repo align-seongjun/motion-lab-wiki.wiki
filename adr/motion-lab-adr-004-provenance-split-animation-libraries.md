@@ -2,6 +2,9 @@
 
 > 최초 작성일: 2026-09-03
 > 상태: Accepted
+> **2026-09-03 개정**: `quaternius` 빌드 소스(vendor 번들 직접)와 "동결" 성격은
+> [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)로 대체 —
+> `animations/quaternius/` 클립별 `.blend` 82개에서 빌드한다. 나머지 결정은 유효.
 
 ## 배경
 
@@ -35,7 +38,7 @@ Phase 5 B3에서 실제 벤더링 파일 구조를 조사한 결과, 이 병합�
 
 | 라이브러리 | 내용 | 빌드 | 성격 |
 |---|---|---|---|
-| **`quaternius`** | `Quaternius-human-packs.blend`에서 참조 클립만 프루닝(87 → 82: RM 중복·미참조 5개 제거) + `_RM` 3개(`ClimbUp_1m`/`Shield_Dash`/`Sword_Dash`) root 트랙 베이크아웃 → `quaternius.glb` | 단일 소스 스크립트(팩 파일 열어 액션 정리 후 `export_def_bones` export) | 벤더 풀. 한 번 빌드 후 사실상 동결 |
+| **`quaternius`** | Quaternius 팩 82클립. 프루닝(87→82)·`_RM` 3개 root 베이크아웃은 [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)에 따라 `extract-quaternius.py`가 `animations/quaternius/*.blend` 82개로 1회 추출할 때 반영 → `quaternius.glb` | `build-quaternius.py`가 82파일 순회 append → NLA → `export_def_bones` export | 저작 모델은 `m2m`과 동일. 벤더 번들은 재추출 소스로 유지 |
 | **`m2m`** | Mesh2Motion 자체 저작 클립 중 Quaternius 풀에 없는 것. 현재 4개: `Reject`, `Sword_Attack_Air_Vertical`, `Rest_Pose`, `Ledge_Hang`. Phase 5 C8에서 실제 parkour 클립이 추가되며 증가 → `m2m.glb` | M2M 벤더 `combine-and-export.py` 패턴 그대로 (폴더의 클립별 `.blend`를 append → 익스포터 샘플러가 deform로 베이크) | 저작/추가 버킷. 가변 |
 
 - 코드 참조는 `quaternius/{클립}` 또는 `m2m/{클립}`.
@@ -49,9 +52,11 @@ Phase 5 B3에서 실제 벤더링 파일 구조를 조사한 결과, 이 병합�
 
 ## 근거
 
-- **무손질에 가까운 벤더 풀을 파생 파일에 섞지 않는다.** Quaternius 팩은 프루닝과
-  RM 베이크아웃 외에는 손대지 않으므로, 별도 라이브러리로 두면 출처 추적과
-  upstream 재동기화가 깨끗하다. 커스텀 병합 스크립트도 필요 없다.
+- **벤더 풀과 M2M 저작분을 별도 라이브러리로 둔다.** 출처가 실제로 다른 경계라
+  출처 추적·upstream 재동기화가 깨끗하고 커스텀 병합 스크립트도 필요 없다.
+  (당초엔 "Quaternius 팩을 파생 파일에 섞지 않는다"였으나,
+  [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)가 팩도 클립별 파생
+  `.blend`로 관리하도록 개정 — 재동기화는 추출 스크립트 재실행 절차로 대체.)
 - **가변분과 불변분의 재빌드를 분리한다.** `Hang`을 2프레임 다듬거나 C8에서
   parkour를 추가할 때 `m2m.glb`(작음)만 재생성하면 된다. `quaternius.glb`(큼)는
   건드리지 않는다.

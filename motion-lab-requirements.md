@@ -12,7 +12,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 자세히: [motion-lab-req-character-rig](motion-lab-req-character-rig)
 
 ## 애니메이션 라이브러리
-- FR-ML-010(P0) 출처별 2개 라이브러리 — `quaternius`(Quaternius 팩 프루닝분) + `m2m`(M2M 자체 클립), Godot `AnimationLibrary` 2개로 임포트 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries))
+- FR-ML-010(P0) 출처별 2개 라이브러리 — `quaternius` + `m2m`, 둘 다 `blender/animations/<출처>/` 클립별 `.blend`에서 빌드, Godot `AnimationLibrary` 2개로 임포트 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files))
 - FR-ML-011(P1) 두 라이브러리 애니메이션 전량 사용 보장(죽은 에셋 금지, 커버리지 감사로 클립 선별)
 
 자세히: [motion-lab-req-animation-library](motion-lab-req-animation-library)
