@@ -104,23 +104,23 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
 > 이름도 바뀐다(그중 `Idle_No`/`Sword_Heavy_Combo`/`Hang`/`A_TPose`는 `m2m/`로).
 > `player.gd` 참조는 grep 기준 84곳(테스트 코드 포함하면 더 많음).
 
-- [ ] C1. 브랜치 생성
-- [ ] C2. 새 캐릭터 `.glb` + 애니 라이브러리 `.glb` **2개**(`quaternius.glb`·`m2m.glb`) 배치 + `.import`(둘 다 `animation_library`), `ual1`/`ual2`/`custom` `.glb`+`.import` 제거. 게임 캐릭터 export 파일명 확정
-- [ ] C3. `player.tscn` — `AnimationLibrary` ExtResource 2개·`libraries/*` 항목(`quaternius`/`m2m`)·`AnimationTree` 블렌드 노드 클립명 교체, `Mannequin` 노드 메시 교체
-- [ ] C4. `anim_set.gd` — `STANCES` 포인트 테이블 + `FORCE_LOOP` 클립명 remap
-- [ ] C5. `player.gd` — 클립 참조 ~90곳 remap(`STANCE_KEYS`·`EMOTE_KEYS`·전투·구역·climb/hang), `quaternius/` vs `m2m/` 분기
-- [ ] C6. `scenes/stage/stage.gd`·`scenes/stage/dummy.gd` remap
-- [ ] C7. `HANG_DROP`/`HANG_WALL_GAP` 재실측 — `m2m/Ledge_Hang` 포즈 기준
-- [ ] C8. (선택) `_start_climb`/`_advance_climb`를 실제 클립으로 교체 — 이때 필요한 M2M parkour 클립(`Climb_Wall`·`Land_Three_Point` 등)을 `m2m.glb` 빌드에 추가. 범위 판단 후 별 task로 분리 가능
-- [ ] C9. `test_playground.gd` — 기대 클립명·커버리지 검사(`A_TPose`→`m2m/Rest_Pose` 제외 필터, 두 라이브러리 순회) 갱신
-- [ ] C10. 헤드리스 골든패스 테스트 통과 확인
-- [ ] C11. 커밋
+- [x] C1. 브랜치 생성 — `feat/mesh2motion-animation-source` (godot@`feat/custom-blender-pipeline` 팁에서 분기, Phase 3.x 미병합분 이어받음)
+- [x] C2. 애셋 배치 — `quaternius.glb`·`m2m.glb`(`.import` `importer=animation_library`) + `mannequin.glb`(`importer=scene`, [B8](#b-blender-레포-브랜치-featmesh2motion-animation-source) 산출) 배치, `ual1`/`ual2`/`custom` `.glb`+`.import`·`mannequin_f.glb` 제거. `LICENSE-mesh2motion.txt` 추가, `LICENSE-quaternius.txt` 유지(여전히 `quaternius.glb`의 출처). 파일명 `mannequin.glb` 확정. 궤도 이탈 `exported-model.glb`(구 세션 수동 export 잔여물) 제거
+- [x] C3. `player.tscn` — ExtResource 3개→2개(`quaternius`/`m2m`), `libraries/custom` 삭제 + `libraries/ual1`/`ual2`→`libraries/quaternius`/`m2m`, `Mannequin` 인스턴스 → `mannequin.glb`. (AnimationTree는 이 파일에 클립명 없음 — `anim_set.gd`가 런타임 조립)
+- [x] C4. `anim_set.gd` — `STANCES` 포인트 테이블(38곳) + `FORCE_LOOP` + `ActionAnim` 기본 클립 remap
+- [x] C5. `player.gd` — 클립 참조 104곳 remap([커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) 리네임 목록 적용: prefix 치환 + 이름 변경 13 + 갭 3(`m2m/Reject`·`m2m/Sword_Attack_Air_Vertical`·`m2m/Ledge_Hang`)). 상단 docstring도 갱신
+- [x] C6. `stage.gd`(preload 3개 + `add_animation_library` 2개) + `dummy.gd`(`quaternius/Idle_A`) remap
+- [x] C7. `HANG_DROP` 1.85→**2.08**, `HANG_WALL_GAP` 0.25→**0.12** — `animation-human-ledge-hang.blend`의 `Ledge Hang` 포즈를 Blender에서 실측(손이 원점 위 2.08m·앞 0.12m, 몸통 전체가 원점 뒤). 구 custom 클립보다 팔을 곧게 편 매달림
+- [ ] C8. (선택) `_start_climb`/`_advance_climb` 실제 클립 교체 — **이번 이관 범위에서 제외**. parkour 클립(`Climb_Wall` 등) 도입은 별도 작업으로 미룸. `_start_climb` 주석("넘어가기용 클립이 아직 없어")은 그대로 유효
+- [x] C9. `test_playground.gd` — 기대 클립명 갱신, 커버리지 루프 `["quaternius", "m2m"]` 순회 + `m2m/Rest_Pose` 제외 필터(구 `A_TPose`)
+- [x] C10. 헤드리스 골든패스 — 실패 0건, 에러/경고 0건, 스켈레톤 66본, 두 라이브러리 클립 전량 참조 확인
+- [x] C11. 커밋 — godot@3a34d2c (push 안 함)
 
 ### D. 통합 검증·문서 마감
 
-- [ ] D1. 전체 헤드리스 골든패스 테스트 실패 0건 + 커버리지 검사 통과(`quaternius`·`m2m` 두 라이브러리 전량 사용)
-- [ ] D2. Godot 에디터에서 캐릭터 메시·애니 블렌딩 시각 확인 (사용자)
-- [ ] D3. `progress.md` 갱신 (대응 커밋 해시, 확인 체크)
+- [x] D1. 전체 헤드리스 골든패스 실패 0건 + 커버리지 통과(`quaternius` 82 + `m2m` 3(−`Rest_Pose`) 전량 참조) — 2026-09-03
+- [ ] D2. Godot 에디터에서 캐릭터 메시·애니 블렌딩 시각 확인 (사용자) — **대기 중**
+- [ ] D3. `progress.md` 갱신 (대응 커밋 해시, 확인 체크) — D2 완료 후
 
 ## 완료 기준
 
