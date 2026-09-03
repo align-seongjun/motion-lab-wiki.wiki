@@ -182,11 +182,12 @@ prefix만 바뀌는 `직접`(대부분)은 `ual1|ual2` → `quaternius`. 아래 
 
 ### `m2m.glb` (B4)
 
-`vendor/mesh2motion/rigs/human/`에서 `blender/animations/`로 복사·relink한 클립별 `.blend` **4개**:
-- `animation-human-reject.blend` (`Reject`)
-- `animation-human-sword-attack-air-vertical.blend` (`Sword_Attack_Air_Vertical`)
-- `animation-human-rest-pose.blend` (`Rest Pose` → `Rest_Pose`)
-- `animation-human-ledge-hang.blend` (`Ledge Hang` → `Ledge_Hang`)
+`vendor/mesh2motion/rigs/human/`에서 `blender/animations/`로 복사·relink한 클립별 `.blend` **4개**
+(작업본 파일명은 `m2m-<클립>.blend` 규칙, 벤더 원본 대응은 `blender/PIPELINE.md`):
+- `m2m-reject.blend` ← `animation-human-reject.blend` (`Reject`)
+- `m2m-sword-attack-air-vertical.blend` ← `animation-human-sword-attack-air-vertical.blend` (`Sword_Attack_Air_Vertical`)
+- `m2m-rest-pose.blend` ← `animation-human-rest-pose.blend` (`Rest Pose` → `Rest_Pose`)
+- `m2m-ledge-hang.blend` ← `animation-human-ledge-hang.blend` (`Ledge Hang` → `Ledge_Hang`)
 
 벤더 `combine-and-export.py` 패턴으로 append → 익스포터 샘플러가 deform로 베이크 → export.
 

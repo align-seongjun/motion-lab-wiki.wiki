@@ -59,7 +59,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 자세히: [motion-lab-req-validation](motion-lab-req-validation)
 
 ## 에셋 네이밍 규칙
-- FR-ML-080(P1) 캐릭터 파일명(게임 export는 `{역할}_{성별}`; Blender 저작·링크 타겟 릭은 `rig-human-v2.blend`)
+- FR-ML-080(P1) 캐릭터 파일명(Blender 저작 원본 ↔ Godot export 산출물 베이스네임 통일: `mannequin.blend` ↔ `mannequin.glb`)
 - FR-ML-081(P1) 애니메이션 이름(`quaternius/Category_Detail` 또는 `m2m/Category_Detail`)
 
 자세히: [motion-lab-req-asset-naming](motion-lab-req-asset-naming)

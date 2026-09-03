@@ -21,9 +21,12 @@ GitHub Wiki는 항상 부모 레포의 공개 범위를 물려받으므로, 코�
 `blender/` 레포 안에 [Mesh2Motion `mesh2motion-assets`](https://github.com/Mesh2Motion/mesh2motion-app)의 **human 카테고리 CC0 파일만** 선별 복사해 둔다(리그·마네킹 여성 메시·클립별 `.blend`·`combine-and-export.py` 등, [motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source) 벤더링 대상 목록). 같은 디렉토리의 `SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을 명기한다. 이 트리는 upstream 스냅샷이라 직접 편집하지 않는다.
 
 ## 저작 파생물: `blender/characters/` · `blender/animations/` · `blender/scripts/`
-- `characters/rig-human-v2.blend` — 벤더 `rig-human.blend`의 파생 카피. M2M 클립 `.blend`가 Library Override로 링크하는 저작·링크 타겟 릭.
-- `animations/` — `m2m.glb`에 들어가는 M2M 클립별 `.blend`(벤더에서 복사 후 링크 경로를 `../characters/rig-human-v2.blend`로 재지정). 현재 `Reject`/`Sword_Attack_Air_Vertical`/`Rest_Pose`/`Ledge_Hang`.
-- `scripts/` — 이 프로젝트가 저작한 빌드 스크립트. `quaternius.glb`는 여기의 단일 소스 스크립트로, `m2m.glb`는 벤더 `combine-and-export.py` 패턴으로 빌드한다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries), [motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)).
+
+프로젝트가 실제로 쓰는 파일·흐름은 `blender/PIPELINE.md`에 지도로 정리돼 있다. 이름 규칙: 캐릭터 소스는 출력 glb와 같은 이름(`mannequin`), 애니 소스는 `m2m-` 접두사(= `m2m.glb`로 묶임).
+
+- `characters/mannequin.blend` — 벤더 `rig-human.blend`의 파생 카피(M2M 컨트롤 릭 141본 + Mannequin 메시). `build-character.py`의 export 대상이자 `build-m2m.py`의 베이크 베이스, M2M 클립 `.blend`가 Library Override로 링크하는 타겟.
+- `animations/m2m-*.blend` — `m2m.glb`에 묶이는 M2M 클립 작업본(벤더에서 복사 후 override를 `../characters/mannequin.blend`로 재지정). 현재 `m2m-reject`/`m2m-sword-attack-air-vertical`/`m2m-rest-pose`/`m2m-ledge-hang` → 클립 `Reject`/`Sword_Attack_Air_Vertical`/`Rest_Pose`/`Ledge_Hang`.
+- `scripts/` — 이 프로젝트가 저작한 빌드 스크립트 `build-{quaternius,m2m,character}.py`. `quaternius.glb`는 벤더 Quaternius 팩에서 직접, `m2m.glb`는 위 작업본에서 벤더 `combine-and-export.py` 패턴으로 빌드한다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries), [motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)).
 
 ## 근거
 - **왜 blender/godot-test를 하나의 레포로 합치지 않는가**: `.blend`(Blender 세션 종속)와 `.glb`/Godot 프로젝트(엔진 종속)는 각각 성격이 다른 대규모 바이너리를 다루고, 각각의 히스토리/LFS 대역폭을 독립적으로 관리하는 편이 낫다. 또한 향후 실제 게임 엔진이 Godot이 아닌 것으로 정해질 가능성이 있어, 애셋 원본(blender)과 특정 엔진 검증 코드(godot-test)를 미리 분리해둔다.

@@ -120,6 +120,13 @@ Phase 4(추가 에셋 확장)보다 **먼저** 진행한다 — 게임 장르/�
   `ActionMix` Transition으로 교체, 시작→유지·유지→종료 크로스페이드). D2 육안
   확인에서 나온 지적(자세 튐·움찔) 대응분. **추가 튜닝은 별도 작업으로 미룸** —
   기능/이관 자체는 완결, 감(感) 조정만 남음
+- [x] C13. blender 저작 파일 이름 통일 — vendor는 그대로 두고 프로젝트가 실제 쓰는
+  파일만: `characters/rig-human-v2.blend` → `characters/mannequin.blend`(출력 glb와 동일),
+  `animations/animation-human-*.blend` 4개 → `animations/m2m-*.blend`(= `m2m.glb` 소스 표시).
+  4개 클립의 override를 `//../characters/mannequin.blend`로 relink, `build-m2m.py`
+  `CLIPS`(vendor명→작업본명 매핑)·`build-character.py` 경로 갱신, 3개 빌드 재검증
+  (glb 바이트 동일), `blender/PIPELINE.md`(소스→스크립트→출력 지도) 신설. glb 내부
+  클립 이름·출력 glb 이름은 코드/감사표/ADR 참조값이라 불변
 
 ### D. 통합 검증·문서 마감
 

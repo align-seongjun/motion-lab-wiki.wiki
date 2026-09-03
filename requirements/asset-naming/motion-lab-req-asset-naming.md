@@ -7,7 +7,7 @@ Blender 원본과 Godot 파생물 사이에서 이름이 어긋나면 애니메�
 
 ### FR-ML-080: 캐릭터 파일명
 - **우선순위**: P1
-- **설명**: Godot에 반영되는 게임 캐릭터 파일은 `{역할}_{성별}` 형식(예: `mannequin_f`)을 따른다. 단, Blender 쪽 **저작·링크 타겟 릭**은 벤더 원본명(`rig-human`)을 이어받아 파생 표식을 붙인 `blender/characters/rig-human-v2.blend`로 둔다(M2M 클립 `.blend`가 이 파일을 Library Override로 링크하므로 벤더 트리의 `rig-human.blend`과 대응 이름을 유지) — Phase 5 B3에서 확정. 게임 캐릭터 export 파일명은 Phase 5 C2에서 확정한다.
+- **설명**: 캐릭터의 Blender 저작 원본과 Godot export 산출물은 **베이스네임을 통일**한다 — 현재 `blender/characters/mannequin.blend` ↔ `godot-test/assets/characters/mannequin.glb`. 이 `.blend`는 벤더 `rig-human.blend`의 파생 카피이고 M2M 클립 `.blend`가 Library Override로 링크하는 타겟이기도 하다(대응 관계는 `blender/PIPELINE.md`에 명기). Phase 5 C2에서 `mannequin`으로 확정, C12에서 `rig-human-v2.blend` → `mannequin.blend` 리네임.
 - **수용 기준**: `godot-test/assets/characters/`의 캐릭터 `.glb`와 그 export 원본 `.blend`가 확장자만 다르고 베이스네임이 동일하다.
 
 ### FR-ML-081: 애니메이션 이름
@@ -16,4 +16,5 @@ Blender 원본과 Godot 파생물 사이에서 이름이 어긋나면 애니메�
 - **수용 기준**: 코드에서 애니메이션을 참조할 때 항상 `quaternius/{애니메이션}` 또는 `m2m/{애니메이션}` 형태 문자열을 쓴다.
 
 ## 제약사항
-- 두 라이브러리에 들어가는 애니메이션 이름은 원본(Quaternius·Mesh2Motion) 명명을 그대로 따르고 임의로 바꾸지 않는다 — 향후 upstream 갱신을 받을 때 이름이 어긋나지 않게 하기 위함. 공백이 든 M2M 액션명(`Rest Pose`·`Ledge Hang`)만 `Underscore_Case`로 정규화한다.
+- 두 라이브러리에 들어가는 애니메이션 **클립 이름**(glb 내부, 코드 참조값)은 원본(Quaternius·Mesh2Motion) 명명을 그대로 따르고 임의로 바꾸지 않는다 — 향후 upstream 갱신을 받을 때 이름이 어긋나지 않게 하기 위함. 공백이 든 M2M 액션명(`Rest Pose`·`Ledge Hang`)만 `Underscore_Case`로 정규화한다.
+- 단, `blender/animations/`의 M2M 클립 **작업본 파일명**은 프로젝트 규칙으로 정리한다 — `m2m-<클립>.blend`(= `m2m.glb`로 묶이는 소스임을 표시). 벤더 원본명과의 대응은 `blender/PIPELINE.md`·`build-m2m.py`의 `CLIPS` 테이블에 있다. (파일명만 정리, 클립 이름은 위 규칙대로 원본 유지)
