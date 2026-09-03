@@ -56,23 +56,15 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
 
 ### 6B. 클립 인스펙터 (`godot-test`, 브랜치 `feat/phase-6-playground-redesign`)
 
-- [ ] 6B1. `scenes/inspector/clip_probe.gd` — `class_name ClipProbe`. `all_clips(anim)`(두
-  라이브러리 순회, `"lib/Clip"` 정렬, `m2m/Rest_Pose` 필터 중앙화) + `measure(clip) -> Dictionary`
-  (1/30s 고정 스텝, 66본 쿼터니언 스냅샷 → length/frames/loop_mode/moved/max_frame_delta_deg/
-  mean_frame_delta_deg/loop_seam_deg/bone_travel/finite_ok/bone_count). `test_clip_probe_smoke.gd`
-- [ ] 6B2. `scenes/inspector/clip_inspector.{tscn,gd}` — 오빗 카메라 + 라이트 + 소형 바닥 +
-  `mannequin.glb` 인스턴스 + 빈 `AnimationPlayer`(두 라이브러리, `dummy.gd` 패턴). `_ready` →
-  `ClipProbe.all_clips`, 0번 재생
-- [ ] 6B3. `project.godot` `[input]` + `clip_inspector.gd` — `clip_*` 입력 그룹(가산): prev/next(wrap),
-  pause, 프레임 스크럽, 속도 0.05×–2×, loop_mode 순환, 축/궤적 토글, 메트릭 리셋
-- [ ] 6B4. `clip_inspector.gd` 리드아웃 — idx/total, 클립명, 라이브러리, length/time/frame,
-  loop_mode, speed_scale, 프레임당 최대 본 Δ°(현재+누적 최대), 루프 이음매 °, (옵션)발 미끄러짐.
-  상시 범례
-- [ ] 6B5. `clip_inspector.gd` 디버그 드로우 — `ImmediateMesh` + unshaded 재질(GL Compatibility):
-  본 축 기즈모 / 스틱 피겨 / 궤적 폴리라인(pelvis·hand_l/r·foot_l/r 링버퍼)
-- [ ] 6B6. `scenes/ui/hud.gd`(player.gd 아님) + `project.godot` `toggle_inspector`(F1) —
-  `change_scene_to_file` 왕복. 인스펙터는 종료 시 `loop_mode` 복원
-- [ ] 6B7. `tests/test_clip_inspector.gd` — 헤드리스 스모크(부팅·66본·열거 수·`clip_next` 동작·경고 0)
+- [x] 6B1. `scenes/inspector/clip_probe.gd` (`ClipProbe`) + `tests/test_clip_probe_smoke.gd` —
+  godot@5b754aa. `all_clips`/`measure` + 인스펙터용 `tick_running`/`pose_rotations`. 스모크 통과(85/86)
+- [x] 6B2–6B7. `scenes/inspector/clip_inspector.{tscn,gd}` — godot@3438fbd. 오빗 카메라 + 라이트 +
+  바닥 + 마네킹 + 빈 `AnimationPlayer`(두 라이브러리). `clip_*` 입력 그룹(`[ ] \ , . - = F1–F5`,
+  충돌 없음), 리드아웃(idx/클립명/길이/위치/loop/속도/프레임당 Δ 최대+running/이음매/드리프트/
+  본 위치·유한/본 수), `ImmediateMesh` unshaded 디버그 드로우(본 축·스틱·궤적 폴리라인).
+  `tests/test_clip_inspector.gd` 스모크 10/10 통과, 경고 0
+- [x] 6B6. `scenes/ui/hud.gd` `F1` → 인스펙터 `change_scene_to_file` + 도움말 패널에 검증 절.
+  골든패스 실패 0 유지 — godot@(hud commit)
 
 ### 6A. 세트장 재설계 (`godot-test`, 같은 브랜치)
 
