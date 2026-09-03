@@ -121,7 +121,7 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
   `Home.md`(setup 링크 + 갱신 규칙 절을 제자리 편집 원칙으로 재작성), `plan-index`/`plan-overview`
   stale 참조 정리 (`_archive`, `mannequin_f` 트리)
 - [x] 6D6. `plan-index`·`motion-lab-plan.md`·`plan-overview` + 이 문서 확정
-- [ ] 6D7. `progress.md` 대응 `[x]` + 레포별 커밋 해시 — godot 브랜치 머지 시점에 최종화
+- [x] 6D7. `progress.md` 대응 `[x]` + `godot@1b5593b` — [PR #10](https://github.com/align-seongjun/motion-lab-godot/pull/10) 머지 후 최종화. 확인 `[ ]`(사용자 육안 패스)은 잔존
 
 ## 완료 기준
 
