@@ -80,21 +80,30 @@ Phase 5까지 리그·애니메이션 소스는 정비됐지만, 그 결과물(�
 
 ### 6C. 테스트 강화 (`godot-test`, 같은 브랜치)
 
-- [ ] 6C1. `test_playground.gd`/`test_clips.gd`(신규)/`test_stage.gd`(신규) 각 본문 →
-  `func run() -> int`. `tests/run_all.gd`(신규) 러너
-- [ ] 6C2. `test_clips.gd` — `ClipProbe.all_clips` 전 클립(−`Rest_Pose`): 재생+변형(66본 전체
-  pose@0 vs pose@mid), 배선 커버리지(`AnimSet.STANCES` 또는 소스 텍스트, 라이브 목록 교차),
-  rig 무결성(finite/66본/pose-pos 크기)
-- [ ] 6C3. `test_clips.gd` + `anim_set.gd` `const LOOP_CLIPS` — 루프 이음매(`loop_seam_deg <
-  SEAM_MAX`, 단발은 루프 아님), 프레임당 팝(`max_frame_delta_deg` 기록). **리포트 전용**
-- [ ] 6C4. `tests/golden/clip_metrics.json`(신규, 커밋) — 6C3 리포트값을 현재값+허용오차로
-  golden 고정. `JSON.stringify` 직렬화, `--update-golden`/`MOTIONLAB_UPDATE_GOLDEN=1` 재생성.
-  **임계값 튜닝/재조정 안 함**
+- [x] 6C1. godot@b7730c1. **설계 변경**: `func run() -> int` 리팩터·`tests/run_all.gd` 러너는
+  폐기 — 각 테스트 스크립트가 이미 `--script` 진입점에서 `quit(code)`를 호출하므로 `run.sh`가
+  스크립트별로 `Godot --headless --script <t>`를 순서대로 돌리고 종료 코드/`실패 N건`/경고를
+  집계한다(별도 러너 불필요). 스크립트 5종: `test_clip_probe_smoke`/`test_clip_inspector`/
+  `test_stage`/`test_clips`/`test_playground`.
+- [x] 6C2. godot@b7730c1. `test_clips.gd` — `ClipProbe.all_clips` 전 클립(−`Rest_Pose`, 85개):
+  재생+변형(66본 pose@0 vs pose@mid), 배선 커버리지(`player.gd`+`anim_set.gd` 소스 텍스트 ∪
+  `AnimSet.loop_clips()` 교차), rig 무결성(finite/66본/`max_bone_pos < MAX_BONE_POS`).
+- [x] 6C3. godot@b7730c1. `const LOOP_CLIPS` 대신 `AnimSet.loop_clips()` 정적 헬퍼(STANCES
+  BlendSpace 포인트 클립 중복 제거)로 force-loop 대상 판정. `test_clips.gd`가 이음매
+  (`loop_seam_deg`)·프레임당 팝(`max_frame_delta_deg`)을 이음매 큰 순으로 리포트,
+  force-loop인데 ≥20°면 ⚠ 경고 출력. **리포트 전용 — 임계값으로 fail 시키지 않음.**
+- [x] 6C4. godot@b7730c1. `tests/golden/clip_metrics.json`(커밋) — 8개 필드
+  (`length`/`frames`/`loop_mode`/`loop_seam_deg`/`max_frame_delta_deg`/`mean_frame_delta_deg`/
+  `pelvis_drift`/`max_bone_pos`)를 현재값으로 golden 고정, `_compare_golden`이 회귀 시 fail.
+  `--update-golden` 또는 `MOTIONLAB_UPDATE_GOLDEN=1`로 재생성. **임계값 튜닝/재조정 안 함.**
 - [x] 6C6. `tests/test_stage.gd` — godot@f1e9936. 매니페스트 ↔ 빌드된 씬 1:1(구역 17개, id별
   Area3D 1개 + 메타 페이로드 일치 + district 소속, 존 아래 바닥, `pushable`/`cart` 그룹, 도장 더미).
   통과
-- [ ] 6C7. `tests/run.sh`(신규) — `--import` clean + `run_all.gd` + `^(WARNING|ERROR|SCRIPT
-  ERROR|USER ERROR)` allowlist 밖 매치 시 비정상 종료. allowlist 기준선 확립
+- [x] 6C7. godot@b7730c1. `tests/run.sh` — `--import` clean 후 스크립트 5종 순차 실행,
+  `WARNING:|ERROR:|SCRIPT ERROR:|USER ERROR:` 중 allowlist(`PagedAllocator`/`Leaked instance`/
+  `ObjectDB … leaked`/`RID allocations`/`servers/rendering`/`core/object|io/resource` 등 헤드리스
+  더미 렌더러 종료 노이즈) 밖 매치 시 비정상 종료. allowlist 기준선 확립. 게이트 green
+  (실패 0 / 경고 0, ~30s).
 
 ### 6D. 문서 마감 (`motion-lab-wiki`, 코드 머지 후 · 전부 제자리 편집)
 
