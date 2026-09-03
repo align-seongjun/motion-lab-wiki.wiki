@@ -19,7 +19,8 @@
 | 4 | 추가 에셋 확장(타겟 장르/플랫폼 확정 후) | [motion-lab-plan-phase-4](motion-lab-plan-phase-4) |
 | 5 | 애니메이션·리그 소스 mesh2motion 전면 이관 | [motion-lab-plan-phase-5](motion-lab-plan-phase-5) · [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) |
 | 6 | 검증 플레이그라운드 재설계 (세트장·클립 인스펙터·테스트 강화) | [motion-lab-plan-phase-6](motion-lab-plan-phase-6) |
+| 7 | `player.gd` FSM 분해 (이동모드 FSM + 재생 컴포넌트) | [motion-lab-plan-phase-7](motion-lab-plan-phase-7) |
 
 > Phase 5는 번호상 4 뒤지만 **Phase 4보다 먼저** 진행한다 — 장르/플랫폼과 무관한 소스 정비이기 때문이다([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)).
 >
-> Phase 6도 마찬가지로 Phase 4보다 먼저 진행한다 — 검증 하네스 정비는 게임 장르와 무관하고, Phase 7(`player.gd` 상태 클래스 FSM 분해)의 회귀 안전망이 된다.
+> Phase 6·7도 마찬가지로 Phase 4보다 먼저 진행한다 — 검증 하네스 정비와 컨트롤러 구조 정리는 게임 장르와 무관하다. Phase 6이 Phase 7 리팩터의 회귀 안전망(매니페스트화 골든패스 + `test_clips` + `run.sh`)을 먼저 갖춘다([ADR-008](motion-lab-adr-008-player-state-machine)).

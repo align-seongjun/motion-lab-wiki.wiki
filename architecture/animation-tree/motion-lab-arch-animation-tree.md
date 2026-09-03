@@ -23,5 +23,7 @@ Loco_<stance N> ─┘                                          ↑ (shot 입력
 ## 설계 결정
 상태를 노드 단위로 90개 가까이 나열하는 대신, **"재생할 애니메이션 이름만 바꾸는" 방식 하나로 모든 단발/유지 동작을 처리**한다. 새 동작(예: 새 감정표현)을 추가해도 트리 구조 자체는 바뀌지 않고 GDScript 쪽 딕셔너리(`STANCE_KEYS`, `EMOTE_KEYS` 등)만 늘어난다. 근거와 트레이드오프는 [motion-lab-adr-001-single-oneshot-action-node](motion-lab-adr-001-single-oneshot-action-node) 참고.
 
+[ADR-008](motion-lab-adr-008-player-state-machine)은 이 트리를 **건드리지 않는다** — `AnimSet.build`가 만드는 노드·연결은 불변이고, `player.gd`의 스크립트 레이어만 플래그 조합에서 이동모드 FSM + 재생 컴포넌트(`ActionAnim`)로 재구성된다. 어떤 클립을 언제 shot 입력에 실을지는 여전히 GDScript가 정한다.
+
 ## 관련
-- 실제 상태 전이·잠금 로직은 [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine) 참고.
+- 실제 상태 전이·잠금 로직은 [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine) 참고. shot 입력을 구동하는 `ActionAnim` 컴포넌트도 거기 있다.

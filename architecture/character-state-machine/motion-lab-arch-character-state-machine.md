@@ -1,26 +1,94 @@
 # 캐릭터 동작 상태 관리
 
+> [ADR-008](motion-lab-adr-008-player-state-machine)로 재작성 — 이전에는 명시적 상태
+> 클래스 없이 `_action_*` 플래그 조합으로 표현했다(이력은 git).
+
 ## 개요
-`player.gd`는 명시적 상태 머신 클래스 대신, 소수의 플래그 변수 조합으로 "지금 어떤 동작 중인가"를 표현한다.
 
-## 핵심 상태 변수
+`player.gd`는 `CharacterBody3D` **호스트**로, 노드 참조·`velocity`·`move_and_slide`·
+공유 캐릭터 상태(`_stance`/`_applied_stance`/`_crouching`/`_in_water`/`_on_trampoline`)만
+소유한다. "지금 무엇을 하고 있는가"는 **이동모드 유한상태기계(FSM)**가, 개별 동작
+재생은 **재생/질의 컴포넌트**가 담당한다.
 
-| 변수 | 의미 |
-|------|------|
-| `_action` | 지금 OneShot으로 재생 중인 애니메이션 이름(""이면 이동 애니메이션만 재생) |
-| `_action_kind` | 동작의 논리적 분류(`attack`/`sit`/`climb`/`hang`/`slide` 등) — 종료 조건 분기에 사용 |
-| `_action_hold` | true면 시간이 아니라 코드가 끝낼 때까지 유지(루프 애니메이션 전제) |
-| `_action_lock` | 재생 동안 이동을 막는가 |
-| `_action_sticky` | true면 이동 입력만으로 풀리지 않고 명시적 해제가 필요(앉기·운전 등) |
-| `_action_next` | 현재 동작이 끝난 뒤 이어 재생할 동작(체이닝) |
+`AnimationTree` 구조는 이 분해와 무관하게 그대로다 —
+[motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)의 단일 OneShot.
+바뀐 것은 그 트리를 구동하는 GDScript가 플래그 뭉치에서 상태 클래스로 옮겨간 것뿐이다.
 
-## 입력 분기
-`_physics_process`는 매 프레임 `_action_sticky` 여부로 입력 처리 함수를 나눈다:
-- `_free_input`: 평소 입력(스탠스 전환, 공격, 감정표현, 파쿠르 트리거 등)
-- `_sticky_input`: 지속 상태(`_action_kind`)별로 별도 해제 조건만 검사
+## 레이어 구조
 
-## 설계 결정
-**왜 별도 상태 머신 클래스가 아니라 플래그 조합인가**: 동작 종류가 늘어날 때마다 상태(state) 자체를 늘리는 대신, `_play(anim, kind, hold, lock, sticky, next)` 한 함수의 인자 조합으로 새 동작 유형을 표현한다. [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)의 "OneShot 하나로 전부 처리" 결정과 쌍을 이루는 선택이다 — 애니메이션 트리 쪽 구조를 단순하게 유지하려면 재생 상태 관리도 데이터 조합 방식이어야 앞뒤가 맞는다.
+```
+player.gd (호스트)
+  _physics_process:  타이머 tick  →  zone.scan()  →  machine.physics_process(delta)
+
+  ├─ CameraRig      (Node, CamPivot에 부착)  — 마우스룩, pivot/arm 회전, 클릭 삼킴
+  ├─ ActionAnim     (RefCounted)             — 클립 재생(_play/_end/_tick), ActionMix 슬롯, 체이닝
+  ├─ LedgeSensor    (RefCounted)             — find_ledge(), CLIMB_* 상수, 레이캐스트
+  ├─ ZoneInteractor (RefCounted)             — scan/prompt_text/interact, snap_to, drag_carried
+  ├─ Combat         (RefCounted)             — 콤보 테이블, primary/secondary/heavy/special, strike
+  └─ PlayerStateMachine (RefCounted)         — 상태 등록 · transition_to · 위임
+```
+
+컴포넌트는 호스트가 소유하고, 호스트 → 컴포넌트는 단방향이다. 컴포넌트가 호스트를
+써야 할 때(예: `ZoneInteractor`가 `_set_stance` 호출)는 메서드 호출로, 순환 참조는 없다.
+상태끼리는 서로의 인스턴스를 직접 참조하지 않고 `machine.transition_to(<이름>)`로만 넘긴다.
+
+## `PlayerState` 인터페이스
+
+```gdscript
+class_name PlayerState
+extends RefCounted
+
+func _init(host: CharacterBody3D, ctx: Dictionary) -> void  # ctx = {anim, ledge, zone, combat, camera, machine}
+func enter(msg: Dictionary) -> void
+func exit() -> void
+func physics_process(delta: float) -> StringName   # &"" 유지, 아니면 전이 대상
+```
+
+`PlayerStateMachine.transition_to(name, msg := {})` → `current.exit()` →
+`current = states[name]` → `current.enter(msg)`. `physics_process` 반환값이 `&""`가
+아니면 같은 프레임에 한 번 더 전이(체인 전이, 최대 깊이 4). 미등록 이름으로의 전이는
+`push_error` + 무시 — `tests/run.sh` 경고 게이트에 걸린다.
+
+## 상태 목록
+
+| 상태 | 담당 | 주요 전이 |
+|------|------|-----------|
+| `LocomotionState` | 지상 자유 이동, 스탠스/감정표현/구역 트리거/공격 입력 라우팅, `move_and_slide` | → Airborne · Slide · Combo · Interaction · Climb/Hang |
+| `AirborneState` | 점프·닌자점프·낙하·착지, 코요테 타임, 점프 락아웃 | → Locomotion(착지) · Climb/Hang(턱 감지) |
+| `ClimbState` | mantle/vault 궤적 보간(`_advance_climb`) | → Locomotion(완료) |
+| `HangState` | 턱 매달림 유지, 손 놓기/올라서기 | → Climb(점프) · Airborne(놓기) |
+| `SlideState` | 슬라이드 시작·유지·종료, 관성 감쇠 | → Locomotion(감속/장애) |
+| `InteractionState` | 스티키 상호작용(sit/drive/push/chop/rail) — `enter({kind})`, kind별 config | → Locomotion(해제) |
+| `ComboState` | 검·맨손 콤보 스텝 순환, 재입력=다음 타 / 타임아웃=회수·복귀 | → Combo(재입력) · Locomotion(타임아웃) |
+
+**상태가 아닌 동작** — 감정표현, 조준, 구르기, 던지기, 구역 단발(farm/chest/…),
+방패·권총·마법·좀비의 단발 공격, 대시 공격. 해당 상태(주로 `LocomotionState`)가
+`ActionAnim.play(...)`로 **위에 얹어** 재생하고, 재생 중 이동만 잠근다(`lock`). 직교하는
+동작을 상태 조합으로 폭발시키지 않기 위해서다([ADR-008](motion-lab-adr-008-player-state-machine)).
+
+### 콤보만 상태로 승격한 이유
+
+콤보는 "재입력 → 다음 타 / 시간 경과 → 회수·복귀"라는 시간 기반 분기가 있어, 상태의
+`physics_process` 반환값으로 전이 규칙이 코드에 드러난다. 단발 공격은 그 분기가 없어
+껍데기 상태만 늘 뿐이다.
+
+## 재생 컴포넌트 `ActionAnim`
+
+`ActionAnim`이 `AnimationTree`의 OneShot을 구동한다. shot 입력은 `ActionA`/`ActionB`
+두 클립 노드를 `ActionMix`(Transition)로 물린 것이고, 유지 자세가 얽힌 전환은 슬롯을
+번갈아 쓰며 0.14초 크로스페이드한다. 순수 콤보(`_Rec`)만 OneShot을 재발사한다. 필드
+(`current`/`kind`/`hold`/`lock`), 클립 체이닝(`next`), `CHAIN_LEAD` 조기 종료가 여기 모여 있다.
 
 ## 타이밍 상수
-낙하/착지 오판정을 막기 위한 유예 시간(`COYOTE_TIME`), 점프 직후 착지 판정을 잠그는 `JUMP_LOCKOUT` 등 다수의 타이밍 상수가 있다 — 값을 바꾸기 전에 `player.gd` 상단 주석(왜 이 값이 필요한지)을 먼저 읽는다.
+
+낙하/착지 오판정을 막는 유예(`COYOTE_TIME`), 점프 직후 착지 판정을 잠그는
+`JUMP_LOCKOUT` 등은 해당 상태(`AirborneState`)로 옮겨간다. `CLIMB_*`/`HANG_*`는
+`LedgeSensor`, `COMBO_RESET`은 `Combat`. 값을 바꾸기 전에 상수 옆 주석(왜 이 값인지)을
+먼저 읽는다.
+
+## 관측 표면 (테스트)
+
+`tests/test_playground.gd`가 읽는 컨트롤러의 관측 API: `player._action`(현재 클립명),
+`player._airborne`/`player._hanging`(현재 상태), `player._zone`(감지된 Area3D),
+`player._applied_stance`. `player.reset_state()`가 상태를 Locomotion으로 되돌린다.
+테스트는 상태·컴포넌트의 사설 필드가 아니라 이 표면과 스켈레톤 포즈에만 단언을 건다.

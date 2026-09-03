@@ -24,5 +24,8 @@ Phase 0~2는 이 위키가 생기기 전에 이미 완료된 상태에서 소급
 ## Phase 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 (완료)
 `ual1`/`ual2`/`custom` + `mannequin_f` 폐지 → M2M 컨트롤 릭(deform 66본 UE식) + 출처별 2개 라이브러리(`quaternius` 82 / `m2m` 4) + `mannequin.glb`. Phase 4보다 먼저 진행. [motion-lab-plan-phase-5](motion-lab-plan-phase-5)
 
-## Phase 6 — 검증 플레이그라운드 재설계 (세트장·클립 인스펙터·테스트 강화)
+## Phase 6 — 검증 플레이그라운드 재설계 (세트장·클립 인스펙터·테스트 강화) (완료)
 세트장 레이아웃 재설계(데이터 주도 `ZoneManifest`), 클립 육안 검증 씬 신설, 자동 테스트 방법론 강화(커버리지 소스 grep → 런타임 재생). Phase 7(`player.gd` FSM 분해)의 안전망. [motion-lab-plan-phase-6](motion-lab-plan-phase-6)
+
+## Phase 7 — `player.gd` FSM 분해
+약 1004줄 단일 스크립트를 이동모드 FSM(상태 7개) + 재생/질의 컴포넌트(`CameraRig`/`ActionAnim`/`LedgeSensor`/`ZoneInteractor`/`Combat`)로 분해. [ADR-001](motion-lab-adr-001-single-oneshot-action-node)의 단일 OneShot 트리는 유지, 스크립트 레이어만 재구성([ADR-008](motion-lab-adr-008-player-state-machine)). 동작 불변 — Phase 6이 만든 `run.sh` 게이트 + `clip_metrics.json` golden diff 0이 각 task 완료 기준. Phase 4보다 먼저. [motion-lab-plan-phase-7](motion-lab-plan-phase-7)

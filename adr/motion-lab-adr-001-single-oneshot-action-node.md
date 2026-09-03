@@ -1,7 +1,7 @@
 # ADR-001: 단발/유지 동작을 상태 노드 나열 대신 단일 OneShot으로 처리
 
 > 최초 작성일: 2026-09-02
-> 상태: Accepted
+> 상태: Accepted (스크립트 쪽 재생 상태 관리는 [ADR-008](motion-lab-adr-008-player-state-machine)로 개정 — `AnimationTree`의 단일 OneShot 구조 자체는 유지)
 
 ## 배경
 캐릭터가 수행하는 단발 동작(공격·감정표현·구르기 등)과 유지 동작(앉기·매달리기·운전 등)은 합쳐서 수십 종에 달한다([motion-lab-req-combat-system](motion-lab-req-combat-system), [motion-lab-req-interaction-zones](motion-lab-req-interaction-zones)). `AnimationTree`에서 이를 표현하는 전형적인 방법은 동작마다 별도 상태 노드를 만들고 `AnimationNodeStateMachine`으로 전이를 그리는 것이다.

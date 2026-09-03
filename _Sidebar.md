@@ -38,6 +38,7 @@
 - [Phase 4 — 추가 에셋 확장(타겟 장르/플랫폼 확정 후)](motion-lab-plan-phase-4)
 - [Phase 5 — 애니메이션·리그 소스 mesh2motion 전면 이관](motion-lab-plan-phase-5)
 - [Phase 6 — 검증 플레이그라운드 재설계](motion-lab-plan-phase-6)
+- [Phase 7 — player.gd FSM 분해](motion-lab-plan-phase-7)
 
 ### 기타
 - [용어 사전](motion-lab-glossary)
