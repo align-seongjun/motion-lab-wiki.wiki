@@ -10,6 +10,6 @@
 | 전투 시스템 | [motion-lab-req-combat-system](motion-lab-req-combat-system) |
 | 파쿠르(오르기·매달리기) | [motion-lab-req-parkour-system](motion-lab-req-parkour-system) |
 | 상호작용 구역 | [motion-lab-req-interaction-zones](motion-lab-req-interaction-zones) |
-| 자동 검증(헤드리스 골든패스 테스트) | [motion-lab-req-validation](motion-lab-req-validation) |
+| 자동 검증(헤드리스 골든패스 + 클립 단위 검사) | [motion-lab-req-validation](motion-lab-req-validation) |
 | 에셋 네이밍 규칙 | [motion-lab-req-asset-naming](motion-lab-req-asset-naming) |
 | 외부 에셋 라이선스/출처 | [motion-lab-req-licensing](motion-lab-req-licensing) |

@@ -53,8 +53,11 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 
 ## 자동 검증
 - FR-ML-070(P0) 스켈레톤 포즈 변화 검증
-- FR-ML-071(P0) 골든패스 전체 순회
-- FR-ML-072(P1) 애니메이션 전량 사용 커버리지
+- FR-ML-071(P0) 골든패스 전체 순회(구역 개수·앵커는 `ZoneManifest` 정본)
+- FR-ML-072(P1) 애니메이션 전량 사용 커버리지(런타임 라이브러리 열거 기준)
+- FR-ML-073(P0) 클립별 재생·리그 무결성(66본 변형·유한성·스케일)
+- FR-ML-074(P1) 루프 이음매 연속성(`loop_seam_deg < SEAM_MAX`)
+- FR-ML-075(P1) 회귀 스냅샷(`tests/golden/clip_metrics.json`) + 경고 게이트(`run.sh`)
 
 자세히: [motion-lab-req-validation](motion-lab-req-validation)
 
