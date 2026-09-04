@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 15:01 기준_
+_2026-09-04 15:05 기준_
 
 - **Phase 7** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
-- **다음**: 구현 task(7-2~7-13) 완료 — PR 생성(`Closes #11~#23`) → 머지 후 7-14 위키 마감 — [godot #24](https://github.com/align-seongjun/motion-lab-godot/issues/24)
-- **브랜치**: `feat/phase-7-player-fsm` @21dcadf (미push, `main@031bde7` 분기, 7-2~7-13 12커밋)
+- **다음**: [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) 사용자 머지 대기(`Closes #12~#23`) → 머지 후 7-14 위키 마감 — [godot #24](https://github.com/align-seongjun/motion-lab-godot/issues/24)
+- **브랜치**: `feat/phase-7-player-fsm` @21dcadf (origin push 완료, `main@031bde7` 분기, 7-2~7-13 12커밋)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -93,3 +93,4 @@ _2026-09-04 15:01 기준_
 | 2026-09-04 14:42 | 세션 진입/종료 프로토콜 확립 — `CLAUDE.md` §0 "반복 작업 진입 프로토콜"(progress 현재 상태 블록에서 fan-out) + 워크플로우 5항(task 완료 시 progress 커밋·완료 보고 게이팅·중단 시 재개 지점). `Home.md` 읽기 순서 "온보딩 전용" 라벨. 전역 `RULES.md` 2·6장 + `documentation-strategy.md` "다음" 재개 지점 스펙 동반 개정 | wiki@8b2c324 · ~/agent-rules@47b61be |
 | 2026-09-04 14:51 | Phase 7 7-12 — `ComboState` 분리(검 A/B/C·맨손 Jab/Cross/Hook 순환). `Combat.primary` 첫 타 → `transition_to(&"Combo", {stance, step})`, 재입력 승격은 `_free_input`→`primary` 재진입. 종료는 `ActionAnim` 자멸(`kind != "attack"`)→`&"Locomotion"`. `_sword_combo` 삭제, `_strike`→공개 `strike`. `combat.gd` 181→165줄 | godot@0ba4ec0 · [#22](https://github.com/align-seongjun/motion-lab-godot/issues/22) |
 | 2026-09-04 15:01 | Phase 7 7-13 — `reset_state()` 로 test 4줄 리셋 블록 통합, `_carried` 프로퍼티·`_hanging` 세터 삭제(작성자가 그 리셋뿐). `EMOTE_KEYS` 처리 `_free_input`→`LocomotionState._emote_input`(지상 이동모드 전용). `test_playground` 리셋 3곳 → `player.reset_state()`. run.sh green·golden diff 0·`player.gd` 342줄 | godot@21dcadf · [#23](https://github.com/align-seongjun/motion-lab-godot/issues/23) |
+| 2026-09-04 15:05 | Phase 7 구현 task(7-2~7-13) 마감 — 브랜치 push, PR #28 생성(`Closes #12~#23`). 7-14 위키 마감은 머지 후 | [PR#28](https://github.com/align-seongjun/motion-lab-godot/pull/28) |
