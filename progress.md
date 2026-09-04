@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 16:09 기준_
+_2026-09-04 16:30 기준_
 
 - **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
-- **다음**: 8-3 `ZoneManifest` 확장 — `district`→`ground` + `GROUNDS` 레지스트리 + `zones_for`/`ground_ids` ([#30](https://github.com/align-seongjun/motion-lab-godot/issues/30))
-- **브랜치**: `feat/phase-8-training-grounds` (`godot@2210df7`) — 8-2 StageKit 추출 완료·`run.sh` green
+- **다음**: 8-4 상속 씬 베이스 `training_ground.tscn` + `ground.gd`(`ground_id` export, 그라운드 평면 + `zones_for` 순회 + 지형 빌더 stub) ([#31](https://github.com/align-seongjun/motion-lab-godot/issues/31))
+- **브랜치**: `feat/phase-8-training-grounds` (`godot@0f6d0b9`) — 8-2 StageKit · 8-3 ZoneManifest `ground`/`GROUNDS` 완료·`run.sh` green
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -99,3 +99,4 @@ _2026-09-04 16:09 기준_
 | 2026-09-04 15:15 | Phase 7 육안 확인 — 재설계 세트장에서 이동 전이·전투·구역 상호작용 조작감이 리팩터 전과 동일. 확인 `[x]`, 마일스톤 #3 종료 | — |
 | 2026-09-04 16:00 | Phase 8 8-1 — [ADR-009](motion-lab-adr-009-training-ground-scene-split) + [계획 문서](motion-lab-plan-phase-8) 작성, `adr-index`(006 개정 주석)·`plan-index`·`_Sidebar` 갱신. 마일스톤 #4 + 이슈 #29~#39 생성 | wiki@ad63985 |
 | 2026-09-04 16:09 | Phase 8 8-2 — `StageKit` 추출(`stage.gd` 조립 헬퍼 → static 유틸, playground/훈련장 공유). `wrap`→`attach`(GDScript 내장 함수 충돌). `run.sh` green | [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29) · godot@2210df7 |
+| 2026-09-04 16:30 | Phase 8 8-3 — `ZoneManifest` `district`→`ground` 키 + `GROUNDS` 레지스트리(훈련장 5종 scene/size/spawn) + `zones_for`/`ground_ids`. 17존을 5 패밀리로 파티션(Village→props 7/poses 4). `stage.gd`·`test_stage` 정합. `run.sh` green | [#30](https://github.com/align-seongjun/motion-lab-godot/issues/30) · godot@0f6d0b9 |
