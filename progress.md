@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 18:05 기준_
+_2026-09-04 18:20 기준_
 
-- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 진행** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 순서대로. #41(코요테 점프 창) 커밋 완료
-- **다음**: [#42](https://github.com/align-seongjun/motion-lab-godot/issues/42) — 물 위에서 airborne/낙하 전이 차단 + 수영 표면 유지. #41 과 `_try_leave_ground` 게이팅 지점 겹침
-- **브랜치**: `fix/motion-polish`(godot) `@830faf1` — 미push
+- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 진행** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 순서대로. #41(코요테 점프 창)·#42(물 부력) 커밋 완료
+- **다음**: [#43](https://github.com/align-seongjun/motion-lab-godot/issues/43) — 계단(수직 턱) 스텝업 이동 헬퍼. Godot CharacterBody3D 스텝업 없음
+- **브랜치**: `fix/motion-polish`(godot) `@a1e4828` — 미push
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
@@ -113,3 +113,4 @@ _2026-09-04 18:05 기준_
 | 2026-09-04 17:21 | Phase 8 마감 — PR #40 머지(`godot@c2be5bf`), 8-12 위키 마감: `arch-training-grounds` 신설 + `arch-zone-system`/`arch-test-harness`/`req-interaction-zones`/glossary/통합 스냅샷/setup/plan 갱신, ADR-006 상태 문구. 대응 `[x]` | wiki 갱신 |
 | 2026-09-04 17:48 | 동작 다듬기 마일스톤 인지 — 훈련장 육안 중 발견한 버그 8건(벽 오르기 감지·슬라이드 종료 팝·계단 스텝업 없음·코요테 점프 창 없음·이동 착지 미끄러짐·물 위 낙하 모션·상자 밀기 용접+제자리 발놀림). [마일스톤 #5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) + 이슈 #41~#47(7건, #46=상자 2증상) 생성, 보드 #4 추가 | [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) |
 | 2026-09-04 18:05 | 동작 다듬기 #41 — 코요테 창에서 점프 입력 수용. `_try_leave_ground` 점프 분기를 `on_floor` 단독 → `on_floor \|\| (not on_floor and _air_time <= COYOTE_TIME)`. `COYOTE_TIME` 0.15→0.2. `test_playground` 5b 코요테 점프 회귀 추가. run.sh green | godot@830faf1 · [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41) |
+| 2026-09-04 18:20 | 동작 다듬기 #42 — 물에서 airborne/낙하 차단, 수면 부력으로 대체. `LocomotionState._swim_buoyancy`(원점→`water_surface_y - SWIM_SUBMERGE`), `_try_leave_ground` 물 가드(점프=헤엄쳐 오르기), `AirborneState` 입수 시 `&"Locomotion"` 복귀. `ZoneInteractor` 가 수면 Y 기록. `test_playground` 7b 깊은 물 회귀. run.sh green | godot@a1e4828 · [#42](https://github.com/align-seongjun/motion-lab-godot/issues/42) |
