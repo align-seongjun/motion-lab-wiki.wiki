@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 16:30 기준_
+_2026-09-04 16:45 기준_
 
 - **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
-- **다음**: 8-4 상속 씬 베이스 `training_ground.tscn` + `ground.gd`(`ground_id` export, 그라운드 평면 + `zones_for` 순회 + 지형 빌더 stub) ([#31](https://github.com/align-seongjun/motion-lab-godot/issues/31))
-- **브랜치**: `feat/phase-8-training-grounds` (`godot@0f6d0b9`) — 8-2 StageKit · 8-3 ZoneManifest `ground`/`GROUNDS` 완료·`run.sh` green
+- **다음**: 8-5 `locomotion` 훈련장 — 평지/경사/계단/커브/거리마커/질주레인/슬라이드램프/수영웅덩이/밀기상자 + `water`·`push` 존 + `pushable` 그룹 ([#32](https://github.com/align-seongjun/motion-lab-godot/issues/32))
+- **브랜치**: `feat/phase-8-training-grounds` (`godot@9b9a99c`) — 8-2~8-4 완료(StageKit · ZoneManifest ground/GROUNDS · 상속 씬 베이스 + `test_training_grounds` 스모크)·`run.sh` green
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -100,3 +100,4 @@ _2026-09-04 16:30 기준_
 | 2026-09-04 16:00 | Phase 8 8-1 — [ADR-009](motion-lab-adr-009-training-ground-scene-split) + [계획 문서](motion-lab-plan-phase-8) 작성, `adr-index`(006 개정 주석)·`plan-index`·`_Sidebar` 갱신. 마일스톤 #4 + 이슈 #29~#39 생성 | wiki@ad63985 |
 | 2026-09-04 16:09 | Phase 8 8-2 — `StageKit` 추출(`stage.gd` 조립 헬퍼 → static 유틸, playground/훈련장 공유). `wrap`→`attach`(GDScript 내장 함수 충돌). `run.sh` green | [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29) · godot@2210df7 |
 | 2026-09-04 16:30 | Phase 8 8-3 — `ZoneManifest` `district`→`ground` 키 + `GROUNDS` 레지스트리(훈련장 5종 scene/size/spawn) + `zones_for`/`ground_ids`. 17존을 5 패밀리로 파티션(Village→props 7/poses 4). `stage.gd`·`test_stage` 정합. `run.sh` green | [#30](https://github.com/align-seongjun/motion-lab-godot/issues/30) · godot@0f6d0b9 |
+| 2026-09-04 16:45 | Phase 8 8-4 — 상속 씬 베이스 `training_ground.tscn`(공통 인프라) + `ground.gd`(`ground_id` export → `GROUNDS` 조회 → 그라운드 평면 + 지형 빌더 디스패치 stub). `test_training_grounds.gd` 스모크(5 훈련장 부팅·평면·Player·HUD·스폰 바닥). `run.sh` 회귀 없음 | [#31](https://github.com/align-seongjun/motion-lab-godot/issues/31) · godot@9b9a99c |
