@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 11:49 기준_
+_2026-09-04 11:58 기준_
 
 - **Phase 7** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
-- **다음**: 7-7 StateMachine + PlayerState + LocomotionState — [godot #17](https://github.com/align-seongjun/motion-lab-godot/issues/17)
-- **브랜치**: `feat/phase-7-player-fsm` @81947ca (미push, `main@031bde7` 분기, 7-2~7-6 5커밋)
+- **다음**: 7-8 AirborneState 분리 — [godot #18](https://github.com/align-seongjun/motion-lab-godot/issues/18)
+- **브랜치**: `feat/phase-7-player-fsm` @e215950 (미push, `main@031bde7` 분기, 7-2~7-7 6커밋)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -29,7 +29,7 @@ _2026-09-04 11:49 기준_
 | [x] 2026-09-02 | [ ] | [ ] | 4 — 추가 에셋 확장 | [계획](motion-lab-plan-phase-4) | 장르/플랫폼 미정 — 보류 |
 | [x] 2026-09-03 | [x] blender@52eb312 godot@c7c1db1 2026-09-03 | [x] 2026-09-03 | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) · [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) · [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files) |
 | [x] 2026-09-03 | [x] godot@1b5593b 2026-09-03 · wiki 2026-09-03 | [ ] | 6 — 검증 플레이그라운드 재설계 | [계획](motion-lab-plan-phase-6) | [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) · [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) · 육안 패스 대기 |
-| [x] 2026-09-03 | [~] wiki@1328161 · godot `feat/phase-7-player-fsm` @81947ca (미push) | [ ] | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [마일스톤 #3](https://github.com/align-seongjun/motion-lab-godot/milestone/3) · 7-1~7-6 완료 / 7-7~7-14 |
+| [x] 2026-09-03 | [~] wiki@1328161 · godot `feat/phase-7-player-fsm` @e215950 (미push) | [ ] | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [마일스톤 #3](https://github.com/align-seongjun/motion-lab-godot/milestone/3) · 7-1~7-7 완료 / 7-8~7-14 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -84,4 +84,5 @@ _2026-09-04 11:49 기준_
 | 2026-09-04 10:03 | Phase 7 7-4 — `LedgeSensor` 추출(턱 탐지 + `HANG_*` 오프셋) | godot@91d66d2 · [#14](https://github.com/align-seongjun/motion-lab-godot/issues/14) |
 | 2026-09-04 10:15 | Phase 7 7-5 — `ZoneInteractor` 추출(구역 스캔·프롬프트·상호작용). 커버리지 소스를 `ClipProbe.controller_src()`로 전환. `player.gd` 1004→658줄 | godot@63211a7 · [#15](https://github.com/align-seongjun/motion-lab-godot/issues/15) |
 | 2026-09-04 11:49 | Phase 7 7-6 — `Combat` 추출(스탠스별 공격·콤보·조준·`_strike`). 공격 입력이 `_combat.*` 라우팅. `player.gd` 658→521줄 | godot@81947ca · [#16](https://github.com/align-seongjun/motion-lab-godot/issues/16) |
+| 2026-09-04 11:58 | Phase 7 7-7 — `PlayerStateMachine` + `PlayerState` 베이스 + `LocomotionState`. `_physics_process` 지상 경로를 상태로 이관, FSM 디스패치 도입(동작 불변). `player.gd` 521→498줄 | godot@e215950 · [#17](https://github.com/align-seongjun/motion-lab-godot/issues/17) |
 | 2026-09-04 10:25 | `progress.md` 경량 형식 전환 — 현재 상태 3줄, 변경 로그 분단위+참조열, 비고 링크화. 전역 `documentation-strategy.md`·`wiki-scaffold.sh` 동반 개정 | ~/agent-rules |
