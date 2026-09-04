@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 18:48 기준_
+_2026-09-04 19:00 기준_
 
-- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 진행** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 순서대로. #41~#44 커밋 완료
-- **다음**: [#45](https://github.com/align-seongjun/motion-lab-godot/issues/45) — 벽 오르기/매달리기 감지가 근접·정면일 때만 (`LedgeSensor` 가슴 단일 레이)
-- **브랜치**: `fix/motion-polish`(godot) `@f81526c` — 미push
+- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 진행** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 순서대로. #41~#45 커밋 완료
+- **다음**: [#46](https://github.com/align-seongjun/motion-lab-godot/issues/46) — 상자 밀기 모델 정리(용접→실제 밀기 + 속도 연동 발동작). #47(슬라이드 종료)만 남음
+- **브랜치**: `fix/motion-polish`(godot) `@14cef8f` — 미push
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
@@ -116,3 +116,4 @@ _2026-09-04 18:48 기준_
 | 2026-09-04 18:20 | 동작 다듬기 #42 — 물에서 airborne/낙하 차단, 수면 부력으로 대체. `LocomotionState._swim_buoyancy`(원점→`water_surface_y - SWIM_SUBMERGE`), `_try_leave_ground` 물 가드(점프=헤엄쳐 오르기), `AirborneState` 입수 시 `&"Locomotion"` 복귀. `ZoneInteractor` 가 수면 Y 기록. `test_playground` 7b 깊은 물 회귀. run.sh green | godot@a1e4828 · [#42](https://github.com/align-seongjun/motion-lab-godot/issues/42) |
 | 2026-09-04 18:35 | 동작 다듬기 #43 — 계단 스텝업. `player.gd::_try_step_up`(move_and_slide 뒤, 지면+정면 벽이 낮은 턱이면 몸을 올려붙이고 수평 속도 유지). `STEP_MAX_HEIGHT` 0.65(파쿠르 "0.6 걸어오름"까지), 0.9+ 는 점프-오르기. `LocomotionState` 가 호출. `test_playground` 8a 0.3/0.6/0.9 계단 회귀. run.sh green | godot@3536d56 · [#43](https://github.com/align-seongjun/motion-lab-godot/issues/43) |
 | 2026-09-04 18:48 | 동작 다듬기 #44 — 이동 중 착지 시 착지 클립 생략. `AirborneState` 착지 분기가 `moving` 이면 `ctx.anim.stop()`(낙하 OneShot 페이드아웃→로코모션), 제자리면 `Jump_Land`/`NinjaJump_Land` 그대로. `test_playground` 5(제자리 착지 클립 재생)·5c(이동 착지 안 얹힘) 회귀. run.sh green | godot@f81526c · [#44](https://github.com/align-seongjun/motion-lab-godot/issues/44) |
+| 2026-09-04 19:00 | 동작 다듬기 #45 — `LedgeSensor` 가슴 탐지를 단발 → `_fan_ray`(정면 ±0.22·±0.42 rad 부채꼴, 첫 히트). `CLIMB_REACH` 0.9→1.0. `test_playground` 8b 비스듬한 각도 1.2m 턱 오름 회귀. run.sh green | godot@14cef8f · [#45](https://github.com/align-seongjun/motion-lab-godot/issues/45) |
