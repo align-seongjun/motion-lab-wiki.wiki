@@ -50,43 +50,43 @@
 
 ### 8-1. 결정 문서 (`motion-lab-wiki`, main 직접 커밋 — 구현 전 선행)
 
-- [ ] [ADR-009](motion-lab-adr-009-training-ground-scene-split) 작성 + `adr-index`
+- [x] [ADR-009](motion-lab-adr-009-training-ground-scene-split) 작성 + `adr-index`
   (ADR-006 레이아웃 부분 개정 주석) + 이 계획 문서 + `plan-index`/`_Sidebar`
 
 ### 8-2 ~ 8-11. 코드 (`motion-lab-godot`, 브랜치 `feat/phase-8-training-grounds`)
 
-- [ ] 8-2. `StageKit` 추출 — `scenes/stage/stage_kit.gd`, `stage.gd`가 이를 호출.
+- [x] 8-2. `StageKit` 추출 — `scenes/stage/stage_kit.gd`, `stage.gd`가 이를 호출.
   동작 불변, `test_stage`/`test_playground` green.
-- [ ] 8-3. `ZoneManifest` 확장 — `district`→`ground` 리네이밍, `GROUNDS` 레지스트리,
+- [x] 8-3. `ZoneManifest` 확장 — `district`→`ground` 리네이밍, `GROUNDS` 레지스트리,
   `zones_for`/`ground_ids`. `stage.gd`·`test_stage.gd` 정합 갱신, green.
-- [ ] 8-4. 상속 씬 베이스 — `training_ground.tscn` + `ground.gd`(`ground_id` export,
+- [x] 8-4. 상속 씬 베이스 — `training_ground.tscn` + `ground.gd`(`ground_id` export,
   그라운드 평면 + `zones_for` 순회 + 지형 빌더 stub). 부팅 스모크.
-- [ ] 8-5. `locomotion` 훈련장 — 평지/경사/0.3·0.6·0.9 계단/커브/거리마커/질주레인/
+- [x] 8-5. `locomotion` 훈련장 — 평지/경사/0.3·0.6·0.9 계단/커브/거리마커/질주레인/
   슬라이드램프/수영웅덩이/밀기상자. `water`·`push` 존, `pushable` 그룹. 슬라이드 앵커 실측.
-- [ ] 8-6. `traversal` 훈련장 — 0.6→1.2→2.2→얇은 벽→낙하대→점프대+착지대 +
+- [x] 8-6. `traversal` 훈련장 — 0.6→1.2→2.2→얇은 벽→낙하대→점프대+착지대 +
   `trampoline` 존. `parkour_step`/`mantle`/`hang`/`vault` 앵커 재실측.
-- [ ] 8-7. `combat` 훈련장 — 링+더미 3+무기 거치대+사격 레인+마법진 +
+- [x] 8-7. `combat` 훈련장 — 링+더미 3+무기 거치대+사격 레인+마법진 +
   `dojo`/`range`/`spellcircle` 존. `dojo_dummy` 앵커 재실측.
-- [ ] 8-8. `props` 훈련장 — 레버+밭+나무+보물상자+작업대+카트+던지기 +
+- [x] 8-8. `props` 훈련장 — 레버+밭+나무+보물상자+작업대+카트+던지기 +
   `lever`/`farm`/`tree`/`chest`/`workshop`/`drive`/`throw` 존. `cart` 그룹.
-- [ ] 8-9. `poses` 훈련장 — 벤치+난간+무덤가+무대+감정표현 보드+웅크리기 패드 +
+- [x] 8-9. `poses` 훈련장 — 벤치+난간+무덤가+무대+감정표현 보드+웅크리기 패드 +
   `bench`/`rail`/`graveyard`/`stage` 존.
-- [ ] 8-10. 런타임 허브 — `hub.tscn`(포털 5) + `hud.gd` 훈련장 메뉴 + `ground_hub`
+- [x] 8-10. 런타임 허브 — `hub.tscn`(포털 5) + `hud.gd` 훈련장 메뉴 + `ground_hub`
   입력 액션 + `change_scene_to_file` 왕복. `main_scene` → `hub.tscn`.
-- [ ] 8-11. 통합 테스트 — `tests/test_training_grounds.gd`(존 파티션·아래 바닥·앵커
+- [x] 8-11. 통합 테스트 — `tests/test_training_grounds.gd`(존 파티션·아래 바닥·앵커
   바닥·`pushable`/`cart` 그룹·더미 `play_hit`·`Player`/`HUD` 노드) + `run.sh` 등록.
 
 ### 8-12. 문서 마감 (`motion-lab-wiki`, 코드 머지 후 · 제자리 편집)
 
-- [ ] architecture — `arch-zone-system`(GROUNDS + 상속 씬 + 파티션 제약), 신규
+- [x] architecture — `arch-zone-system`(GROUNDS + 상속 씬 + 파티션 제약), 신규
   `arch-training-grounds`, `arch-test-harness`(스크립트 6종), `architecture-index`
-- [ ] requirements — `req-interaction-zones`(훈련장 파티션 기준으로), `requirements-index`
-- [ ] ADR — `adr-index`에서 ADR-006 상태를 "Accepted (레이아웃은 [ADR-009]로 분리)"로,
+- [x] requirements — `req-interaction-zones`(훈련장 파티션 기준으로), `requirements-index`
+- [x] ADR — `adr-index`에서 ADR-006 상태를 "Accepted (레이아웃은 [ADR-009]로 분리)"로,
   ADR-009 Accepted 확정
-- [ ] glossary(훈련장 / `GROUNDS` / 상속 씬 베이스 / `StageKit`), 통합 스냅샷
+- [x] glossary(훈련장 / `GROUNDS` / 상속 씬 베이스 / `StageKit`), 통합 스냅샷
   (`motion-lab-architecture.md` zone-system/test-harness 절), `setup` 실행 명령
-- [ ] `plan-index`·`motion-lab-plan.md`·`plan-overview` + 이 문서 확정
-- [ ] `progress.md` 대응 `[x]` + 커밋 해시 — PR 머지 후 최종화
+- [x] `plan-index`·`motion-lab-plan.md`·`plan-overview` + 이 문서 확정
+- [x] `progress.md` 대응 `[x]` + 커밋 해시 — PR 머지 후 최종화
 
 ## 완료 기준
 

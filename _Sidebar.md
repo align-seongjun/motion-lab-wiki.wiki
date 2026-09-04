@@ -23,6 +23,7 @@
 - [캐릭터 동작 상태 관리](motion-lab-arch-character-state-machine)
 - [오르기 판정 지오메트리](motion-lab-arch-climbing-system)
 - [구역 메타데이터 시스템](motion-lab-arch-zone-system)
+- [훈련장 씬 (동작 패밀리별)](motion-lab-arch-training-grounds)
 - [헤드리스 테스트 하네스](motion-lab-arch-test-harness)
 - [클립 인스펙터](motion-lab-arch-clip-inspector)
 

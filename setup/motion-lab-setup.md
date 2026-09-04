@@ -22,15 +22,16 @@ $BLENDER -b characters/mannequin.blend --python scripts/build-character.py  # �
 ## 헤드리스 검증 게이트
 ```
 cd godot-test
-bash tests/run.sh                 # --import + 테스트 5종 + 경고 게이트, 종료 코드 0 = 통과
+bash tests/run.sh                 # --import + 테스트 6종 + 경고 게이트, 종료 코드 0 = 통과
 GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 ```
 - 통과: 마지막 줄 `run.sh: 전부 통과 (실패 0 / 경고 0)`, 종료 코드 0.
 - 개별 실행:
   ```
-  $GODOT --headless --path . --script tests/test_playground.gd   # 골든패스 순회
-  $GODOT --headless --path . --script tests/test_clips.gd        # 클립 단위 (85 클립 재생·측정·golden 대조)
-  $GODOT --headless --path . --script tests/test_stage.gd        # 매니페스트 ↔ 씬 정합
+  $GODOT --headless --path . --script tests/test_playground.gd        # 골든패스 순회
+  $GODOT --headless --path . --script tests/test_clips.gd             # 클립 단위 (85 클립 재생·측정·golden 대조)
+  $GODOT --headless --path . --script tests/test_stage.gd             # playground.tscn ↔ 매니페스트 정합
+  $GODOT --headless --path . --script tests/test_training_grounds.gd  # 훈련장 6씬 부팅 + 존 파티션
   ```
 - 클립 측정 golden 재생성: `$GODOT --headless --path . --script tests/test_clips.gd -- --update-golden`
 - 리그·애니메이션·구역을 바꾼 뒤에는 반드시 재실행한다([motion-lab-req-validation](motion-lab-req-validation)).
@@ -41,8 +42,9 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 cd godot-test
 /Applications/Godot.app/Contents/MacOS/Godot --path . --editor
 ```
-- **`scenes/playground.tscn`**(F6): 재설계된 세트장 순회 — hub → 이동 레인(경사·계단·물·밀기) → 파쿠르 코스 → 전투 아레나 → 상호작용 마을 → 상태 코너. 조작은 게임 내 `Tab` 도움말.
-- **`scenes/inspector/clip_inspector.tscn`** (또는 플레이그라운드에서 `F1`): 클립 육안 검증 — `[` `]` 이전/다음, `\` 정지, `,` `.` 스크럽, `-` `=` 속도, `F2` 축, `F3` 궤적, `F5` 루프. 86 클립을 하나씩 재생하며 터짐·프리즈·이음매·리드아웃 수치 확인([motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
+- **`scenes/training/hub.tscn`**(`main_scene`, F5): 훈련장 허브 — 포털에 걸어 들어가면 그 훈련장으로, 어느 훈련장에서든 `H` 키로 허브 복귀. 동작 패밀리별 훈련장 5종(`locomotion`/`traversal`/`combat`/`props`/`poses`)을 격리해서 확인([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds)).
+- **`scenes/playground.tscn`**(F6): 통합 순회용 세트장 — hub → 이동 레인(경사·계단·물·밀기) → 파쿠르 코스 → 전투 아레나 → 상호작용 마을 → 상태 코너. 조작은 게임 내 `Tab` 도움말.
+- **`scenes/inspector/clip_inspector.tscn`** (또는 게임 내에서 `F1`): 클립 육안 검증 — `[` `]` 이전/다음, `\` 정지, `,` `.` 스크럽, `-` `=` 속도, `F2` 축, `F3` 궤적, `F5` 루프. 86 클립을 하나씩 재생하며 터짐·프리즈·이음매·리드아웃 수치 확인([motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
 
 ## `scenes/player/` 코드 레이아웃
 

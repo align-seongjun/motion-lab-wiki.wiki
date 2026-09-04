@@ -23,5 +23,5 @@
 - **수용 기준**: 앉은 상태에서 이동키를 눌러도 자세가 풀리지 않고, `E`를 눌러야 일어난다.
 
 ## 제약사항
-- 구역 정의는 `scenes/stage/zone_manifest.gd`의 `ZONES` 테이블에 데이터로 모여 있다 — 구역을 추가/변경하려면 이 테이블과 해당 district 프롭 빌더를 손대고, 새 인터랙티브 id는 `player.gd`의 `_zone_interact` 분기도 추가한다([motion-lab-arch-zone-system](motion-lab-arch-zone-system)).
-- 세트장은 검증 목적으로 6개 district(Hub/Locomotion/Parkour/Arena/Village/StateCorner)로 묶는다.
+- 구역 정의는 `scenes/stage/zone_manifest.gd`의 `ZONES` 테이블에 데이터로 모여 있다 — 구역을 추가/변경하려면 이 테이블, 해당 훈련장의 `ground.gd` 지형 빌더(로컬 배치), playground의 district 프롭 빌더를 손대고, 새 인터랙티브 id는 `player.gd`의 `_zone_interact` 분기도 추가한다([motion-lab-arch-zone-system](motion-lab-arch-zone-system)).
+- 17개 존은 동작 패밀리별 훈련장 5종(`locomotion`/`traversal`/`combat`/`props`/`poses`)에 파티션된다 — 합집합 == 전체, 교집합 없음([motion-lab-adr-009-training-ground-scene-split](motion-lab-adr-009-training-ground-scene-split) · [motion-lab-arch-training-grounds](motion-lab-arch-training-grounds)). 통합 순회용 `playground.tscn`은 6개 지형 district(Hub/Locomotion/Parkour/Arena/Village/StateCorner)에 17존 전체를 담는다.

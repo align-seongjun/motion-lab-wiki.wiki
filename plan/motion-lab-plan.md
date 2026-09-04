@@ -30,5 +30,5 @@ Phase 0~2는 이 위키가 생기기 전에 이미 완료된 상태에서 소급
 ## Phase 7 — `player.gd` FSM 분해 (완료)
 약 1004줄 단일 스크립트를 이동모드 FSM(상태 7개) + 재생/질의 컴포넌트(`CameraRig`/`ActionAnim`/`LedgeSensor`/`ZoneInteractor`/`Combat`)로 분해. [ADR-001](motion-lab-adr-001-single-oneshot-action-node)의 단일 OneShot 트리는 유지, 스크립트 레이어만 재구성([ADR-008](motion-lab-adr-008-player-state-machine)). 동작 불변 — Phase 6이 만든 `run.sh` 게이트 + `clip_metrics.json` golden diff 0이 각 task 완료 기준. Phase 4보다 먼저. [motion-lab-plan-phase-7](motion-lab-plan-phase-7)
 
-## Phase 8 — 훈련장 씬 분리 (동작 패밀리별 전용 훈련장)
-단일 `playground.tscn`(130×120 그라운드 + 6 district)을 동작 패밀리별 전용 훈련장 씬 5종(`locomotion`/`traversal`/`combat`/`props`/`poses`) + 런타임 전환 허브로 분리. 각 훈련장은 단독 컴팩트 그라운드 + 그 패밀리 지형·존만 보유하고, 공통 인프라는 상속 씬 베이스로 공유([ADR-009](motion-lab-adr-009-training-ground-scene-split)). 17개 존 계약·`playground.tscn` 유지 — 동작 불변, 신규 `test_training_grounds.gd`가 존 파티션 강제. Phase 4보다 먼저. [motion-lab-plan-phase-8](motion-lab-plan-phase-8)
+## Phase 8 — 훈련장 씬 분리 (동작 패밀리별 전용 훈련장) (완료)
+`playground.tscn`(유지)에 더해 동작 패밀리별 전용 훈련장 씬 5종(`locomotion`/`traversal`/`combat`/`props`/`poses`) + 런타임 전환 허브를 신설. 각 훈련장은 단독 컴팩트 그라운드 + 그 패밀리 지형·존만 보유하고, 공통 인프라는 상속 씬 베이스로 공유([ADR-009](motion-lab-adr-009-training-ground-scene-split)). 17개 존 계약 불변, 신규 `test_training_grounds.gd`가 존 파티션 강제. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지. [motion-lab-plan-phase-8](motion-lab-plan-phase-8)

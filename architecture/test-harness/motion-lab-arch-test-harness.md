@@ -9,10 +9,18 @@
 |---|---|---|
 | `tests/test_playground.gd` | 골든패스 통합 순회 — 세트장 전체를 자동 조작 | FR-ML-070 / 071 |
 | `tests/test_clips.gd` | 클립 단위 — 두 라이브러리 전 클립을 raw 재생·측정 | FR-ML-072 / 073 / 074 / 075 |
-| `tests/test_stage.gd` | 매니페스트 ↔ 빌드된 씬 1:1 정합 | FR-ML-060 / 061 뒷받침 |
+| `tests/test_stage.gd` | `playground.tscn` ↔ 매니페스트 1:1 정합 | FR-ML-060 / 061 뒷받침 |
+| `tests/test_training_grounds.gd` | 훈련장 6씬(hub 포함) 부팅 + 존 파티션 | FR-ML-060 / 061 뒷받침 |
 | `tests/test_clip_inspector.gd` | 클립 인스펙터 씬 부팅·열거 스모크 | — |
 | `tests/test_clip_probe_smoke.gd` | `ClipProbe` 열거·측정 스모크 | — |
 | `tests/run.sh` | `--import` + 위 전부 순차 실행 + 경고 게이트 | FR-ML-075 |
+
+## 훈련장 파티션(`test_training_grounds.gd`)
+
+`ZoneManifest.ground_ids()`를 순회해 각 훈련장 씬(`scenes/training/*.tscn`, hub 포함)을 부팅하고 단언한다([motion-lab-adr-009-training-ground-scene-split](motion-lab-adr-009-training-ground-scene-split)):
+- 단독 그라운드 평면 + `Player`/`HUD`, 스폰·`GROUND_ANCHORS`(로컬 훅) 아래 바닥.
+- 존별 소속(`zones_for`)·아래 바닥, `pushable`(locomotion)·`cart`(props) 그룹, `combat` 더미 `play_hit`, hub 포털 수 == 훈련장 수.
+- **파티션**: 훈련장들이 세운 존 id의 합집합 == `ZoneManifest.ids()`(17), 훈련장 간 중복 없음.
 
 ## 골든패스(`test_playground.gd`)
 
@@ -20,7 +28,7 @@
 - `_check(label, ok, detail)`이 개별 단언을 기록하고 실패 시 `fails`를 증가시킨다. 마지막에 `quit(1 if fails > 0 else 0)`.
 - `_step(n)`으로 물리 프레임을 진행, `_tap(action)`으로 입력을 한 프레임 눌렀다 뗀다.
 - `_pose()`가 본 회전 스냅샷을 뜨고 전후 비교로 "애니메이션이 실제로 뼈를 움직였는가"를 본다.
-- 구역 개수·id·파쿠르/도장 텔레포트 좌표는 `ZoneManifest`(`ZONES`/`ANCHORS`)에서 읽는다 — 씬을 재배치해도 매직 넘버·오프셋이 어긋나지 않는다([motion-lab-adr-006-data-driven-zone-manifest](motion-lab-adr-006-data-driven-zone-manifest)).
+- 구역 개수·id·파쿠르/도장 텔레포트 좌표는 `ZoneManifest`(`ZONES`/`ANCHORS`)에서 읽는다 — `playground.tscn` 배치를 재조정해도 매직 넘버·오프셋이 어긋나지 않는다([motion-lab-adr-006-data-driven-zone-manifest](motion-lab-adr-006-data-driven-zone-manifest)). 훈련장 씬은 로컬 좌표라 별도 `GROUND_ANCHORS`를 쓴다([motion-lab-adr-009-training-ground-scene-split](motion-lab-adr-009-training-ground-scene-split)).
 
 ## 클립 단위(`test_clips.gd`)
 

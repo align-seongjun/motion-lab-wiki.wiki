@@ -8,12 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-04 18:35 기준_
+_2026-09-04 17:21 기준_
 
-- **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
-- **다음**: 8-12 위키 마감 (PR 머지 후) — arch/req/adr-index/glossary/스냅샷/setup/plan-index + `progress.md` 대응 `[x]`. 그 전에 마일스톤 #4 PR 생성 ([#39](https://github.com/align-seongjun/motion-lab-godot/issues/39))
-- **브랜치**: `feat/phase-8-training-grounds` (`godot@fe3a934`) — 8-2~8-11 구현 완료(`run.sh` 6스크립트 green). [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 생성(머지 대기). 육안 중 `ground_hub` 키 F2→H 수정
-- **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
+- **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
+- **다음**: 동작 다듬기 (조작감·전환·상호작용 폴리싱) — 새 마일스톤 미정. 훈련장에서 패밀리별로 격리 확인하며 진행
+- **브랜치**: 없음 — `feat/phase-8-training-grounds` 머지
+- **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
 
@@ -30,7 +30,7 @@ _2026-09-04 18:35 기준_
 | [x] 2026-09-03 | [x] blender@52eb312 godot@c7c1db1 2026-09-03 | [x] 2026-09-03 | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) · [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) · [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files) |
 | [x] 2026-09-03 | [x] godot@1b5593b 2026-09-03 · wiki 2026-09-03 | [ ] | 6 — 검증 플레이그라운드 재설계 | [계획](motion-lab-plan-phase-6) | [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) · [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) · 육안 패스 대기 |
 | [x] 2026-09-03 | [x] godot@798f61b · wiki 2026-09-04 | [x] 2026-09-04 | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) · 7-1~7-14 완료 |
-| [x] 2026-09-04 | [ ] 진행 중 (8-2) | [ ] | 8 — 훈련장 씬 분리 (동작 패밀리별) | [계획](motion-lab-plan-phase-8) | [ADR-009](motion-lab-adr-009-training-ground-scene-split) · 마일스톤 #4 · 이슈 #29~#39 |
+| [x] 2026-09-04 | [x] godot@c2be5bf · wiki 2026-09-04 | [ ] | 8 — 훈련장 씬 분리 (동작 패밀리별) | [계획](motion-lab-plan-phase-8) | [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) · 8-1~8-12 완료 · 육안 패스 대기 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -109,3 +109,4 @@ _2026-09-04 18:35 기준_
 | 2026-09-04 18:20 | Phase 8 8-10 — 런타임 허브: `hub.tscn`(GROUNDS 순회 포털 5) + `ground.gd._terrain_hub`(포털 진입 → `change_scene_to_file`). `hud.gd` `ground_hub`(F2) 복귀 + HELP/스탠스 라벨. `project.godot` `main_scene`→`hub.tscn`, `ground_hub` 액션. `run.sh` green | [#37](https://github.com/align-seongjun/motion-lab-godot/issues/37) · godot@3a34c8c |
 | 2026-09-04 18:35 | Phase 8 8-11 — `test_training_grounds.gd` 파티션을 `∪ == ZoneManifest.ids() 전체 17`로 조임. `run.sh` `TESTS`에 등록(6 스크립트). green | [#38](https://github.com/align-seongjun/motion-lab-godot/issues/38) · godot@ced2e0f |
 | 2026-09-04 18:40 | Phase 8 구현 마감 — 브랜치 push, [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40)(`Closes #29~#38`). 육안 중 `ground_hub` 키코드 오류 발견(4194331은 F2 아님) → `H`로 재바인딩 | godot@fe3a934 |
+| 2026-09-04 17:21 | Phase 8 마감 — PR #40 머지(`godot@c2be5bf`), 8-12 위키 마감: `arch-training-grounds` 신설 + `arch-zone-system`/`arch-test-harness`/`req-interaction-zones`/glossary/통합 스냅샷/setup/plan 갱신, ADR-006 상태 문구. 대응 `[x]` | wiki 갱신 |
