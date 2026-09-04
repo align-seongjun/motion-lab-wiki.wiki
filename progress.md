@@ -11,8 +11,8 @@
 _2026-09-04 19:30 기준_
 
 - **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 구현 완료** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 7건 전부 커밋(각 헤드리스 회귀 테스트 포함, run.sh green). 위키 arch(animation-tree·character-state-machine) 갱신
-- **다음**: PR 생성 → 사용자 머지 대기. 머지 후 로컬 동기화 + 마일스톤 닫기
-- **브랜치**: `fix/motion-polish`(godot) `@6917a18` — push + PR 예정
+- **다음**: [PR #48](https://github.com/align-seongjun/motion-lab-godot/pull/48) 사용자 머지 대기. 머지 후 로컬 동기화 + 마일스톤 #5 닫기
+- **브랜치**: `fix/motion-polish`(godot) `@6917a18` — push 완료, PR #48
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
@@ -120,3 +120,4 @@ _2026-09-04 19:30 기준_
 | 2026-09-04 19:15 | 동작 다듬기 #46 — 상자 밀기 재작성. `drag_carried` 를 pushable=밀기 모델(`_push_box`: 프레임마다 캐릭터→상자 축 재계산, 접촉 거리 안으로 다가올 때만 앞으로 밀어냄, 회전 비추종)·그 외=용접으로 분리. `AnimSet` 에 `ActionSpeed`(TimeScale) 노드 추가 → `InteractionState` 가 미는 중 수평 속도 0이면 scale 0(발 멈춤). `test_playground` 6b 회귀 8건. run.sh green | godot@84d54ce · [#46](https://github.com/align-seongjun/motion-lab-godot/issues/46) |
 | 2026-09-04 19:28 | 동작 다듬기 #47 — 슬라이드 종료 팝 완화. `Slide_Exit`(비루프 OneShot이 클립 끝에서 페이드 없이 스냅)를 정착 자세 `Idle_A`(kind `slide_settle`, hold)로 크로스페이드 체인. `LocomotionState` 가 이동 시작하면 정착 자세 해제. `test_playground` 9 회귀. run.sh green | godot@6917a18 · [#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) |
 | 2026-09-04 19:30 | 동작 다듬기 위키 arch 갱신 — `arch-animation-tree` 에 `ActionSpeed`(TimeScale) 노드(ADR-001 이후 트리 첫 구조 변경, #46), `arch-character-state-machine` 상태 표에 스텝업/수영 부력/코요테 점프/이동 착지/부채꼴 레이/밀기 모델 반영 | wiki |
+| 2026-09-04 19:33 | 동작 다듬기 마일스톤 #5 PR — 브랜치 push, [PR #48](https://github.com/align-seongjun/motion-lab-godot/pull/48)(`Closes #41~#47`). 사용자 머지 대기 | [PR#48](https://github.com/align-seongjun/motion-lab-godot/pull/48) |
