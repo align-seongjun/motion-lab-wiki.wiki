@@ -1,17 +1,19 @@
 # motion-lab 진행 상태
 
-> 이 파일은 현재 개발 진행 상태를 추적합니다.
-> 버전 관리 대상이 아닌 **가변 문서**입니다 — 작업 완료 시 직접 갱신합니다.
+> 현재 진행 상태를 스캔하는 **가벼운 인덱스**. 작업 완료 시 직접 갱신하는 가변 문서(버전 관리 대상 아님).
+> "왜/어떻게"는 커밋 메시지·ADR·계획 문서가 정본 — 여기서는 링크로 유도만 한다. 한 항목 = 한 구절 + 링크.
+> 타임스탬프는 분 단위(KST). 2026-09-04 경량 형식 전환 이전 행은 날짜만 있다.
 
 ---
 
 ## 현재 상태
 
-| 항목 | 값 |
-|------|-----|
-| **현재 Phase** | Phase 7 진행 — `player.gd`(~1004줄) FSM 분해([ADR-008](motion-lab-adr-008-player-state-machine)). 이동모드 FSM(상태 7개) + 재생/질의 컴포넌트(camera/action/ledge/zone/combat). 트리(ADR-001)는 유지, 스크립트 레이어만 재구성. Phase 6 머지 완료. Phase 4는 장르/플랫폼 미정이라 계속 보류 |
-| **마지막 갱신** | 2026-09-04 |
-| **다음 작업** | **7-3 `ActionAnim` 추출**([godot #13](https://github.com/align-seongjun/motion-lab-godot/issues/13)) — `_play`/`_end_action`/`_tick`/`_action_*` 9필드 + ActionMix 슬롯, `player.gd` `_play(` ~55곳, 순수 추출 중 최고위험. `feat/phase-7-player-fsm`(godot@178fcd7, `main`에 리베이스 완료 — 패드 수정 포함, 미push). 이후 7-4~7-6 순수 추출 → 7-7~7-12 FSM 카브 → 7-13/7-14. 각 task 후 `run.sh` green + `clip_metrics.json` golden diff 0. · 완료: 7-1(문서) · 7-2(`CameraRig`) · [godot PR #27](https://github.com/align-seongjun/motion-lab-godot/pull/27) 디스트릭트 패드 flush([#25](https://github.com/align-seongjun/motion-lab-godot/issues/25) close, `main@031bde7`). · **잔여**: Phase 6 확인(세트장·인스펙터·실동작 봄 — 관찰 전부 기존 한계로 [#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)/`클립 품질`/후속 분리; 디스트릭트 바닥 시각 스타일은 판단 보류) |
+_2026-09-04 10:25 기준_
+
+- **Phase 7** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
+- **다음**: 7-6 Combat 추출 — [godot #16](https://github.com/align-seongjun/motion-lab-godot/issues/16)
+- **브랜치**: `feat/phase-7-player-fsm` @63211a7 (미push, `main@031bde7` 분기, 7-2~7-5 4커밋)
+- **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
 
@@ -19,20 +21,21 @@
 
 | 인지 | 대응 | 확인 | Phase | 계획 | 비고 |
 |------|------|------|-------|------|------|
-| [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 0 — 프로젝트 셋업 및 문서화 | [계획](motion-lab-plan-phase-0) | 위키 콘텐츠 + `02-motion-lab/CLAUDE.md` 완료. GitHub 연동은 Phase 3으로 분리 |
-| [x] 2026-09-02 | [x] blender@6d78783 2026-09-02 | [x] 2026-09-02 | 1 — 캐릭터 베이스 + UAL 애니메이션 통합 | [계획](motion-lab-plan-phase-1) | 소급 기록. `mannequin_f` + UAL1/UAL2/custom 통합, Godot에서 로드 확인 |
-| [x] 2026-09-02 | [x] godot-test@a7e69fb 2026-09-02 | [x] 2026-09-02 | 2 — Godot 검증 플레이그라운드 | [계획](motion-lab-plan-phase-2) | 소급 기록. 헤드리스 골든패스 테스트 재실행 결과 실패 0건(구역 17개, 애니메이션 전량 사용 포함) |
-| [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 3 — GitHub 연동(private 코드 + public 위키 캐리어) | [계획](motion-lab-plan-phase-3) | `motion-lab-blender`/`motion-lab-godot` private, `motion-lab-wiki` public(+Wiki) push 완료. 위키는 placeholder 병합 후 `main:master` push |
-| [x] 2026-09-03 | [x] blender@231f343 godot@cc36e73 2026-09-03 | [ ] | 3.x — 커스텀 동작 파이프라인 이관 (Godot `.tres` → Blender) | [ADR-002](motion-lab-adr-002-blender-authored-custom-motions) | `custom/Hang`을 `custom.blend`(스웨이 루프)로 재저작, `custom.glb`로 이관. 헤드리스 골든패스 실패 0건. 에디터 육안 확인 대기 |
-| [x] 2026-09-02 | [ ] | [ ] | 4 — 추가 에셋 확장(타겟 장르/플랫폼 확정 후) | [계획](motion-lab-plan-phase-4) | 장르/플랫폼 미정이라 착수 보류 |
-| [x] 2026-09-03 | [x] blender@52eb312 godot@c7c1db1 2026-09-03 | [x] 2026-09-03 | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source)+[ADR-004](motion-lab-adr-004-provenance-split-animation-libraries). `ual1`/`ual2`/`custom`+`mannequin_f` 폐지 → M2M 컨트롤 릭(deform 66본 UE식) + 출처별 2개 라이브러리(`quaternius`/`m2m`) + `mannequin.glb`. A~D 완료, 헤드리스 골든패스 실패 0. 육안 확인: 메시·이동·전투 정상, 애니 재생 감 조정만 후속 분리. [blender PR #3](https://github.com/align-seongjun/motion-lab-blender/pull/3)·[godot PR #5](https://github.com/align-seongjun/motion-lab-godot/pull/5) 머지 대기 |
-| [x] 2026-09-03 | [x] godot@1b5593b 2026-09-03 · wiki 2026-09-03 | [ ] | 6 — 검증 플레이그라운드 재설계 (세트장·클립 인스펙터·테스트 강화) | [계획](motion-lab-plan-phase-6) | [ADR-006](motion-lab-adr-006-data-driven-zone-manifest)+[ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe). `stage.gd` 6 district 재작성 + 데이터 주도 `ZoneManifest`, 클립 육안 검증 씬(`clip_inspector`)+공유 `ClipProbe` 신설, 테스트 5종+`run.sh` 게이트 + 커버리지 런타임 격상 + `clip_metrics.json` golden. `player.gd`·`main_scene`·감 조정은 범위 밖. Phase 7(FSM 분해)의 안전망. `run.sh` 실패 0/경고 0. [godot PR #10](https://github.com/align-seongjun/motion-lab-godot/pull/10) 머지. 확인 `[ ]` = 사용자 육안 패스 대기 |
-| [x] 2026-09-03 | [~] wiki `main@1328161` · godot `feat/phase-7-player-fsm` @178fcd7 (미push, `main@031bde7`에 리베이스) | [ ] | 7 — `player.gd` FSM 분해 (이동모드 FSM + 재생 컴포넌트) | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine). ~1004줄 단일 스크립트를 이동모드 FSM(상태 7개) + 컴포넌트(camera/action/ledge/zone/combat)로. ADR-001 트리 유지. [마일스톤 #3](https://github.com/align-seongjun/motion-lab-godot/milestone/3) 이슈 14개. 완료: 7-1(문서, [#11](https://github.com/align-seongjun/motion-lab-godot/issues/11)) · 7-2(`CameraRig`, [#12](https://github.com/align-seongjun/motion-lab-godot/issues/12)). 진행 중: 7-3~7-14. 동작 불변 — 각 task 후 `run.sh` green + golden diff 0 |
+| [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 0 — 프로젝트 셋업 및 문서화 | [계획](motion-lab-plan-phase-0) | |
+| [x] 2026-09-02 | [x] blender@6d78783 2026-09-02 | [x] 2026-09-02 | 1 — 캐릭터 베이스 + UAL 애니메이션 통합 | [계획](motion-lab-plan-phase-1) | 소급 |
+| [x] 2026-09-02 | [x] godot-test@a7e69fb 2026-09-02 | [x] 2026-09-02 | 2 — Godot 검증 플레이그라운드 | [계획](motion-lab-plan-phase-2) | 소급 |
+| [x] 2026-09-02 | [x] 2026-09-02 | [ ] | 3 — GitHub 연동(private 코드 + public 위키 캐리어) | [계획](motion-lab-plan-phase-3) | |
+| [x] 2026-09-03 | [x] blender@231f343 godot@cc36e73 2026-09-03 | [ ] | 3.x — 커스텀 동작 파이프라인 이관 | [ADR-002](motion-lab-adr-002-blender-authored-custom-motions) | 육안 확인 대기 |
+| [x] 2026-09-02 | [ ] | [ ] | 4 — 추가 에셋 확장 | [계획](motion-lab-plan-phase-4) | 장르/플랫폼 미정 — 보류 |
+| [x] 2026-09-03 | [x] blender@52eb312 godot@c7c1db1 2026-09-03 | [x] 2026-09-03 | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) · [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) · [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files) |
+| [x] 2026-09-03 | [x] godot@1b5593b 2026-09-03 · wiki 2026-09-03 | [ ] | 6 — 검증 플레이그라운드 재설계 | [계획](motion-lab-plan-phase-6) | [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) · [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) · 육안 패스 대기 |
+| [x] 2026-09-03 | [~] wiki@1328161 · godot `feat/phase-7-player-fsm` @63211a7 (미push) | [ ] | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [마일스톤 #3](https://github.com/align-seongjun/motion-lab-godot/milestone/3) · 7-1~7-5 완료 / 7-6~7-14 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
 - **확인**: `[x] YYYY-MM-DD` — 사용자가 수동으로 동작 확인 완료
 - **계획**: 해당 Phase의 세부 작업 항목이 정의된 계획 문서 링크
+- **비고**: ADR/PR/마일스톤 링크 위주, 최대 한 구절
 
 ---
 
@@ -40,41 +43,44 @@
 
 초기 콘텐츠(요구사항 11개/아키텍처 7개+ADR 1건/가이드라인 1개/개발계획/용어사전)는 2026-09-02에 blender·godot-test 레포의 기존 코드와 에셋을 기반으로 일괄 작성됐다 — 이후 개정 이력은 각 영역 인덱스와 git으로 추적한다.
 
-- **인지**: `[x] YYYY-MM-DD` — 문서 작성 필요성 인지
-- **대응**: `[x] YYYY-MM-DD` — 문서 작성 완료 (문서는 커밋 해시 대신 날짜만 기록)
-- **확인**: `[x] YYYY-MM-DD` — 사용자가 수동으로 내용 검토 완료
-
 ---
 
 ## 변경 로그
 
-| 일시 | 내용 |
-|------|------|
-| 2026-09-02 | 위키 스캐폴드 생성 |
-| 2026-09-02 | 요구사항/아키텍처/가이드라인/계획/용어사전 초기 콘텐츠 작성, ADR-001 작성 |
-| 2026-09-02 | Phase 1/2 소급 확인 — 헤드리스 골든패스 테스트 재실행, 실패 0건 |
-| 2026-09-02 | Phase 0 대응 완료 — 프로젝트 CLAUDE.md 확인, GitHub 연동은 Phase 3으로 분리 |
-| 2026-09-02 | Phase 3 완료 — GitHub 레포 3개(blender/godot private, wiki public) 생성·push, 위키 콘텐츠 병합 push |
-| 2026-09-03 | 커스텀 동작 파이프라인 이관 — `custom/Hang`을 Godot `custom.tres` 직접 저작에서 Blender `custom.blend` → `custom.glb`로 재저작(머리 위로 뻗은 매달림 + 미세 스웨이 루프). `HANG_DROP`/`HANG_WALL_GAP` 재실측. ADR-002 작성, 동작 저작 분기 문서화. 헤드리스 골든패스 실패 0건 |
-| 2026-09-03 | Phase 5 착수 — `Climb_Wall` 도입 검토 중 `ual1`/`ual2`/`custom`이 모두 같은 Quaternius 풀에서 갈라진 것임을 확인, [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)(CC0)의 Rigify 릭 + Quaternius/M2M 병합 단일 라이브러리로 전면 이관 결정. ADR-003 작성, ADR-002 Superseded 표시, Phase 5 계획 수립. Godot 코드 클립 참조 커버리지 감사 완료(직접 매핑 88 / 갭 2). CC0/CC-BY-SA 라이선스 분류 완료 |
-| 2026-09-03 | Phase 5 A2~A5 완료 — 위키 requirements/architecture/guidelines/glossary와 통합 스냅샷을 단일 `m2m` 라이브러리 + Mesh2Motion Rigify 리그 + `blender/vendor/mesh2motion/` 벤더링 기준으로 개정. 단일 라이브러리 이름 `m2m` 확정. 코드/에셋 변경은 B·C에서 진행 |
-| 2026-09-03 | Phase 5 B1 완료 — blender `feat/mesh2motion-animation-source` 브랜치에 upstream `mesh2motion-assets@9ba8216`의 human 카테고리 CC0 파일 98개를 `vendor/mesh2motion/`에 벤더링(+`SOURCES.md`). blender@79cc268 |
-| 2026-09-03 | Phase 5 B2 완료 — Blender에서 `human-mannequin-female.blend`·`rig-human.blend` linked-library 검증(둘 다 0개, CC-SA 미참조). **스켈레톤이 ADR-003 초안과 다름을 발견** — "Rigify `DEF-*` 71본"이 아니라 deform 66본 UE식 네이밍(`DEF-` 없음) + `rig-human.blend`은 Rigify 아닌 수제 컨트롤 릭(`DRV_*`/`CTRL_*` 레이어). ADR-003·requirements·architecture·guidelines·glossary·`SOURCES.md` 정정 |
-| 2026-09-03 | Phase 5 커버리지 감사표 작성 — 이전 세션에서 숫자("88/2")만 남고 실제 대응표가 없던 것을 재구성. Godot 클립 참조 85개(`ual1` 42 + `ual2` 42 + `custom` 1)를 Quaternius 팩 액션 87개 + M2M 클립별 `.blend` 79개에 매핑. 결과: Quaternius 직접 70 / Quaternius 리네임 9 / `_RM` root베이크 3(`ClimbUp_1m`·`Shield_Dash`·`Sword_Dash`) / M2M 갭 대체 2(`Idle_No`→`Reject`, `Sword_Heavy_Combo`→`Sword_Attack_Air_Vertical`) / 자체 저작 1(`Hang`). `m2m` 라이브러리는 upstream 정본 이름 유지. `plan/phase-5/motion-lab-plan-phase-5-coverage-audit.md` |
-| 2026-09-03 | Phase 5 B3 완료 — Blender 파일 구성. `vendor/.../rig-human.blend`(CTRL_COG 컨트롤 릭 141본 + Mannequin 메시) → `characters/rig-human-v2.blend` 복사. M2M 갭 클립 3개(`reject`/`sword-attack-air-vertical`/`rest-pose`)를 `animations/`로 복사. 그 3개의 라이브러리 override 참조가 upstream 저자 Windows 절대경로(`C:\git\...\rig-human.blend`)라 basename 매칭 relink 스크립트로 `//../characters/rig-human-v2.blend` 재지정, override·액션 해소 확인 |
-| 2026-09-03 | Phase 5 설계 개정 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)) — 단일 `m2m.glb` 병합 폐기 → 출처별 2개 라이브러리. B3에서 벤더 파일 구조 조사 결과: Quaternius 팩(87 액션)은 deform 66본 직접 키잉·제약 0개로 무손질에 가깝게 쓸 수 있고, M2M 자체 클립만 컨트롤 릭 키잉이라 굽기 필요. `.glb`는 부분 갱신 불가라 통짜 병합 시 클립 하나 수정에도 전체 재빌드+큰 LFS blob 재커밋. → `quaternius.glb`(팩 프루닝 82개, 동결) + `m2m.glb`(M2M 클립 4개, 가변). `custom/Hang`→`m2m/Ledge_Hang`으로 자체 저작 클립 0개. 커스텀 병합 스크립트 불필요. ADR-004 작성 + 위키 requirements/architecture/guidelines/glossary/통합 스냅샷 3개 + 커버리지 감사표 전면 개정(A6) |
-| 2026-09-03 | Phase 5 B4~B7 완료 — `blender/scripts/build-quaternius.py`: Quaternius 팩 87액션 → 드랍 5 + `_RM` 3개 root 트랙 제거·리네임 → `quaternius.glb`(82클립, 5.2MB, 66본, mesh 없음). `build-m2m.py`: M2M 클립 4개(`ledge-hang` 추가 복사·relink 포함)를 컨트롤 릭 베이스에 append → `export_def_bones` 베이크 → `m2m.glb`(4클립, 0.3MB). 두 glb 66본 스켈레톤 이름·순서 동일. **발견**: 일부 팩 액션(`Crouch_Walk`)이 오브젝트명과 겹치는 빈 두 번째 slot을 가져 NLA strip이 빈 slot에 자동 바인딩→2키프레임 export되던 것을, fcurve를 실제 가진 slot으로 `action_slot` 명시 바인딩해 해결. `mannequin_f`/`custom`/`ual1`/`ual2` `.blend` `git rm`(LFS 이력 보존). blender@11dc62f(B3 stage)·@8507216(빌드+폐지), `feat/mesh2motion-animation-source` 브랜치, push 안 함 |
-| 2026-09-03 | Phase 5 B8 (계획 외 누락분) — B4/B5가 armature-only만 내놓아 Godot 렌더용 캐릭터 메시가 없던 것을 발견. `blender/scripts/build-character.py`: `rig-human-v2.blend`에서 Armature+`Mannequin` 선택, 액션 제거, `export_def_bones`로 141본→66 deform본 → `godot-test/assets/characters/mannequin.glb`(0.49MB). 스켈레톤 66본이 `quaternius.glb`/`m2m.glb`와 이름·순서까지 동일함을 확인. 벤더 Mannequin이 validator 수정 대상 지오메트리를 갖고 있어 export 전 `mesh.validate()` 호출. 파일명 `mannequin.glb` 확정. blender@7bb7807, push 안 함 |
-| 2026-09-03 | Phase 5 C·D1 완료 — `godot-test` `feat/mesh2motion-animation-source`(godot의 3.x 브랜치 `feat/custom-blender-pipeline` 팁에서 분기, 미병합 3커밋 이어받음). 클립 참조 전면 remap: [커버리지 감사표](motion-lab-plan-phase-5-coverage-audit) 리네임 목록대로 `ual1`/`ual2`→`quaternius` prefix 치환 + 이름 변경 13개 + 갭 3개(`Idle_No`→`m2m/Reject`, `Sword_Heavy_Combo`→`m2m/Sword_Attack_Air_Vertical`, `custom/Hang`→`m2m/Ledge_Hang`). `anim_set.gd`(38)·`player.gd`(104)·`player.tscn`(ExtResource/libraries)·`stage.gd`·`dummy.gd`·`test_playground.gd`. `mannequin_f`/`ual*`/`custom` `.glb`+`.import` 제거, `mannequin.glb` 배치(`.import`는 scene 임포터), `LICENSE-quaternius.txt` 유지. **C7**: `HANG_DROP` 1.85→2.08·`HANG_WALL_GAP` 0.25→0.12 — `Ledge Hang` 포즈 Blender 실측(손이 원점 위 2.08m·앞 0.12m, 몸통 전체 원점 뒤). **C8**(parkour 실클립)은 범위 제외. 헤드리스 골든패스 실패 0건·에러 0건·스켈레톤 66본·두 라이브러리 클립 전량 참조. godot@3a34d2c, push 안 함. D2(사용자 시각 확인) 대기 |
-| 2026-09-03 | Phase 5 D2 육안 확인 + 애니메이션 재생 다듬기 — 메시·이동·전투는 정상. 이슈 3건 대응: ① `quaternius`/`m2m` 빌드가 루프 플래그 없이 export돼 이동·유지 클립이 한 사이클 후 굳던 것 → `anim_set.gd`가 스탠스 BlendSpace 클립 전량 + `_play(hold)` 클립을 `LOOP_LINEAR`로(godot@14d33c8, `test_playground.gd`에 "클립 끝나도 계속 재생" 검사 추가). ② 시작→유지 동작 전환에서 OneShot이 shot 입력을 기본 블렌드(idle/walk)로 페이드아웃해 자세가 샘 + ③ 클립이 한 프레임에 툭 바뀌며 움찔(12~18°) → OneShot의 shot 입력을 `ActionA`/`ActionB`+`ActionMix`(Transition, xfade 0.14) 구조로 교체, 유지 자세 얽힌 전환은 재발사 없이 슬롯 교체·크로스페이드, 순수 콤보(`_Rec`)만 종전 재발사 유지(godot@a603fdc). 이음매 프레임당 변화 1~3°로 감소, 골든패스 실패 0 유지. **잔여 감 조정은 사용자 요청으로 후속 작업 분리.** blender·godot 브랜치 여전히 push 안 함 |
-| 2026-09-03 | Phase 5 C13 — blender 저작 파일 이름 통일(vendor 트리는 불변). `characters/rig-human-v2.blend`→`characters/mannequin.blend`(출력 `mannequin.glb`와 동일 베이스네임), `animations/animation-human-{reject,rest-pose,ledge-hang,sword-attack-air-vertical}.blend`→`animations/m2m-*.blend`(= `m2m.glb` 소스 표시). 클립 4개 override를 `//../characters/mannequin.blend`로 relink, `build-m2m.py`(`CLIPS`를 vendor명→작업본명 매핑 리스트로)·`build-character.py` 경로 갱신. 3개 빌드 재실행 → glb 3개 바이트 동일(godot-test diff 0). `blender/PIPELINE.md` 신설(소스→스크립트→출력 지도). 위키 repo-structure·asset-naming(FR-ML-080/081)·requirements 스냅샷·커버리지 감사표 경로 갱신. glb 내부 클립명·출력 glb명은 코드/감사표/ADR 참조값이라 불변 |
-| 2026-09-03 | Phase 5 B9/A7 ([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)) — 애니 클립을 `blender/animations/<출처>/`(디렉토리로 출처 분리, 접두사 폐지)로 관리. `m2m` 4개 `animations/m2m-*.blend`→`animations/m2m/*.blend`(relink, blender@d911606). `scripts/extract-quaternius.py`(run-once)로 Quaternius 팩 82클립을 `animations/quaternius/*.blend`(자체 완결, 23.7MB LFS)로 1회 추출 — DROP 5·`_RM` 3개 root 베이크아웃은 추출 시점 반영(blender@6cb1f9b). `build-quaternius.py`를 82파일 순회 빌드로 재작성(`CLIPS` 82행 정본, DROP/RM 분기 제거; `build-m2m.py`와 구조 동일), `PIPELINE.md`·`README.md` 갱신(blender@4eb71a2). **`quaternius.glb`·`m2m.glb`·`mannequin.glb` 바이트 동일**·골든패스 실패 0·3 glb 스켈레톤 66본 동일 재검증. ADR-005 작성 + ADR-004 quaternius 빌드소스·동결 개정 + 위키 requirements/architecture/guidelines/glossary/plan/감사표/스냅샷 reframe(wiki@051bad6 외). vendor 번들은 재추출 소스로 유지. push 안 함 |
-| 2026-09-03 | Phase 5 push + PR — wiki 20커밋(ADR-002~005 + Phase 5 문서 개정 전량) `main`→`origin/master`. blender `feat/mesh2motion-animation-source`(10커밋) push + [PR #3](https://github.com/align-seongjun/motion-lab-blender/pull/3), godot `feat/mesh2motion-animation-source`(3커밋) push + [PR #5](https://github.com/align-seongjun/motion-lab-godot/pull/5). Phase 3.x(`feat/custom-blender-pipeline`)는 이미 두 레포 origin/main에 머지 완료 상태였음 → godot PR엔 Phase 5 커밋만 깔끔하게 올라감("이슈 #1~#3 함께 정리" 메모는 이 머지 전 작성분). 잔여 3.x 열린 이슈 5건(blender #1, godot #1/#2/#3, wiki #1)에 머지 PR·후속 대체 작업 참조 코멘트 달고 close. Phase 5는 plan 문서 추적이라 소급 이슈 미생성, 애니 재생 감 조정 후속 이슈도 사용자 판단으로 미생성. 두 PR 사용자 머지 대기 |
-| 2026-09-03 | Phase 5 마감 — 사용자가 두 PR 머지 — blender [#3](https://github.com/align-seongjun/motion-lab-blender/pull/3) → `main@52eb312`, godot [#5](https://github.com/align-seongjun/motion-lab-godot/pull/5) → `main@c7c1db1`(둘 다 merge commit). 로컬 `main` fast-forward, 머지된 `feat/mesh2motion-animation-source` 로컬 브랜치 삭제. Phase 5 확인 `[x]`(이관 완료 판정 — 메시·이동·전투 육안 정상, 애니 재생 감 조정만 후속). 착수 대기 Phase 없음 |
-| 2026-09-03 | Phase 6 인지 — 검증 플레이그라운드 재설계 계획 수립. 사용자가 훈련 맵(=`playground.tscn`+`stage.gd`+`test_playground.gd`) 재구성을 요청, "모델이 의도대로 동작하는지 철저 확인"이 목표. 탐색 3갈래(godot-test 구조/위키 검증 의도/blender 에셋)+Plan 설계 후 범위 확정: ① `stage.gd` 6 district 재작성 + 데이터 주도 `ZoneManifest`, ② 클립 육안 검증 씬 `clip_inspector` + 공유 `ClipProbe` 신설, ③ 자동 테스트 강화 + 커버리지 소스 grep → 런타임 재생 격상 + golden 스냅샷 + 경고 게이트. `player.gd`(존 핸들러)·`main_scene`·감(感) 조정 재튜닝은 범위 밖. `player.gd` 1004줄 FSM 분해는 Phase 7로 분리(전면 `PlayerState` 계층, ADR-008 예정). Phase 6/7 모두 Phase 4보다 먼저 — 장르 무관. `plan/phase-6/` + plan-index + plan 스냅샷 갱신 |
-| 2026-09-03 | Phase 6 구현 — godot `feat/phase-6-playground-redesign` 5커밋(미push). **6B** `clip_probe.gd`(`ClipProbe`: 86클립 열거 + 66본 스텝 측정) + `clip_inspector.{tscn,gd}`(raw 재생·리드아웃·`ImmediateMesh` 본축/스틱/궤적, `clip_*` 입력, `F1` 왕복) + 스모크 2종. **6A** `zone_manifest.gd`(`ZONES` 17행 + `ANCHORS`) + `stage.gd` 6 district 전면 재작성 + `test_playground.gd` 매니페스트화(`== 17` 폐기, `ANCHORS` 텔레포트) + `test_stage.gd`(매니페스트↔씬 1:1). chest/작업대/벤치 좌석 non-collide로 레이캐스트 회피, 나무 줄기는 구역 뒤로. **6C** `test_clips.gd`(전 85클립 재생·변형·rig 무결성·배선 커버리지 런타임화·이음매 리포트) + `tests/golden/clip_metrics.json` + `anim_set.gd` `loop_clips()` + `tests/run.sh` 게이트(`--import` + 5테스트 + WARNING/ERROR allowlist). **6D** 위키: ADR-006/007, FR-ML-073~075, `arch-{test-harness,zone-system,animation-tree}` 개정 + `arch-clip-inspector` 신설, 통합 스냅샷 2개, `setup/motion-lab-setup.md` 실제화(placeholder `git rm`), glossary 6개 용어, `Home.md` 갱신 규칙을 제자리 편집 원칙으로, `_Sidebar`/plan-index/plan-overview stale 정리. `run.sh` 실패 0·경고 0(~31s). **리포트가 드러낸 후속("하나씩 고치자")**: force-loop인데 이음매 큰 `Jog`(61°)·`Sprint`(44°)·`Swim_Idle`(40°), `Sword_Regular_Combo` `max_bone_pos` 2.21 — golden이 값을 잠금. 사용자 육안 패스 + godot PR 대기 |
-| 2026-09-03 | Phase 6 마감 — godot `feat/phase-6-playground-redesign` 5커밋 push + [PR #10](https://github.com/align-seongjun/motion-lab-godot/pull/10), 사용자 머지 → `main@1b5593b`(merge commit). 로컬 `main` fast-forward 동기화. 마일스톤 `Phase 6`([godot #1](https://github.com/align-seongjun/motion-lab-godot/milestone/1)) 마감 이슈 [#6](https://github.com/align-seongjun/motion-lab-godot/issues/6) close. Phase 6 대응 `[x]`. 확인 `[ ]`은 사용자 육안 패스(인스펙터 86클립 순람 + 재설계 세트장 순회) 대기. 리포트가 잠근 이음매 후속은 새 마일스톤 `클립 품질 — 루프 이음매`([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)/[#8](https://github.com/align-seongjun/motion-lab-godot/issues/8)/[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))로 분리 |
-| 2026-09-03 | Phase 7 인지 — 사용자가 착수 후보 중 `player.gd` FSM 분해를 선택. FSM 형태를 논의(전면 동작별 FSM 장점 검토 후) → **A + 콤보 승격 절충안** 확정: 이동모드 FSM(상태 7개: Locomotion/Airborne/Climb/Hang/Slide/Interaction/Combo) + 컴포넌트 분리(`CameraRig`/`ActionAnim`/`LedgeSensor`/`ZoneInteractor`/`Combat`), 단발 공격·감정표현·구역 단발은 상태 아님(`ActionAnim` 재생), 콤보만 상태 승격. [ADR-001](motion-lab-adr-001-single-oneshot-action-node) 트리 유지. [ADR-008](motion-lab-adr-008-player-state-machine) 작성. `plan/phase-7/` 파일 단위 14 task. godot [마일스톤 #3](https://github.com/align-seongjun/motion-lab-godot/milestone/3) 이슈 14개(#11–#24) 생성 + Projects #4 추가 |
-| 2026-09-03 | Phase 7 7-1·7-2 — **7-1**(wiki `main@1328161`): ADR-008 + `plan/phase-7/motion-lab-plan-phase-7`, `arch-character-state-machine` 플래그 조합 서술 전면 재작성(FSM + 컴포넌트 레이어), `arch-animation-tree` 주석, adr-index/adr-001 상태 줄/plan-index/motion-lab-plan/`_Sidebar` Phase 7 행. 코드 무관이라 [#11](https://github.com/align-seongjun/motion-lab-godot/issues/11) 직접 close. **7-2**(godot `feat/phase-7-player-fsm` @91410b7): `scenes/player/camera_rig.gd`(`class_name CameraRig`, CamPivot에 부착) 신설 — 마우스룩·pivot/arm 회전·마우스 캡처·`consume_click()`. `player.gd`에서 `_unhandled_input`/`_process`/`_cam_*`/`_swallow_click`/`mouse_sensitivity`/`_arm` 제거, `_camera_dir`가 `_camera` ref로 `$CamPivot` 참조. `run.sh` 실패 0/경고 0, `clip_metrics.json` golden diff 0. 미push |
-| 2026-09-03 | Phase 6 육안 패스(부분) + 세트장 리그레션 수정 — 사용자가 재설계 세트장·클립 인스펙터·실동작 확인. 나온 관찰 전부 기존 동작/에셋 한계로 판정(parkour 플레이스홀더 클립, carry idle 갭, 전투 후딜 없음, `_Rec` 속도, 착지 중 재점프 베이스 포즈, 슬라이드 종료 덜컹) — Phase 7·헤드리스 테스트와 무관. **발견: 디스트릭트 바닥 패드가 보행면보다 20cm 높음** — Phase 6 `stage.gd` 재설계가 깐 `C_PAD` 슬래브(두께 0.2, `pos.y = 0.1` → 윗면 y≈0.2, non-colliding), 캐릭터는 y=0 베이스 그라운드 위라 발이 발목~정강이까지 박혀 보임. 헤드리스 측정·측면 렌더로 원인 확정(콜리전은 y=0 일치, 레이캐스트가 non-collide 패드 통과 → 테스트 영향 0). **수정**: 패드 6개(hub/loco/parkour/arena/village/state-corner) `pos.y = -(size.y/2)+0.002`로 윗면을 y=0에 flush. `fix/stage-district-pads`(godot@2fb893f) → [PR #27](https://github.com/align-seongjun/motion-lab-godot/pull/27) `Closes #25`. `run.sh` green·golden diff 0. 벤치 좌석 관통·난간 허공 기댐은 육안 튜닝건 [#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)으로 분리 |
-| 2026-09-04 | 디스트릭트 패드 수정 머지 — 사용자가 [godot PR #27](https://github.com/align-seongjun/motion-lab-godot/pull/27) 머지 → `main@031bde7`, [#25](https://github.com/align-seongjun/motion-lab-godot/issues/25) close. 로컬 `main` fast-forward, `fix/stage-district-pads` 로컬 브랜치 삭제, `feat/phase-7-player-fsm`를 `main`에 리베이스(7-2 = godot@178fcd7, 패드 수정 포함). `run.sh` green·golden diff 0 재확인. 디스트릭트 바닥 시각 스타일(평평 색 마커 vs 올라선 판 vs 낮은 턱)은 사용자 판단으로 보류 — PR #27 코멘트에 기록 |
+행마다 `분 단위 시각 | 한 구절 | 참조`. 무엇을 했는지 한 줄, 왜·어떻게는 참조가 정본.
+
+| 일시 | 내용 | 참조 |
+|------|------|------|
+| 2026-09-02 | 위키 스캐폴드 생성 | — |
+| 2026-09-02 | 요구사항/아키텍처/가이드라인/계획/용어사전 초기 콘텐츠 + ADR-001 | — |
+| 2026-09-02 | Phase 1/2 소급 확인 — 헤드리스 골든패스 실패 0 | — |
+| 2026-09-02 | Phase 0 대응 완료 (GitHub 연동은 Phase 3으로 분리) | — |
+| 2026-09-02 | Phase 3 완료 — GitHub 레포 3개(blender/godot private, wiki public) 생성·push | — |
+| 2026-09-03 | Phase 3.x — `custom/Hang`을 Blender `custom.blend`→`custom.glb`로 재저작, `HANG_*` 재실측 | [ADR-002](motion-lab-adr-002-blender-authored-custom-motions) · blender@231f343 · godot@cc36e73 |
+| 2026-09-03 | Phase 5 착수 — mesh2motion 전면 이관 결정, 클립 참조 커버리지 감사, 라이선스 분류 | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) |
+| 2026-09-03 | Phase 5 A2~A5 — 위키 requirements/architecture/guidelines/glossary·스냅샷을 단일 `m2m` 기준으로 개정 | — |
+| 2026-09-03 | Phase 5 B1 — `mesh2motion-assets@9ba8216` human CC0 98파일 `vendor/mesh2motion/` 벤더링 | blender@79cc268 |
+| 2026-09-03 | Phase 5 B2 — 스켈레톤이 ADR-003 초안과 다름 발견(deform 66본 UE식, 수제 컨트롤 릭), 위키 정정 | — |
+| 2026-09-03 | Phase 5 커버리지 감사표 재구성 (85 클립 참조 → Quaternius 팩 / M2M 매핑) | [감사표](motion-lab-plan-phase-5-coverage-audit) |
+| 2026-09-03 | Phase 5 B3 — Blender 파일 구성, M2M 갭 클립 3개 basename relink | — |
+| 2026-09-03 | Phase 5 설계 개정 — 단일 glb 병합 폐기 → 출처별 2개 라이브러리(`quaternius` 동결 / `m2m` 가변) | [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) |
+| 2026-09-03 | Phase 5 B4~B7 — build-quaternius/build-m2m.py → `quaternius.glb`(82) + `m2m.glb`(4), 폐지 `.blend` git rm | blender@11dc62f · blender@8507216 |
+| 2026-09-03 | Phase 5 B8 — build-character.py → `mannequin.glb`(66 deform본, 스켈레톤 3 glb 동일) | blender@7bb7807 |
+| 2026-09-03 | Phase 5 C·D1 — 클립 참조 전면 remap, 구 `.glb` 제거, `HANG_DROP`/`HANG_WALL_GAP` 재실측 | godot@3a34d2c |
+| 2026-09-03 | Phase 5 D2 — 육안 확인 + 재생 다듬기(루프 플래그, `ActionA`/`ActionB`+`ActionMix` xfade). 잔여 감 조정 후속 분리 | godot@14d33c8 · godot@a603fdc |
+| 2026-09-03 | Phase 5 C13 — blender 저작 파일명 통일(`mannequin.blend`, `m2m-*.blend`), `PIPELINE.md` 신설. glb 바이트 동일 | — |
+| 2026-09-03 | Phase 5 B9/A7 — 애니 클립 `animations/<출처>/` 디렉토리화, Quaternius 82 per-clip `.blend` 추출. glb 바이트 동일 | [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files) · blender@6cb1f9b · blender@4eb71a2 |
+| 2026-09-03 | Phase 5 push + PR — wiki→origin/master, blender PR #3, godot PR #5, 3.x 잔여 이슈 5건 close | [blender#3](https://github.com/align-seongjun/motion-lab-blender/pull/3) · [godot#5](https://github.com/align-seongjun/motion-lab-godot/pull/5) |
+| 2026-09-03 | Phase 5 마감 — 두 PR 머지, 확인 `[x]` | blender@52eb312 · godot@c7c1db1 |
+| 2026-09-03 | Phase 6 인지 — 범위 확정(stage 6 district + ZoneManifest / clip_inspector + ClipProbe / 테스트 강화). player.gd FSM은 Phase 7로 분리 | [계획](motion-lab-plan-phase-6) |
+| 2026-09-03 | Phase 6 구현 — 6A~6D: ZoneManifest+stage 재작성, clip_probe/clip_inspector, 테스트 5종+`run.sh` 게이트+`clip_metrics.json` golden, 위키 ADR-006/007·FR-073~075 | godot `feat/phase-6-playground-redesign` (미push) |
+| 2026-09-03 | Phase 6 마감 — PR #10 머지, 대응 `[x]`. 이음매 후속은 마일스톤 `클립 품질`로 분리 | [PR#10](https://github.com/align-seongjun/motion-lab-godot/pull/10) → godot@1b5593b |
+| 2026-09-03 | Phase 7 인지 — A+콤보 승격 절충안 확정(이동모드 FSM 7상태 + 컴포넌트 5). plan 14 task, 마일스톤 #3 이슈 #11–#24 | [ADR-008](motion-lab-adr-008-player-state-machine) · [계획](motion-lab-plan-phase-7) |
+| 2026-09-03 | Phase 7 7-1 — ADR-008 + plan-phase-7 + `arch-character-state-machine` 재작성 | wiki@1328161 · [#11](https://github.com/align-seongjun/motion-lab-godot/issues/11) |
+| 2026-09-03 | Phase 6 육안 패스(부분) — 관찰 전부 기존 한계. 발견: 디스트릭트 패드 20cm 높음 → `fix/stage-district-pads` | godot@2fb893f · [PR#27](https://github.com/align-seongjun/motion-lab-godot/pull/27) · [#26](https://github.com/align-seongjun/motion-lab-godot/issues/26) |
+| 2026-09-04 | 패드 수정 머지, `feat/phase-7-player-fsm`를 `main`에 리베이스. 바닥 시각 스타일 판단 보류 | [PR#27](https://github.com/align-seongjun/motion-lab-godot/pull/27) → godot@031bde7 · [#25](https://github.com/align-seongjun/motion-lab-godot/issues/25) |
+| 2026-09-04 00:00 | Phase 7 7-2 — `CameraRig` 추출(마우스룩·캡처·`consume_click`) | godot@178fcd7 · [#12](https://github.com/align-seongjun/motion-lab-godot/issues/12) |
+| 2026-09-04 00:07 | Phase 7 7-3 — `ActionAnim` 추출(OneShot 재생기 + `ActionMix` 슬롯 로직) | godot@1ac117e · [#13](https://github.com/align-seongjun/motion-lab-godot/issues/13) |
+| 2026-09-04 10:03 | Phase 7 7-4 — `LedgeSensor` 추출(턱 탐지 + `HANG_*` 오프셋) | godot@91d66d2 · [#14](https://github.com/align-seongjun/motion-lab-godot/issues/14) |
+| 2026-09-04 10:15 | Phase 7 7-5 — `ZoneInteractor` 추출(구역 스캔·프롬프트·상호작용). 커버리지 소스를 `ClipProbe.controller_src()`로 전환. `player.gd` 1004→658줄 | godot@63211a7 · [#15](https://github.com/align-seongjun/motion-lab-godot/issues/15) |
+| 2026-09-04 10:25 | `progress.md` 경량 형식 전환 — 현재 상태 3줄, 변경 로그 분단위+참조열, 비고 링크화. 전역 `documentation-strategy.md`·`wiki-scaffold.sh` 동반 개정 | ~/agent-rules |
