@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 13:40 기준_
+_2026-09-04 13:53 기준_
 
 - **Phase 7** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
-- **다음**: 7-11 InteractionState 파라미터화 분리 — [godot #21](https://github.com/align-seongjun/motion-lab-godot/issues/21)
-- **브랜치**: `feat/phase-7-player-fsm` @605d046 (미push, `main@031bde7` 분기, 7-2~7-10 9커밋)
+- **다음**: 7-12 ComboState 분리(콤보 승격) — [godot #22](https://github.com/align-seongjun/motion-lab-godot/issues/22)
+- **브랜치**: `feat/phase-7-player-fsm` @b139cf1 (미push, `main@031bde7` 분기, 7-2~7-11 10커밋)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -88,4 +88,5 @@ _2026-09-04 13:40 기준_
 | 2026-09-04 12:10 | Phase 7 7-8 — `AirborneState` 분리(`_update_air` 공중·착지 → 새 상태, 지상 이탈 → `LocomotionState._try_leave_ground`). `_airborne` bool 유지, FSM 이 한 프레임 뒤따름(동작 불변). `player.gd` 498→470줄 | godot@b5a22fd · [#18](https://github.com/align-seongjun/motion-lab-godot/issues/18) |
 | 2026-09-04 12:28 | Phase 7 7-9 — `ClimbState`/`HangState` 분리(`_start_climb`/`_advance_climb`·`_start_hang`/`_process_hang` → FSM 상태, `_climb_*`/`_hang_*` 필드 이관). `LocomotionState`의 climb/hang early-return 사다리 삭제, `_try_leave_ground` 가 직접 전이. `_hanging` 포워딩 프로퍼티(get/set). `player.gd` 470→398줄 | godot@8db438b · [#19](https://github.com/align-seongjun/motion-lab-godot/issues/19) |
 | 2026-09-04 13:40 | Phase 7 7-10 — `SlideState` 분리(`_start_slide`→`enter`, `_slide_tick`→`physics_process`, `_move` 의 `kind=="slide"` 관성 특례 삭제). `_free_input` 이 `transition_to(&"Slide")`, Locomotion/Airborne 은 입력 직후 `current_name` 변화를 보고 그 프레임을 SlideState 에 넘긴다. `player.gd` 398→376줄 | godot@605d046 · [#20](https://github.com/align-seongjun/motion-lab-godot/issues/20) |
+| 2026-09-04 13:53 | Phase 7 7-11 — `InteractionState` 파라미터화 분리(sit/drive/push/chop/rail). `INTERACTIONS` config 로 진입 클립·프롬프트, `_sticky_input` 5-arm 은 `ctx.anim.kind` 기준 그대로 흡수. `ZoneInteractor` 는 자리 스냅·carried 만, `_sticky_input`·죽은 sticky 디스패치 삭제. `player.gd` 376→345줄 | godot@b139cf1 · [#21](https://github.com/align-seongjun/motion-lab-godot/issues/21) |
 | 2026-09-04 10:25 | `progress.md` 경량 형식 전환 — 현재 상태 3줄, 변경 로그 분단위+참조열, 비고 링크화. 전역 `documentation-strategy.md`·`wiki-scaffold.sh` 동반 개정 | ~/agent-rules |
