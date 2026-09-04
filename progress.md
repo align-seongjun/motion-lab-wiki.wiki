@@ -8,12 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-04 15:05 기준_
+_2026-09-04 15:10 기준_
 
-- **Phase 7** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
-- **다음**: [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) 사용자 머지 대기(`Closes #12~#23`) → 머지 후 7-14 위키 마감 — [godot #24](https://github.com/align-seongjun/motion-lab-godot/issues/24)
-- **브랜치**: `feat/phase-7-player-fsm` @21dcadf (origin push 완료, `main@031bde7` 분기, 7-2~7-13 12커밋)
-- **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
+- **Phase 7 완료** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5), PR #28 머지, 7-14 위키 마감. [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
+- **다음**: 없음(다음 Phase 미정) — Phase 7 육안 확인·아래 "보류" 항목이 열린 작업
+- **브랜치**: 없음 — `feat/phase-7-player-fsm` 머지(`godot@798f61b`), local `main` 동기화
+- **보류**: Phase 4(장르/플랫폼 미정) · Phase 7 육안 확인 · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
 
@@ -29,7 +29,7 @@ _2026-09-04 15:05 기준_
 | [x] 2026-09-02 | [ ] | [ ] | 4 — 추가 에셋 확장 | [계획](motion-lab-plan-phase-4) | 장르/플랫폼 미정 — 보류 |
 | [x] 2026-09-03 | [x] blender@52eb312 godot@c7c1db1 2026-09-03 | [x] 2026-09-03 | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) · [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) · [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files) |
 | [x] 2026-09-03 | [x] godot@1b5593b 2026-09-03 · wiki 2026-09-03 | [ ] | 6 — 검증 플레이그라운드 재설계 | [계획](motion-lab-plan-phase-6) | [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) · [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) · 육안 패스 대기 |
-| [x] 2026-09-03 | [~] wiki@1328161 · godot `feat/phase-7-player-fsm` @605d046 (미push) | [ ] | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [마일스톤 #3](https://github.com/align-seongjun/motion-lab-godot/milestone/3) · 7-1~7-10 완료 / 7-11~7-14 |
+| [x] 2026-09-03 | [x] godot@798f61b · wiki 2026-09-04 | [ ] | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) · 7-1~7-14 완료 · 육안 확인 대기 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -94,3 +94,4 @@ _2026-09-04 15:05 기준_
 | 2026-09-04 14:51 | Phase 7 7-12 — `ComboState` 분리(검 A/B/C·맨손 Jab/Cross/Hook 순환). `Combat.primary` 첫 타 → `transition_to(&"Combo", {stance, step})`, 재입력 승격은 `_free_input`→`primary` 재진입. 종료는 `ActionAnim` 자멸(`kind != "attack"`)→`&"Locomotion"`. `_sword_combo` 삭제, `_strike`→공개 `strike`. `combat.gd` 181→165줄 | godot@0ba4ec0 · [#22](https://github.com/align-seongjun/motion-lab-godot/issues/22) |
 | 2026-09-04 15:01 | Phase 7 7-13 — `reset_state()` 로 test 4줄 리셋 블록 통합, `_carried` 프로퍼티·`_hanging` 세터 삭제(작성자가 그 리셋뿐). `EMOTE_KEYS` 처리 `_free_input`→`LocomotionState._emote_input`(지상 이동모드 전용). `test_playground` 리셋 3곳 → `player.reset_state()`. run.sh green·golden diff 0·`player.gd` 342줄 | godot@21dcadf · [#23](https://github.com/align-seongjun/motion-lab-godot/issues/23) |
 | 2026-09-04 15:05 | Phase 7 구현 task(7-2~7-13) 마감 — 브랜치 push, PR #28 생성(`Closes #12~#23`). 7-14 위키 마감은 머지 후 | [PR#28](https://github.com/align-seongjun/motion-lab-godot/pull/28) |
+| 2026-09-04 15:10 | Phase 7 7-14 — PR #28 머지 후 위키 마감. `arch-character-state-machine`/`arch-animation-tree` 구현 대조 정정, `motion-lab-architecture.md` 캐릭터 상태 관리 절 재작성 + ADR-008 행, glossary 7항(`PlayerStateMachine`/`PlayerState`/`ActionAnim`/`LedgeSensor`/`ZoneInteractor`/`Combat`/`ComboState`), `setup` `scenes/player/` 레이아웃. 대응 `[x]` | godot@798f61b · [#24](https://github.com/align-seongjun/motion-lab-godot/issues/24) |
