@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 15:15 기준_
+_2026-09-04 16:09 기준_
 
-- **Phase 7 완료·확인** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5), PR #28 머지, 7-14 위키 마감, 육안 확인(조작감 리팩터 전과 동일). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
-- **다음**: 없음(다음 Phase 미정) — 아래 "보류" 항목이 열린 작업
-- **브랜치**: 없음 — `feat/phase-7-player-fsm` 머지(`godot@798f61b`)
+- **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
+- **다음**: 8-3 `ZoneManifest` 확장 — `district`→`ground` + `GROUNDS` 레지스트리 + `zones_for`/`ground_ids` ([#30](https://github.com/align-seongjun/motion-lab-godot/issues/30))
+- **브랜치**: `feat/phase-8-training-grounds` (`godot@2210df7`) — 8-2 StageKit 추출 완료·`run.sh` green
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -30,6 +30,7 @@ _2026-09-04 15:15 기준_
 | [x] 2026-09-03 | [x] blender@52eb312 godot@c7c1db1 2026-09-03 | [x] 2026-09-03 | 5 — 애니메이션·리그 소스 mesh2motion 전면 이관 | [계획](motion-lab-plan-phase-5) | [ADR-003](motion-lab-adr-003-mesh2motion-animation-source) · [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries) · [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files) |
 | [x] 2026-09-03 | [x] godot@1b5593b 2026-09-03 · wiki 2026-09-03 | [ ] | 6 — 검증 플레이그라운드 재설계 | [계획](motion-lab-plan-phase-6) | [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) · [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe) · 육안 패스 대기 |
 | [x] 2026-09-03 | [x] godot@798f61b · wiki 2026-09-04 | [x] 2026-09-04 | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) · 7-1~7-14 완료 |
+| [x] 2026-09-04 | [ ] 진행 중 (8-2) | [ ] | 8 — 훈련장 씬 분리 (동작 패밀리별) | [계획](motion-lab-plan-phase-8) | [ADR-009](motion-lab-adr-009-training-ground-scene-split) · 마일스톤 #4 · 이슈 #29~#39 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -96,3 +97,5 @@ _2026-09-04 15:15 기준_
 | 2026-09-04 15:05 | Phase 7 구현 task(7-2~7-13) 마감 — 브랜치 push, PR #28 생성(`Closes #12~#23`). 7-14 위키 마감은 머지 후 | [PR#28](https://github.com/align-seongjun/motion-lab-godot/pull/28) |
 | 2026-09-04 15:10 | Phase 7 7-14 — PR #28 머지 후 위키 마감. `arch-character-state-machine`/`arch-animation-tree` 구현 대조 정정, `motion-lab-architecture.md` 캐릭터 상태 관리 절 재작성 + ADR-008 행, glossary 7항(`PlayerStateMachine`/`PlayerState`/`ActionAnim`/`LedgeSensor`/`ZoneInteractor`/`Combat`/`ComboState`), `setup` `scenes/player/` 레이아웃. 대응 `[x]` | godot@798f61b · [#24](https://github.com/align-seongjun/motion-lab-godot/issues/24) |
 | 2026-09-04 15:15 | Phase 7 육안 확인 — 재설계 세트장에서 이동 전이·전투·구역 상호작용 조작감이 리팩터 전과 동일. 확인 `[x]`, 마일스톤 #3 종료 | — |
+| 2026-09-04 16:00 | Phase 8 8-1 — [ADR-009](motion-lab-adr-009-training-ground-scene-split) + [계획 문서](motion-lab-plan-phase-8) 작성, `adr-index`(006 개정 주석)·`plan-index`·`_Sidebar` 갱신. 마일스톤 #4 + 이슈 #29~#39 생성 | wiki@ad63985 |
+| 2026-09-04 16:09 | Phase 8 8-2 — `StageKit` 추출(`stage.gd` 조립 헬퍼 → static 유틸, playground/훈련장 공유). `wrap`→`attach`(GDScript 내장 함수 충돌). `run.sh` green | [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29) · godot@2210df7 |
