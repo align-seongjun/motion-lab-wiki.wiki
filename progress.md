@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 17:00 기준_
+_2026-09-04 17:15 기준_
 
 - **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
-- **다음**: 8-6 `traversal` 훈련장 — 0.6/1.2/2.2/얇은벽/낙하대/점프대 + `trampoline` 존 + `parkour_*` 앵커 로컬 재실측(`GROUND_ANCHORS`) ([#33](https://github.com/align-seongjun/motion-lab-godot/issues/33))
-- **브랜치**: `feat/phase-8-training-grounds` (`godot@b3bc950`) — 8-2~8-5 완료(StageKit · ZoneManifest · 상속 베이스 · locomotion 훈련장)·`run.sh` green
+- **다음**: 8-7 `combat` 훈련장 — 링+더미 3+무기 거치대+사격 레인+마법진 + `dojo`/`range`/`spellcircle` 존 + 더미 `play_hit` ([#34](https://github.com/align-seongjun/motion-lab-godot/issues/34))
+- **브랜치**: `feat/phase-8-training-grounds` (`godot@49c49f6`) — 8-2~8-6 완료(StageKit · ZoneManifest · 상속 베이스 · locomotion · traversal + `GROUND_ANCHORS`)·`run.sh` green
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -102,3 +102,4 @@ _2026-09-04 17:00 기준_
 | 2026-09-04 16:30 | Phase 8 8-3 — `ZoneManifest` `district`→`ground` 키 + `GROUNDS` 레지스트리(훈련장 5종 scene/size/spawn) + `zones_for`/`ground_ids`. 17존을 5 패밀리로 파티션(Village→props 7/poses 4). `stage.gd`·`test_stage` 정합. `run.sh` green | [#30](https://github.com/align-seongjun/motion-lab-godot/issues/30) · godot@0f6d0b9 |
 | 2026-09-04 16:45 | Phase 8 8-4 — 상속 씬 베이스 `training_ground.tscn`(공통 인프라) + `ground.gd`(`ground_id` export → `GROUNDS` 조회 → 그라운드 평면 + 지형 빌더 디스패치 stub). `test_training_grounds.gd` 스모크(5 훈련장 부팅·평면·Player·HUD·스폰 바닥). `run.sh` 회귀 없음 | [#31](https://github.com/align-seongjun/motion-lab-godot/issues/31) · godot@9b9a99c |
 | 2026-09-04 17:00 | Phase 8 8-5 — `locomotion` 훈련장(40×24): 질주 레인·거리 마커·완경사·0.3/0.6/0.9 계단·커브 가이드·밀기 트랙+`pushable`·슬라이드 램프·수영 웅덩이. `water`/`push` 존 로컬 배치. `locomotion.tscn` 상속 씬. `run.sh` green | [#32](https://github.com/align-seongjun/motion-lab-godot/issues/32) · godot@b3bc950 |
+| 2026-09-04 17:15 | Phase 8 8-6 — `traversal` 훈련장(24×52): 스폰(+Z)→-Z 0.6→1.2→2.2→얇은 벽→낙하대→점프대+착지대. `trampoline` 존. `ZoneManifest.GROUND_ANCHORS`(훈련장 로컬 훅 좌표, playground `ANCHORS`와 별개) 도입. `run.sh` green | [#33](https://github.com/align-seongjun/motion-lab-godot/issues/33) · godot@49c49f6 |
