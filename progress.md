@@ -8,11 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-04 17:21 기준_
+_2026-09-04 17:48 기준_
 
+- **동작 다듬기 마일스톤 착수(인지)** — Phase 8 훈련장 육안 확인 중 발견한 조작감·전환·상호작용 버그 8건을 [마일스톤 #5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) + 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47)(7건, #46이 상자 밀기 2증상 묶음)로 등록. 보드 #4 추가 완료
+- **다음**: 착수 순서 미정 — 기본 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)(코요테 점프 창)부터. #42(물 airborne 게이팅)와 게이팅 지점 겹침
+- **브랜치**: 없음 — Phase 8 `feat/phase-8-training-grounds` 머지 후 미생성
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
-- **다음**: 동작 다듬기 (조작감·전환·상호작용 폴리싱) — 새 마일스톤 미정. 훈련장에서 패밀리별로 격리 확인하며 진행
-- **브랜치**: 없음 — `feat/phase-8-training-grounds` 머지
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -110,3 +111,4 @@ _2026-09-04 17:21 기준_
 | 2026-09-04 18:35 | Phase 8 8-11 — `test_training_grounds.gd` 파티션을 `∪ == ZoneManifest.ids() 전체 17`로 조임. `run.sh` `TESTS`에 등록(6 스크립트). green | [#38](https://github.com/align-seongjun/motion-lab-godot/issues/38) · godot@ced2e0f |
 | 2026-09-04 18:40 | Phase 8 구현 마감 — 브랜치 push, [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40)(`Closes #29~#38`). 육안 중 `ground_hub` 키코드 오류 발견(4194331은 F2 아님) → `H`로 재바인딩 | godot@fe3a934 |
 | 2026-09-04 17:21 | Phase 8 마감 — PR #40 머지(`godot@c2be5bf`), 8-12 위키 마감: `arch-training-grounds` 신설 + `arch-zone-system`/`arch-test-harness`/`req-interaction-zones`/glossary/통합 스냅샷/setup/plan 갱신, ADR-006 상태 문구. 대응 `[x]` | wiki 갱신 |
+| 2026-09-04 17:48 | 동작 다듬기 마일스톤 인지 — 훈련장 육안 중 발견한 버그 8건(벽 오르기 감지·슬라이드 종료 팝·계단 스텝업 없음·코요테 점프 창 없음·이동 착지 미끄러짐·물 위 낙하 모션·상자 밀기 용접+제자리 발놀림). [마일스톤 #5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) + 이슈 #41~#47(7건, #46=상자 2증상) 생성, 보드 #4 추가 | [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) |
