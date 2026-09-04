@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 18:00 기준_
+_2026-09-04 18:20 기준_
 
 - **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
-- **다음**: 8-10 런타임 허브 — `hub.tscn`(포털 5) + `hud.gd` 훈련장 메뉴 + `ground_hub` 입력 액션 + `change_scene_to_file` 왕복 + `main_scene`→`hub.tscn` ([#37](https://github.com/align-seongjun/motion-lab-godot/issues/37))
-- **브랜치**: `feat/phase-8-training-grounds` (`godot@451a0a6`) — 8-2~8-9 완료(5개 훈련장 지형 빌더 전부)·`run.sh` green
+- **다음**: 8-11 통합 테스트 — `test_training_grounds.gd` 파티션 `∪ == 전체 17` 로 조이기 + `run.sh` `TESTS` 등록 ([#38](https://github.com/align-seongjun/motion-lab-godot/issues/38))
+- **브랜치**: `feat/phase-8-training-grounds` (`godot@3a34c8c`) — 8-2~8-10 완료(+ 런타임 허브, `main_scene`→`hub.tscn`, `ground_hub` F2)·`run.sh` green
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -106,3 +106,4 @@ _2026-09-04 18:00 기준_
 | 2026-09-04 17:30 | Phase 8 8-7 — `combat` 훈련장(34×30): 경계 기둥 링·무기 거치대·더미 3(정면·좌·우)·사격 레인·마법진. `dojo`/`range`/`spellcircle` 존, 더미 `play_hit`. `run.sh` green | [#34](https://github.com/align-seongjun/motion-lab-godot/issues/34) · godot@22d2bbb |
 | 2026-09-04 17:45 | Phase 8 8-8 — `props` 훈련장(34×30): 레버·밭·나무·보물상자·작업장·카트(`cart`)·던지기. `lever`/`farm`/`tree`/`chest`/`workshop`/`drive`/`throw` 7존. `run.sh` green | [#35](https://github.com/align-seongjun/motion-lab-godot/issues/35) · godot@a4ef494 |
 | 2026-09-04 18:00 | Phase 8 8-9 — `poses` 훈련장(30×24): 벤치·난간·무덤가·무대(존 4) + 감정표현 보드·웅크리기 패드(낮은 천장). 5개 훈련장 지형 빌더 전부 완료. `run.sh` green | [#36](https://github.com/align-seongjun/motion-lab-godot/issues/36) · godot@451a0a6 |
+| 2026-09-04 18:20 | Phase 8 8-10 — 런타임 허브: `hub.tscn`(GROUNDS 순회 포털 5) + `ground.gd._terrain_hub`(포털 진입 → `change_scene_to_file`). `hud.gd` `ground_hub`(F2) 복귀 + HELP/스탠스 라벨. `project.godot` `main_scene`→`hub.tscn`, `ground_hub` 액션. `run.sh` green | [#37](https://github.com/align-seongjun/motion-lab-godot/issues/37) · godot@3a34c8c |
