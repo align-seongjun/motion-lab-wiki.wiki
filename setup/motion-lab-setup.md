@@ -43,3 +43,30 @@ cd godot-test
 ```
 - **`scenes/playground.tscn`**(F6): 재설계된 세트장 순회 — hub → 이동 레인(경사·계단·물·밀기) → 파쿠르 코스 → 전투 아레나 → 상호작용 마을 → 상태 코너. 조작은 게임 내 `Tab` 도움말.
 - **`scenes/inspector/clip_inspector.tscn`** (또는 플레이그라운드에서 `F1`): 클립 육안 검증 — `[` `]` 이전/다음, `\` 정지, `,` `.` 스크럽, `-` `=` 속도, `F2` 축, `F3` 궤적, `F5` 루프. 86 클립을 하나씩 재생하며 터짐·프리즈·이음매·리드아웃 수치 확인([motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
+
+## `scenes/player/` 코드 레이아웃
+
+`player.gd`는 `CharacterBody3D` 호스트(노드 참조·`velocity`·공유 상태·이동 프리미티브)이고, 나머지는 이동모드 FSM + 재생 컴포넌트다([ADR-008](motion-lab-adr-008-player-state-machine) · [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)).
+
+```
+scenes/player/
+  player.gd            호스트 — _physics_process가 tick → zone.scan → machine.physics_process
+  anim_set.gd          AnimSet.build() — AnimationTree 코드 조립(FSM 분해와 무관, 불변)
+  camera_rig.gd        CameraRig      — 마우스룩·pivot/arm·consume_click
+  action_anim.gd       ActionAnim     — OneShot 클립 재생·ActionMix 슬롯·next 체이닝
+  ledge_sensor.gd      LedgeSensor    — find_ledge() + CLIMB_*/HANG_* 상수
+  zone_interactor.gd   ZoneInteractor — scan/prompt_text/interact/drag_carried/spawn_thrown
+  combat.gd            Combat         — 스탠스별 공격·조준·strike
+  state_machine.gd     PlayerStateMachine — 상태 등록·transition_to·physics_process 위임
+  player_state.gd      PlayerState    — FSM 상태 베이스(enter/exit/physics_process)
+  states/
+    locomotion_state.gd  지상 자유 이동·입력 라우팅·감정표현(_emote_input)
+    airborne_state.gd    점프·낙하·착지·코요테 타임
+    climb_state.gd       mantle/vault 궤적 보간
+    hang_state.gd        턱 매달림 유지
+    slide_state.gd       슬라이드 시작·유지·종료
+    interaction_state.gd 스티키 상호작용(sit/drive/push/chop/rail) — INTERACTIONS config
+    combo_state.gd       검·맨손 콤보 스텝 순환
+```
+
+`class_name`을 새로 추가/이동한 뒤에는 `--import` 1회가 필요하다(위 게이트 주의 참고).

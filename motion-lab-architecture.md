@@ -12,7 +12,7 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 스탠스별 `BlendSpace1D`(`Loco_*`) → `Transition`(Stance) → `OneShot`(Action) 구조. 단발/유지 동작 전부를 OneShot 하나로 처리하고, 재생 대상은 GDScript 인자로 결정한다(ADR-001). OneShot의 shot 입력은 `ActionA`/`ActionB` + `ActionMix`(Transition, xfade 0.14s)로 물려 시작→유지 동작 전환을 크로스페이드한다(Phase 5 D2 다듬기). 클립은 출처별 라이브러리 2개 `quaternius/{클립}`·`m2m/{클립}`에서 온다(ADR-004). 자세히: [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)
 
 ## 캐릭터 동작 상태 관리
-별도 상태 머신 클래스 없이 `_action`/`_action_kind`/`_action_hold`/`_action_lock`/`_action_sticky`/`_action_next` 플래그 조합으로 표현한다. 자세히: [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)
+`player.gd`는 `CharacterBody3D` 호스트로 노드 참조·`velocity`·공유 상태(`_stance`/`_crouching`/`_in_water`/…)와 이동 프리미티브만 쥐고, "지금 무엇을 하는가"는 **이동모드 FSM**(`PlayerStateMachine` + `PlayerState` 7종: Locomotion/Airborne/Climb/Hang/Slide/Interaction/Combo)이, 개별 클립 재생·질의는 **컴포넌트**(`ActionAnim`·`LedgeSensor`·`ZoneInteractor`·`Combat`·`CameraRig`)가 맡는다(ADR-008, "플래그 조합" 결정 번복). 감정표현·조준·구르기 등 직교 동작은 상태로 승격하지 않고 `ActionAnim`이 위에 얹어 재생한다. `AnimationTree`는 불변. 자세히: [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)
 
 ## 오르기 판정 지오메트리
 사전 배치 마커 없이 4단계 레이캐스트(벽 감지→높이→두께→분기)로 mantle/vault를 판정한다. hang은 `m2m/Ledge_Hang`(`custom/Hang` 대체, ADR-004), 나머지 실제 parkour 클립(`Climb_Wall`·`Land_Three_Point` 등)은 Phase 5 C8에서 `m2m`에 추가. 자세히: [motion-lab-arch-climbing-system](motion-lab-arch-climbing-system)
@@ -36,5 +36,6 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 | 005 | [애니메이션 클립을 `animations/<출처>/` 클립별 `.blend`로 관리](motion-lab-adr-005-quaternius-per-clip-blend-files) | Accepted |
 | 006 | [구역 배치를 데이터 주도 `ZoneManifest`로 추출](motion-lab-adr-006-data-driven-zone-manifest) | Accepted |
 | 007 | [전용 클립 인스펙터 씬 + 공유 `ClipProbe`](motion-lab-adr-007-clip-inspector-and-clipprobe) | Accepted |
+| 008 | [`player.gd`를 이동모드 FSM + 재생 컴포넌트로 분해 (ADR-001 "플래그 조합" 번복)](motion-lab-adr-008-player-state-machine) | Accepted |
 
 전체 목록: [adr-index](adr-index)

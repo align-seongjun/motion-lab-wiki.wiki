@@ -20,12 +20,12 @@
 player.gd (호스트)
   _physics_process:  타이머 tick  →  zone.scan()  →  machine.physics_process(delta)
 
-  ├─ CameraRig      (Node, CamPivot에 부착)  — 마우스룩, pivot/arm 회전, 클릭 삼킴
-  ├─ ActionAnim     (RefCounted)             — 클립 재생(_play/_end/_tick), ActionMix 슬롯, 체이닝
-  ├─ LedgeSensor    (RefCounted)             — find_ledge(), CLIMB_* 상수, 레이캐스트
-  ├─ ZoneInteractor (RefCounted)             — scan/prompt_text/interact, snap_to, drag_carried
-  ├─ Combat         (RefCounted)             — 콤보 테이블, primary/secondary/heavy/special, strike
-  └─ PlayerStateMachine (RefCounted)         — 상태 등록 · transition_to · 위임
+  ├─ CameraRig      (Node, CamPivot에 부착)  — 마우스룩, pivot/arm 회전, consume_click
+  ├─ ActionAnim     (RefCounted)             — 클립 재생(play/stop/tick), ActionMix 슬롯, next 체이닝
+  ├─ LedgeSensor    (RefCounted)             — find_ledge(), CLIMB_*/HANG_* 상수, 레이캐스트
+  ├─ ZoneInteractor (RefCounted)             — scan/prompt_text/interact, 자리 스냅, drag_carried, spawn_thrown
+  ├─ Combat         (RefCounted)             — 콤보 테이블, primary/secondary/heavy/stance_special/update_aim, strike
+  └─ PlayerStateMachine (RefCounted)         — 상태 등록(add) · start · transition_to · physics_process 위임
 ```
 
 컴포넌트는 호스트가 소유하고, 호스트 → 컴포넌트는 단방향이다. 컴포넌트가 호스트를
@@ -38,7 +38,7 @@ player.gd (호스트)
 class_name PlayerState
 extends RefCounted
 
-func _init(host: CharacterBody3D, ctx: Dictionary) -> void  # ctx = {anim, ledge, zone, combat, camera, machine}
+func _init(host: CharacterBody3D, ctx: Dictionary) -> void  # ctx = {anim, ledge, zone, combat, camera, machine, hang}
 func enter(msg: Dictionary) -> void
 func exit() -> void
 func physics_process(delta: float) -> StringName   # &"" 유지, 아니면 전이 대상
@@ -53,7 +53,7 @@ func physics_process(delta: float) -> StringName   # &"" 유지, 아니면 전�
 
 | 상태 | 담당 | 주요 전이 |
 |------|------|-----------|
-| `LocomotionState` | 지상 자유 이동, 스탠스/감정표현/구역 트리거/공격 입력 라우팅, `move_and_slide` | → Airborne · Slide · Combo · Interaction · Climb/Hang |
+| `LocomotionState` | 지상 자유 이동, 스탠스/구역 트리거/공격 입력 라우팅, 감정표현(`_emote_input` — 이 상태 전용), `move_and_slide` | → Airborne · Slide · Combo · Interaction · Climb/Hang |
 | `AirborneState` | 점프·닌자점프·낙하·착지, 코요테 타임, 점프 락아웃 | → Locomotion(착지) · Climb/Hang(턱 감지) |
 | `ClimbState` | mantle/vault 궤적 보간(`_advance_climb`) | → Locomotion(완료) |
 | `HangState` | 턱 매달림 유지, 손 놓기/올라서기 | → Climb(점프) · Airborne(놓기) |
@@ -62,9 +62,11 @@ func physics_process(delta: float) -> StringName   # &"" 유지, 아니면 전�
 | `ComboState` | 검·맨손 콤보 스텝 순환, 재입력=다음 타 / 타임아웃=회수·복귀 | → Combo(재입력) · Locomotion(타임아웃) |
 
 **상태가 아닌 동작** — 감정표현, 조준, 구르기, 던지기, 구역 단발(farm/chest/…),
-방패·권총·마법·좀비의 단발 공격, 대시 공격. 해당 상태(주로 `LocomotionState`)가
-`ActionAnim.play(...)`로 **위에 얹어** 재생하고, 재생 중 이동만 잠근다(`lock`). 직교하는
-동작을 상태 조합으로 폭발시키지 않기 위해서다([ADR-008](motion-lab-adr-008-player-state-machine)).
+방패·권총·마법·좀비의 단발 공격, 대시 공격(`Sword_Dash`/`Shield_Dash`). 해당
+상태(주로 `LocomotionState`)가 `ActionAnim.play(...)`로 **위에 얹어** 재생하고, 재생 중
+이동만 잠근다(`lock`). 직교하는 동작을 상태 조합으로 폭발시키지 않기 위해서다
+([ADR-008](motion-lab-adr-008-player-state-machine)). 대시 공격은 이동 중 스프린트
+공격이라 `ComboState`가 아니라 `LocomotionState`에 남긴다.
 
 ### 콤보만 상태로 승격한 이유
 
