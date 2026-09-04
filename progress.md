@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 19:15 기준_
+_2026-09-04 19:30 기준_
 
-- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 진행** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 순서대로. #41~#46 커밋 완료. 마지막 #47만 남음
-- **다음**: [#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) — 슬라이드 종료 시 포즈 팝 (`Slide_Exit` next 없이 OneShot). 완료 후 PR
-- **브랜치**: `fix/motion-polish`(godot) `@84d54ce` — 미push
+- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 구현 완료** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 7건 전부 커밋(각 헤드리스 회귀 테스트 포함, run.sh green). 위키 arch(animation-tree·character-state-machine) 갱신
+- **다음**: PR 생성 → 사용자 머지 대기. 머지 후 로컬 동기화 + 마일스톤 닫기
+- **브랜치**: `fix/motion-polish`(godot) `@6917a18` — push + PR 예정
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
@@ -118,3 +118,5 @@ _2026-09-04 19:15 기준_
 | 2026-09-04 18:48 | 동작 다듬기 #44 — 이동 중 착지 시 착지 클립 생략. `AirborneState` 착지 분기가 `moving` 이면 `ctx.anim.stop()`(낙하 OneShot 페이드아웃→로코모션), 제자리면 `Jump_Land`/`NinjaJump_Land` 그대로. `test_playground` 5(제자리 착지 클립 재생)·5c(이동 착지 안 얹힘) 회귀. run.sh green | godot@f81526c · [#44](https://github.com/align-seongjun/motion-lab-godot/issues/44) |
 | 2026-09-04 19:00 | 동작 다듬기 #45 — `LedgeSensor` 가슴 탐지를 단발 → `_fan_ray`(정면 ±0.22·±0.42 rad 부채꼴, 첫 히트). `CLIMB_REACH` 0.9→1.0. `test_playground` 8b 비스듬한 각도 1.2m 턱 오름 회귀. run.sh green | godot@14cef8f · [#45](https://github.com/align-seongjun/motion-lab-godot/issues/45) |
 | 2026-09-04 19:15 | 동작 다듬기 #46 — 상자 밀기 재작성. `drag_carried` 를 pushable=밀기 모델(`_push_box`: 프레임마다 캐릭터→상자 축 재계산, 접촉 거리 안으로 다가올 때만 앞으로 밀어냄, 회전 비추종)·그 외=용접으로 분리. `AnimSet` 에 `ActionSpeed`(TimeScale) 노드 추가 → `InteractionState` 가 미는 중 수평 속도 0이면 scale 0(발 멈춤). `test_playground` 6b 회귀 8건. run.sh green | godot@84d54ce · [#46](https://github.com/align-seongjun/motion-lab-godot/issues/46) |
+| 2026-09-04 19:28 | 동작 다듬기 #47 — 슬라이드 종료 팝 완화. `Slide_Exit`(비루프 OneShot이 클립 끝에서 페이드 없이 스냅)를 정착 자세 `Idle_A`(kind `slide_settle`, hold)로 크로스페이드 체인. `LocomotionState` 가 이동 시작하면 정착 자세 해제. `test_playground` 9 회귀. run.sh green | godot@6917a18 · [#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) |
+| 2026-09-04 19:30 | 동작 다듬기 위키 arch 갱신 — `arch-animation-tree` 에 `ActionSpeed`(TimeScale) 노드(ADR-001 이후 트리 첫 구조 변경, #46), `arch-character-state-machine` 상태 표에 스텝업/수영 부력/코요테 점프/이동 착지/부채꼴 레이/밀기 모델 반영 | wiki |

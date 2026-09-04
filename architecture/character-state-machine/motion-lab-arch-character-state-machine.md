@@ -22,8 +22,8 @@ player.gd (호스트)
 
   ├─ CameraRig      (Node, CamPivot에 부착)  — 마우스룩, pivot/arm 회전, consume_click
   ├─ ActionAnim     (RefCounted)             — 클립 재생(play/stop/tick), ActionMix 슬롯, next 체이닝
-  ├─ LedgeSensor    (RefCounted)             — find_ledge(), CLIMB_*/HANG_* 상수, 레이캐스트
-  ├─ ZoneInteractor (RefCounted)             — scan/prompt_text/interact, 자리 스냅, drag_carried, spawn_thrown
+  ├─ LedgeSensor    (RefCounted)             — find_ledge()(가슴 높이 부채꼴 레이 _fan_ray), CLIMB_*/HANG_* 상수
+  ├─ ZoneInteractor (RefCounted)             — scan/prompt_text/interact, 자리 스냅, drag_carried(pushable=_push_box 밀기 모델·그 외=용접), spawn_thrown
   ├─ Combat         (RefCounted)             — 콤보 테이블, primary/secondary/heavy/stance_special/update_aim, strike
   └─ PlayerStateMachine (RefCounted)         — 상태 등록(add) · start · transition_to · physics_process 위임
 ```
@@ -53,12 +53,12 @@ func physics_process(delta: float) -> StringName   # &"" 유지, 아니면 전�
 
 | 상태 | 담당 | 주요 전이 |
 |------|------|-----------|
-| `LocomotionState` | 지상 자유 이동, 스탠스/구역 트리거/공격 입력 라우팅, 감정표현(`_emote_input` — 이 상태 전용), `move_and_slide` | → Airborne · Slide · Combo · Interaction · Climb/Hang |
-| `AirborneState` | 점프·닌자점프·낙하·착지, 코요테 타임, 점프 락아웃 | → Locomotion(착지) · Climb/Hang(턱 감지) |
+| `LocomotionState` | 지상 자유 이동, 스탠스/구역 트리거/공격 입력 라우팅, 감정표현(`_emote_input` — 이 상태 전용), `move_and_slide` + `host._try_step_up`(낮은 계단 걸어 오르기, [#43](https://github.com/align-seongjun/motion-lab-godot/issues/43)), 물속 발 안 닿을 때 `_swim_buoyancy`(낙하 대신 수면 부력, [#42](https://github.com/align-seongjun/motion-lab-godot/issues/42)) | → Airborne · Slide · Combo · Interaction · Climb/Hang |
+| `AirborneState` | 점프·닌자점프·낙하·착지, 코요테 타임(점프 입력 창 포함, [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)), 점프 락아웃, 이동 착지 시 착지 클립 생략([#44](https://github.com/align-seongjun/motion-lab-godot/issues/44)), 공중 입수 시 수영 복귀([#42](https://github.com/align-seongjun/motion-lab-godot/issues/42)) | → Locomotion(착지·입수) · Climb/Hang(턱 감지) |
 | `ClimbState` | mantle/vault 궤적 보간(`_advance_climb`) | → Locomotion(완료) |
 | `HangState` | 턱 매달림 유지, 손 놓기/올라서기 | → Climb(점프) · Airborne(놓기) |
-| `SlideState` | 슬라이드 시작·유지·종료, 관성 감쇠 | → Locomotion(감속/장애) |
-| `InteractionState` | 스티키 상호작용(sit/drive/push/chop/rail) — `enter({kind})`, kind별 config | → Locomotion(해제) |
+| `SlideState` | 슬라이드 시작·유지·종료, 관성 감쇠. 종료는 `Slide_Exit` → 정착 자세(`Idle_A`, kind `slide_settle`)로 크로스페이드([#47](https://github.com/align-seongjun/motion-lab-godot/issues/47)) | → Locomotion(감속/장애) |
+| `InteractionState` | 스티키 상호작용(sit/drive/push/chop/rail) — `enter({kind})`, kind별 config. 밀기는 수평 속도로 `ActionSpeed`(TimeScale) 구동해 제자리서 발 멈춤([#46](https://github.com/align-seongjun/motion-lab-godot/issues/46)) | → Locomotion(해제) |
 | `ComboState` | 검·맨손 콤보 스텝 순환, 재입력=다음 타 / 타임아웃=회수·복귀 | → Combo(재입력) · Locomotion(타임아웃) |
 
 **상태가 아닌 동작** — 감정표현, 조준, 구르기, 던지기, 구역 단발(farm/chest/…),
