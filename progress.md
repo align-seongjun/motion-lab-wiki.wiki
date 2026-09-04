@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 13:53 기준_
+_2026-09-04 14:51 기준_
 
 - **Phase 7** — `player.gd` FSM 분해(이동모드 FSM 7상태 + 컴포넌트 5). [계획](motion-lab-plan-phase-7) · [ADR-008](motion-lab-adr-008-player-state-machine)
-- **다음**: 7-12 ComboState 분리(콤보 승격) — [godot #22](https://github.com/align-seongjun/motion-lab-godot/issues/22)
-- **브랜치**: `feat/phase-7-player-fsm` @b139cf1 (미push, `main@031bde7` 분기, 7-2~7-11 10커밋)
+- **다음**: 7-13 `player.gd` 잔여 정리 + 테스트 이관 — [godot #23](https://github.com/align-seongjun/motion-lab-godot/issues/23)
+- **브랜치**: `feat/phase-7-player-fsm` @0ba4ec0 (미push, `main@031bde7` 분기, 7-2~7-12 11커밋)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -91,3 +91,4 @@ _2026-09-04 13:53 기준_
 | 2026-09-04 13:53 | Phase 7 7-11 — `InteractionState` 파라미터화 분리(sit/drive/push/chop/rail). `INTERACTIONS` config 로 진입 클립·프롬프트, `_sticky_input` 5-arm 은 `ctx.anim.kind` 기준 그대로 흡수. `ZoneInteractor` 는 자리 스냅·carried 만, `_sticky_input`·죽은 sticky 디스패치 삭제. `player.gd` 376→345줄 | godot@b139cf1 · [#21](https://github.com/align-seongjun/motion-lab-godot/issues/21) |
 | 2026-09-04 10:25 | `progress.md` 경량 형식 전환 — 현재 상태 3줄, 변경 로그 분단위+참조열, 비고 링크화. 전역 `documentation-strategy.md`·`wiki-scaffold.sh` 동반 개정 | ~/agent-rules |
 | 2026-09-04 14:42 | 세션 진입/종료 프로토콜 확립 — `CLAUDE.md` §0 "반복 작업 진입 프로토콜"(progress 현재 상태 블록에서 fan-out) + 워크플로우 5항(task 완료 시 progress 커밋·완료 보고 게이팅·중단 시 재개 지점). `Home.md` 읽기 순서 "온보딩 전용" 라벨. 전역 `RULES.md` 2·6장 + `documentation-strategy.md` "다음" 재개 지점 스펙 동반 개정 | wiki@8b2c324 · ~/agent-rules@47b61be |
+| 2026-09-04 14:51 | Phase 7 7-12 — `ComboState` 분리(검 A/B/C·맨손 Jab/Cross/Hook 순환). `Combat.primary` 첫 타 → `transition_to(&"Combo", {stance, step})`, 재입력 승격은 `_free_input`→`primary` 재진입. 종료는 `ActionAnim` 자멸(`kind != "attack"`)→`&"Locomotion"`. `_sword_combo` 삭제, `_strike`→공개 `strike`. `combat.gd` 181→165줄 | godot@0ba4ec0 · [#22](https://github.com/align-seongjun/motion-lab-godot/issues/22) |
