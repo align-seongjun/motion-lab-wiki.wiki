@@ -12,7 +12,7 @@ _2026-09-04 18:35 기준_
 
 - **Phase 8 진행 중** — 검증 세트장을 동작 패밀리별 훈련장 씬(locomotion/traversal/combat/props/poses) + 런타임 허브로 분리. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · 마일스톤 #4, 이슈 [#29](https://github.com/align-seongjun/motion-lab-godot/issues/29)~[#39](https://github.com/align-seongjun/motion-lab-godot/issues/39)
 - **다음**: 8-12 위키 마감 (PR 머지 후) — arch/req/adr-index/glossary/스냅샷/setup/plan-index + `progress.md` 대응 `[x]`. 그 전에 마일스톤 #4 PR 생성 ([#39](https://github.com/align-seongjun/motion-lab-godot/issues/39))
-- **브랜치**: `feat/phase-8-training-grounds` (`godot@ced2e0f`) — 8-2~8-11 구현 완료(`run.sh` 6스크립트 green). PR 미생성
+- **브랜치**: `feat/phase-8-training-grounds` (`godot@fe3a934`) — 8-2~8-11 구현 완료(`run.sh` 6스크립트 green). [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 생성(머지 대기). 육안 중 `ground_hub` 키 F2→H 수정
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
 ---
@@ -108,3 +108,4 @@ _2026-09-04 18:35 기준_
 | 2026-09-04 18:00 | Phase 8 8-9 — `poses` 훈련장(30×24): 벤치·난간·무덤가·무대(존 4) + 감정표현 보드·웅크리기 패드(낮은 천장). 5개 훈련장 지형 빌더 전부 완료. `run.sh` green | [#36](https://github.com/align-seongjun/motion-lab-godot/issues/36) · godot@451a0a6 |
 | 2026-09-04 18:20 | Phase 8 8-10 — 런타임 허브: `hub.tscn`(GROUNDS 순회 포털 5) + `ground.gd._terrain_hub`(포털 진입 → `change_scene_to_file`). `hud.gd` `ground_hub`(F2) 복귀 + HELP/스탠스 라벨. `project.godot` `main_scene`→`hub.tscn`, `ground_hub` 액션. `run.sh` green | [#37](https://github.com/align-seongjun/motion-lab-godot/issues/37) · godot@3a34c8c |
 | 2026-09-04 18:35 | Phase 8 8-11 — `test_training_grounds.gd` 파티션을 `∪ == ZoneManifest.ids() 전체 17`로 조임. `run.sh` `TESTS`에 등록(6 스크립트). green | [#38](https://github.com/align-seongjun/motion-lab-godot/issues/38) · godot@ced2e0f |
+| 2026-09-04 18:40 | Phase 8 구현 마감 — 브랜치 push, [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40)(`Closes #29~#38`). 육안 중 `ground_hub` 키코드 오류 발견(4194331은 F2 아님) → `H`로 재바인딩 | godot@fe3a934 |
