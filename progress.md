@@ -8,15 +8,16 @@
 
 ## 현재 상태
 
-_2026-09-08 21:03 기준_
+_2026-09-08 21:20 기준_
 
 - **Phase 9 Stage A + Stage L 머지 완료** — opt-in 능력 모듈 + `motion_lab` 애드온 basic tier([ADR-010](adr/motion-lab-adr-010-opt-in-capability-modules.md) · [ADR-011](adr/motion-lab-adr-011-basic-tier-ship-legacy-archive.md)). Stage A [PR #62](https://github.com/align-seongjun/motion-lab-godot/pull/62)(`5a3bca6`, 마일스톤 #6) + Stage L [PR #71](https://github.com/align-seongjun/motion-lab-godot/pull/71) 머지(`godot main@4bdfd1e`, [마일스톤 #7](https://github.com/align-seongjun/motion-lab-godot/milestone/7) 닫힘, [#63](https://github.com/align-seongjun/motion-lab-godot/issues/63)~[#70](https://github.com/align-seongjun/motion-lab-godot/issues/70))
 - **방향 전환 — [ADR-011](adr/motion-lab-adr-011-basic-tier-ship-legacy-archive.md)**: strangler Stage B–G·`player_full.tscn`·G6/G8 폐기. 모놀리식 `scenes/player/` + Phase 6/8 검증 레이어 + 결합 테스트 6종을 `scenes/_legacy/`로 아카이브, basic 전용 `training_basic.tscn`으로 검증 교체(`run.sh` 4종). B–G 8모듈은 다운스트림 수요 확정 시 `_legacy/` 소스에서 on-demand 포팅
 - **[ADR-012](adr/motion-lab-adr-012-basic-tier-wheelchair-no-step-up.md) = "휠체어 모델" 정리 완료** ([마일스톤 #8](https://github.com/align-seongjun/motion-lab-godot/milestone/8) 닫힘): step-up을 basic에서 제거([PR #74](https://github.com/align-seongjun/motion-lab-godot/pull/74), #72 종료) + 중립 레이어를 basic 실사용분까지 축소([PR #77](https://github.com/align-seongjun/motion-lab-godot/pull/77), #76 종료, `godot main@39cd69f`). `PlayerConfig`·seam 라우터 2개·`ActionAnim`+Action 서브트리·blackboard 필드 12개·STANCES 11개 제거 → basic = host + FSM/State/Module 베이스 + `Loco_unarmed` 트리 + `bb` 3필드 + locomotion 2파일. 능력 모듈이 붙을 때 각자 config·seam·트리 노드를 `_legacy/` + git 이력에서 다시 세운다
-- **다음**: 미정 — basic tier 정리 완료. 사용자 육안 패스(`training_basic.tscn`) 대기. 백로그: 수직 이동 재도입 [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75), 능력 모듈 on-demand 포팅([ADR-011]), Phase 4(장르 미정)
-- **브랜치**: 없음 — `godot main@39cd69f` 동기화됨
+- **[ADR-013](adr/motion-lab-adr-013-retire-legacy-archive.md) = `_legacy/` 은퇴**: `scenes/_legacy/`·`tests/_legacy/`를 `git rm` — 참조 아카이브는 git 이력(앵커 `godot 39cd69f`)에 보존, 포팅 시 `git show 39cd69f:<경로>`. 애드온 doc 주석·`run.sh`·adr-index(006/007/009 Dormant 노트)·이슈 [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) repoint. [#78](https://github.com/align-seongjun/motion-lab-godot/issues/78) · [PR #79](https://github.com/align-seongjun/motion-lab-godot/pull/79)
+- **다음**: [PR #79](https://github.com/align-seongjun/motion-lab-godot/pull/79) 머지 대기(사용자). 이후 미정 — 사용자 육안 패스(`training_basic.tscn`) 대기. 백로그: Dormant 아키텍처 문서 6종 `_legacy/` 경로 문구 repoint(ADR-013 결정 3), 수직 이동 재도입 [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75), 능력 모듈 on-demand 포팅([ADR-011]), Phase 4(장르 미정)
+- **브랜치**: `chore/retire-legacy-archive` (`godot`, `@2e9dcd0`) — [PR #79](https://github.com/align-seongjun/motion-lab-godot/pull/79) 오픈, main 미머지. base = `godot main@39cd69f`
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
-- **보류**: Phase 4(장르/플랫폼 미정) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9)) · Phase 6/8 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26) 등)는 ADR-011로 Dormant(`_legacy/`) — 해당 능력 on-demand 포팅 시 재개
+- **보류**: Phase 4(장르/플랫폼 미정) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9)) · Phase 6/8 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26) 등)는 ADR-011로 Dormant(산출물은 [ADR-013](adr/motion-lab-adr-013-retire-legacy-archive.md)로 git 이력 `godot 39cd69f`에 보존) — 해당 능력 on-demand 포팅 시 재개
 
 ---
 
