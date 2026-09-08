@@ -22,18 +22,18 @@ $BLENDER -b characters/mannequin.blend --python scripts/build-character.py  # �
 ## 헤드리스 검증 게이트
 ```
 cd godot-test
-bash tests/run.sh                 # --import + 테스트 9종 + 경고 게이트, 종료 코드 0 = 통과
+bash tests/run.sh                 # --import + 테스트 4종 + 경고 게이트, 종료 코드 0 = 통과
 GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 ```
 - 통과: 마지막 줄 `run.sh: 전부 통과 (실패 0 / 경고 0)`, 종료 코드 0.
-- 개별 실행:
+- 게이트 4종(ADR-011로 basic tier 전용으로 축소):
   ```
-  $GODOT --headless --path . --script tests/test_playground.gd        # 골든패스 순회
-  $GODOT --headless --path . --script tests/test_clips.gd             # 클립 단위 (85 클립 재생·측정·golden 대조)
-  $GODOT --headless --path . --script tests/test_stage.gd             # playground.tscn ↔ 매니페스트 정합
-  $GODOT --headless --path . --script tests/test_training_grounds.gd  # 훈련장 6씬 부팅 + 존 파티션
+  $GODOT --headless --path . --script tests/test_motion_lab_assets.gd  # 벤더 glb ↔ res://assets 바이트 동일성
+  $GODOT --headless --path . --script tests/test_basic_player.gd       # basic tier 조립·opt-out 스모크
+  $GODOT --headless --path . --script tests/test_module_isolation.gd   # 모듈/상태 class_name 결합 차단
+  $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·계단·벽
   ```
-- 클립 측정 golden 재생성: `$GODOT --headless --path . --script tests/test_clips.gd -- --update-golden`
+- 이전 검증 레이어의 테스트(`test_playground`/`test_stage`/`test_training_grounds`/`test_clips`/`test_clip_probe_smoke`/`test_clip_inspector`)와 `tests/golden/clip_metrics.json`은 `tests/_legacy/`로 아카이브됐다([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)). 게이트에서 제외이며 유지보수 대상이 아니다.
 - 리그·애니메이션·구역을 바꾼 뒤에는 반드시 재실행한다([motion-lab-req-validation](motion-lab-req-validation)).
 - **주의**: Godot 에디터를 열어둔 채 `run.sh`/`--import`를 돌리면 락 경합으로 멈출 수 있다 — 게이트용으로는 에디터를 닫는다. `class_name`을 새로 추가한 직후엔 `--import` 1회가 필요하다.
 
@@ -42,18 +42,17 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 cd godot-test
 /Applications/Godot.app/Contents/MacOS/Godot --path . --editor
 ```
-- **`scenes/training/hub.tscn`**(`main_scene`, F5): 훈련장 허브 — 포털에 걸어 들어가면 그 훈련장으로, 어느 훈련장에서든 `H` 키로 허브 복귀. 동작 패밀리별 훈련장 5종(`locomotion`/`traversal`/`combat`/`props`/`poses`)을 격리해서 확인([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds)).
-- **`scenes/playground.tscn`**(F6): 통합 순회용 세트장 — hub → 이동 레인(경사·계단·물·밀기) → 파쿠르 코스 → 전투 아레나 → 상호작용 마을 → 상태 코너. 조작은 게임 내 `Tab` 도움말.
-- **`scenes/inspector/clip_inspector.tscn`** (또는 게임 내에서 `F1`): 클립 육안 검증 — `[` `]` 이전/다음, `\` 정지, `,` `.` 스크럽, `-` `=` 속도, `F2` 축, `F3` 궤적, `F5` 루프. 86 클립을 하나씩 재생하며 터짐·프리즈·이음매·리드아웃 수치 확인([motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
+- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier 검증 씬([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)). 60×60 평지 + 레인별 장애물 — x=0 계단 3단(각 상면 +0.5m, step-up ≤0.65m), x=-8 벽 1.2m(step-up 거부), x=8 경사 ~20°. WASD 이동·3인칭 카메라·중력·계단 오름 확인.
+- **이전 세트장** — `scenes/_legacy/playground.tscn`(통합 순회), `scenes/_legacy/training/hub.tscn`(훈련장 허브 5종), `scenes/_legacy/inspector/clip_inspector.tscn`(클립 육안 검증)은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 아카이브. 능력 모듈 on-demand 포팅 시 참조([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds) · [motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
 
 ## 플레이어 코드 레이아웃
 
-Phase 9([ADR-010](motion-lab-adr-010-opt-in-capability-modules))가 진행 중이라 **두 세계가 공존**한다: `scenes/player/` 모놀리식(불변, Stage G에서 은퇴)과 `res://addons/motion_lab/` opt-in 모듈 애드온. 공유 코어 5파일(`anim_set`/`camera_rig`/`action_anim`/`state_machine`/`player_state`)은 Stage A에서 애드온으로 이동했고, 모놀리식 `player.tscn`이 그 새 경로를 참조한다.
+[ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 활성 트리에는 **`res://addons/motion_lab/` 애드온만** 남는다. 모놀리식 컨트롤러는 `scenes/_legacy/player/`로 아카이브됐고([ADR-010](motion-lab-adr-010-opt-in-capability-modules) 롤아웃 전략 대체), 능력 모듈(jump/parkour/interaction/combat/stance/swim/emote)은 다운스트림 수요 확정 시 그 소스에서 on-demand 포팅한다.
 
-### `scenes/player/` — 모놀리식 (검증 세트장·`test_playground.gd`가 사용)
+### `scenes/_legacy/player/` — 모놀리식 (아카이브, 포팅 소스)
 
 ```
-scenes/player/
+scenes/_legacy/player/        ← 동결. scenes/_legacy/README.md 참조
   player.gd            호스트 — _physics_process가 tick → zone.scan → machine.physics_process
   ledge_sensor.gd      LedgeSensor    — find_ledge() + CLIMB_*/HANG_* 상수
   zone_interactor.gd   ZoneInteractor — scan/prompt_text/interact/drag_carried/spawn_thrown
@@ -68,7 +67,7 @@ scenes/player/
     combo_state.gd       검·맨손 콤보 스텝 순환
 ```
 
-### `addons/motion_lab/` — opt-in 모듈 애드온 (`plugin.cfg`로 활성)
+### `addons/motion_lab/` — opt-in 모듈 애드온 (`plugin.cfg`로 활성, 활성 트리의 유일 컨트롤러)
 
 ```
 addons/motion_lab/
@@ -93,6 +92,6 @@ addons/motion_lab/
     LICENSE-quaternius.txt / LICENSE-mesh2motion.txt
 ```
 
-Stage B–G에서 `modules/`·`states/`에 `jump`/`parkour`/`interaction`/… 이 하나씩 추가되고 `scenes/player_full.tscn`이 생긴다.
+능력 모듈은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 on-demand 포팅 — 다운스트림이 jump/parkour/… 을 요구할 때 `scenes/_legacy/player/` 소스를 참조해 `modules/`·`states/`에 새로 작성한다(`class_name` 결합 차단 규약은 [ADR-010](motion-lab-adr-010-opt-in-capability-modules)).
 
 `class_name`을 새로 추가/이동한 뒤에는 `--import` 1회가 필요하다(위 게이트 주의 참고).

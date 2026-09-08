@@ -8,12 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-08 18:40 기준_
+_2026-09-08 19:10 기준_
 
 - **Phase 9 Stage A 머지 완료** — opt-in 능력 모듈 + `motion_lab` 애드온 basic tier([ADR-010](adr/motion-lab-adr-010-opt-in-capability-modules.md)). [PR #62](https://github.com/align-seongjun/motion-lab-godot/pull/62) 머지(`godot main@5a3bca6`), [마일스톤 #6](https://github.com/align-seongjun/motion-lab-godot/milestone/6) 닫힘([#49](https://github.com/align-seongjun/motion-lab-godot/issues/49)~[#61](https://github.com/align-seongjun/motion-lab-godot/issues/61) 종료). 공유 코어 `addons/motion_lab/core/` + 중립 레이어 + `LocomotionModule` + `player_basic.tscn` + 벤더 `.glb` + 테스트 3종
 - **방향 전환 — [ADR-011](adr/motion-lab-adr-011-basic-tier-ship-legacy-archive.md)** (ADR-010 롤아웃 전략 대체). strangler Stage B–G·`player_full.tscn`·G6 스왑·G8 은퇴 폐기. 모놀리식 `scenes/player/` + Phase 6/8 검증 레이어(playground·stage·inspector·training·ui) + 결합 테스트 6종을 **지금 `scenes/_legacy/`로 아카이브**, basic 전용 `training_basic.tscn`으로 검증 교체. B–G 8모듈은 다운스트림 수요 확정 시 on-demand 포팅. [Stage L 계획](plan/phase-9/motion-lab-plan-phase-9.md)
-- **다음**: Phase 9 Stage L L2 — `git mv`로 `scenes/_legacy/` 아카이브(L1 위키는 이 커밋에 포함). 마일스톤 `Phase 9 — basic 씬 정착 + 레거시 아카이브` + 이슈 L1~L8 생성 후 브랜치 `feat/phase-9-basic-scene`
-- **브랜치**: 없음 — `main@5a3bca6` 동기화됨. Stage L 브랜치는 L2 착수 시 생성
+- **다음**: Stage L PR 사용자 머지 대기 → 머지 후 로컬 동기화 + 마일스톤 [#7](https://github.com/align-seongjun/motion-lab-godot/milestone/7) 닫기 + Phase 9 행 확인 `[ ]`(육안: `training_basic.tscn` 실행)
+- **브랜치**: `feat/phase-9-basic-scene` (godot `@5628ab2`) — L2~L8 커밋([#63](https://github.com/align-seongjun/motion-lab-godot/issues/63)~[#69](https://github.com/align-seongjun/motion-lab-godot/issues/69), L1 [#70](https://github.com/align-seongjun/motion-lab-godot/issues/70) closed). `bash tests/run.sh` green(4종). PR 대기. 위키 L1·L8은 master 직접 커밋
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9)) · Phase 6/8 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26) 등)는 ADR-011로 Dormant(`_legacy/`) — 해당 능력 on-demand 포팅 시 재개
 
@@ -141,3 +141,4 @@ _2026-09-08 18:40 기준_
 | 2026-09-08 16:53 | Phase 9 A11 — `tests/test_module_isolation.gd` 신규: `addons/motion_lab/{states,modules}/*.gd` 정적 격리 검사. 주석·문자열 리터럴·지역 `const`/`var` 선언을 제거한 뒤 토큰이 프로젝트 global class(`ProjectSettings.get_global_class_list()`)면서 자기 `class_name`도 허용목록도 아니면 형제 참조로 FAIL. 허용 = core/ 중립 10개(plan A11의 8개 + `LeaveGroundRouter`/`PlayerInputRouter` — `LocomotionState`가 이미 `LeaveGroundRouter.FINISH` 참조, 둘 다 host가 항상 세우는 seam). 지역 const 제외는 모놀리식 잔존 `class_name LocomotionState`와 애드온 지역 preload const의 동명 충돌 오탐 방지. 음성 테스트로 검출 동작 확인. `run.sh` 등록(test_basic_player 뒤), green, golden diff 0 | `godot@b89ca7b` · refs [#59](https://github.com/align-seongjun/motion-lab-godot/issues/59) |
 | 2026-09-08 18:40 | Phase 9 Stage A 머지 마감 — PR #62 머지(`godot main@5a3bca6`), local main 동기화, `feat/phase-9-stage-a` 삭제, 마일스톤 #6 닫힘 | [PR #62](https://github.com/align-seongjun/motion-lab-godot/pull/62) |
 | 2026-09-08 18:40 | Phase 9 Stage L L1 — ADR-011 신설(ADR-010 롤아웃 전략 대체: strangler B–G·`player_full`·G6·G8 폐기, 모놀리식+Phase 6/8 검증 레이어 `_legacy/` 아카이브, basic 전용 `training_basic.tscn` 검증). `adr-index`(006/007/009 Dormant, 010 주석, 011 행), `plan/phase-9` 방향 전환 절 + Stage L 작업 항목·완료 기준 | [ADR-011](adr/motion-lab-adr-011-basic-tier-ship-legacy-archive.md) |
+| 2026-09-08 19:10 | Phase 9 Stage L L2~L8 — `scenes/_legacy/` 아카이브(모놀리식 + Phase 6/8 검증 레이어 + 테스트 6종 + golden), `_legacy/README`, `run.sh` 4종 축소, `training_basic.tscn` + `test_training_basic.gd` 신설, 애드온 주석 갱신, 위키 마감(arch·setup·glossary·스냅샷·인덱스). `run.sh` green(실패 0/경고 0) | godot `feat/phase-9-basic-scene@5628ab2` · [#63](https://github.com/align-seongjun/motion-lab-godot/issues/63)~[#69](https://github.com/align-seongjun/motion-lab-godot/issues/69) |

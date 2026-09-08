@@ -1,5 +1,11 @@
 # 헤드리스 테스트 하네스
 
+> [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 게이트가 basic tier
+> 4종(`test_motion_lab_assets` · `test_basic_player` · `test_module_isolation` ·
+> `test_training_basic`)으로 축소됐다. 아래에 서술된 골든패스·클립·매니페스트·훈련장
+> 테스트와 `tests/golden/clip_metrics.json`은 `tests/_legacy/`로 아카이브 — 능력 모듈
+> 포팅 시 참조하며, 그 서술은 `_legacy/` 코드 기준이다.
+
 ## 개요
 `godot-test/tests/`의 스크립트들은 Godot의 `SceneTree` 스크립트 모드로 도는 순수 GDScript 검증이다. 별도 테스트 프레임워크(GUT 등) 없이 씬을 조작하고 결과를 단언한다. `tests/run.sh`가 전부를 묶어 실행하고 실패·경고를 게이트한다.
 

@@ -1,5 +1,10 @@
 # 구역 메타데이터 시스템
 
+> **Dormant** — [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로
+> `ZoneManifest`·`playground.tscn`·훈련장이 `scenes/_legacy/`로 아카이브됐다.
+> [ADR-006](motion-lab-adr-006-data-driven-zone-manifest) 결정은 유효, 능력 포팅 시
+> 재활성화. 경로는 `scenes/_legacy/stage/…` 기준.
+
 ## 개요
 씬에 배치된 `Area3D` 노드에 `zone` 메타데이터(Dictionary)를 달아두고, 플레이어의 `ZoneSensor`(Area3D)가 겹치는 구역 중 가장 가까운 하나를 활성 구역으로 추적한다.
 

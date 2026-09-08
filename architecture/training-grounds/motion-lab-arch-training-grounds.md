@@ -1,6 +1,12 @@
 # 훈련장 씬 (동작 패밀리별)
 
 > 근거: [motion-lab-adr-009-training-ground-scene-split](motion-lab-adr-009-training-ground-scene-split)
+>
+> **Dormant** — [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 이
+> 씬들(`playground.tscn` · 훈련장 5종 + 허브 · `ZoneManifest`)이 `scenes/_legacy/`로
+> 아카이브됐다. ADR-009 결정은 유효하며, 구역 상호작용·파쿠르·전투 능력을 모듈로
+> 포팅할 때 되살린다. basic tier 검증은 `scenes/training_basic.tscn`. 아래 서술과
+> 경로는 `_legacy/` 기준.
 
 ## 개요
 검증 세트장은 두 갈래다. `scenes/playground.tscn`은 17개 존을 한 맵에 모아 두는

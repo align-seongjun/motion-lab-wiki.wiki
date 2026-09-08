@@ -6,10 +6,14 @@
 > [ADR-010](motion-lab-adr-010-opt-in-capability-modules)이 ADR-008을 대체한다 —
 > 아래 FSM·컴포넌트 분해는 **모듈 안에서 그대로 존속**하고, 달라지는 것은 그것들이
 > 항상 켜진 한 덩어리가 아니라 자식 노드 단위로 켜고 끄는 능력 모듈이 된다는 점이다.
-> 이 문서 본문(`scenes/player/player.gd` 모놀리식 기준)은 Phase 9 Stage A–F 동안
-> **바이트 그대로 유효**하고, 모놀리식이 은퇴하는 Stage G에서 전면 개정한다.
+>
+> [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 롤아웃 전략이 바뀌었다.
+> 활성 트리에는 **basic tier(`LocomotionModule`)만** 산다. 이 문서 본문(모놀리식 기준)이
+> 서술하는 코드는 `scenes/_legacy/player/`로 아카이브됐다 — jump/parkour/interaction/
+> combat/stance/swim/emote 상태·컴포넌트를 모듈로 포팅할 때 참조할 **동결 소스**이며,
+> 현재 빌드에서는 Dormant다.
 
-## opt-in 모듈 레이어 (ADR-010, Phase 9 진행 중)
+## opt-in 모듈 레이어 (ADR-010 · ADR-011)
 
 `res://addons/motion_lab/` 애드온이 위 컨트롤러를 **호스트 + 중립 공유 레이어 +
 능력 모듈**로 재구성한다. 능력 하나 = `Player/Modules` 밑 자식 `Node` 하나이고,
@@ -19,10 +23,10 @@
 Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig) · ZoneSensor
   └─ Modules (Node)
-       ├─ LocomotionModule     (basic tier — 유일)
-       ├─ ParkourModule        (JumpModule 앞 — jump/crouch 키 우선권)
-       ├─ JumpModule
-       └─ SwimModule · StanceModule · InteractionModule · CombatModule · EmoteModule
+       └─ LocomotionModule     (basic tier — 현재 유일)
+
+   ParkourModule / JumpModule / SwimModule / StanceModule / InteractionModule /
+   CombatModule / EmoteModule 는 ADR-011로 on-demand 포팅 대상(현재 미존재).
 ```
 
 - `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
@@ -38,11 +42,14 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   차단한다.
 - **basic tier = `LocomotionModule` 하나** — WASD 이동 + 카메라 + 진행방향 회전 +
   중력/접지 + `move_and_slide` + `blend_position` + step-up(≤ 0.65m). 그 외 전부
-  제거 가능한 모듈이다. 배포 씬은 `addons/motion_lab/scenes/player_basic.tscn`.
+  제거 가능한 모듈이다. 배포 씬은 `addons/motion_lab/scenes/player_basic.tscn`,
+  검증 씬은 `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)).
 
-strangler 배포: 모놀리식 `scenes/player/`와 모듈 세계가 Stage A–F 동안 공존하고,
-`test_playground.gd` 골든패스가 모듈 기반 세트장에서 그대로 통과 + `clip_metrics.json`
-diff 0 임을 확인한 뒤(Stage G)에만 모놀리식을 `git rm` 한다.
+배포(ADR-011): Stage A가 basic tier를 애드온으로 세운 뒤, 모놀리식 `scenes/player/` +
+Phase 6/8 검증 레이어는 `scenes/_legacy/`로 통째 아카이브했다. `test_playground.gd`
+골든패스가 밟던 능력들은 다운스트림 수요가 확정되면 `_legacy/` 소스에서 모듈로 개별
+포팅하고, 그때 검증 씬·테스트도 그 능력에 맞춰 새로 만든다. 원안(strangler Stage A–G,
+G6 상속 씬 스왑, G8 `git rm`)은 폐기 — [plan/phase-9](motion-lab-plan-phase-9) 참조.
 
 ## 개요
 

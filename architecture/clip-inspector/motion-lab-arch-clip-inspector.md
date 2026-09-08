@@ -1,6 +1,11 @@
 # 클립 인스펙터
 
 > 최초 작성일: 2026-09-03
+>
+> **Dormant** — [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로
+> `clip_inspector.tscn`·`clip_probe.gd`·`test_clips.gd`가 `scenes/_legacy/inspector/` ·
+> `tests/_legacy/`로 아카이브됐다. [ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe)
+> 결정은 유효 — 클립 품질 작업 재개 시 되살린다. 경로는 `_legacy/` 기준.
 
 ## 개요
 `scenes/inspector/clip_inspector.tscn`는 `quaternius` + `m2m` 클립을 **블렌드 트리 없이 raw로** 하나씩 재생·관찰하는 전용 씬이다([motion-lab-adr-007-clip-inspector-and-clipprobe](motion-lab-adr-007-clip-inspector-and-clipprobe)). Phase 5 D2 육안 확인이 부족했던 지점 — 개별 클립 품질(끊김·프리즈·발 밀림)과 리그·스키닝 무결성(터짐·뒤틀림·rest 포즈 샘) — 을 있는 그대로 보기 위한 도구다. 컨트롤러(`player.gd`/`anim_set.gd`)에 의존하지 않고 `ClipProbe`만 공유한다.
