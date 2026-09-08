@@ -74,6 +74,32 @@ step-up 제거 후 애드온 코드를 감사해 보니, [ADR-010] 이 "모듈�
 writer 1개" 규약([ADR-010])은 그대로다 — 다만 **필드 집합이 정적 선언이 아니라 활성
 모듈의 합집합**이 된다.
 
+### 이동 gait 3단화 (2026-09-08, [#80])
+
+`LocomotionState` 는 모놀리식 지상 경로를 "그대로" 옮긴 것이었는데, 그 경로의
+이진 속도 모델(`walk` 3.5 = Jog 클립 / `sprint` 6.0 = Sprint 클립, `Walk` 1.6 클립은
+도달 불가)이 [FR-ML-031](motion-lab-req-locomotion-system)(P0 "이동 속도에 따른
+애니메이션 블렌딩")을 사실상 두 포즈 왕복으로 만들었다. 여기서 **의도적으로 갈라진다**:
+
+- **3단 gait** — `walk 1.6 / jog 3.5 / run 6.0`. 기본 = jog, `walk`(Ctrl) 모디파이어,
+  `run` = `sprint`(Shift) 모디파이어. `AnimSet.STANCES` 가 3값, `PlayerBlackboard` 가
+  `move_walk`/`move_jog`/`move_run`.
+- **속도는 고정값 즉시 대입** — 모놀리식 지상 경로 그대로. gait 목표 속력을
+  `player_host._move` 가 즉시 대입한다(방향 전환도 스냅 — 관성 미끄러짐 없음). 입력을
+  놓을 때만 `move_decel`(21) 로 짧게 감속. **가속·모멘텀은 basic 이 지지 않고**, 나중에
+  opt-in *enhanced movement 모듈*이 `move_accel` 류를 자기 것으로 가져간다.
+  `blend_position` 만 물리와 무관하게 목표 속력으로 lerp(`BLEND_LERP` 12) — gait 전환
+  시 애니메이션이 스냅되지 않도록 하는 시각 처리이지 이동 feel 이 아니다.
+- **모디파이어 입력 모드** — walk/sprint 각각 HOLD/TOGGLE 을 `LocomotionModule` export
+  로 고르고 런타임 전환 가능(기본 walk=TOGGLE, sprint=HOLD). 키는 InputMap 액션이라
+  재바인딩 가능(전용 UI 는 별도 과제).
+
+이건 수직 이동(#75)이 아니라 평지 이동 애니메이션 정합 문제라 "휠체어 모델" 범위
+안이다 — "지상 경로를 그대로"라는 이식 원칙이 P0 요구사항과 충돌해 요구사항을 택했다.
+
+`training_basic.tscn` 은 흰색 일색이라 경계 시연이 안 보이던 것도 이때 보완했다:
+바닥(그린) / 계단·벽(적, basic 못 넘음) / 경사(블루, basic 올라감).
+
 ## 근거
 
 - **일관된 스코프 기준** — "이 동작이 basic 에 들어가나?" 를 "휠체어로 되나?" 로 판단할 수
