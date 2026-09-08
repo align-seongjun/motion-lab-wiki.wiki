@@ -41,6 +41,7 @@
 - [Phase 6 — 검증 플레이그라운드 재설계](motion-lab-plan-phase-6)
 - [Phase 7 — player.gd FSM 분해](motion-lab-plan-phase-7)
 - [Phase 8 — 훈련장 씬 분리](motion-lab-plan-phase-8)
+- [Phase 9 — 컨트롤러 opt-in 모듈화 + 애드온 추출](motion-lab-plan-phase-9)
 
 ### 기타
 - [용어 사전](motion-lab-glossary)

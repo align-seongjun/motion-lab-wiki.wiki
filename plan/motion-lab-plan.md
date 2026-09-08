@@ -32,3 +32,6 @@ Phase 0~2는 이 위키가 생기기 전에 이미 완료된 상태에서 소급
 
 ## Phase 8 — 훈련장 씬 분리 (동작 패밀리별 전용 훈련장) (완료)
 `playground.tscn`(유지)에 더해 동작 패밀리별 전용 훈련장 씬 5종(`locomotion`/`traversal`/`combat`/`props`/`poses`) + 런타임 전환 허브를 신설. 각 훈련장은 단독 컴팩트 그라운드 + 그 패밀리 지형·존만 보유하고, 공통 인프라는 상속 씬 베이스로 공유([ADR-009](motion-lab-adr-009-training-ground-scene-split)). 17개 존 계약 불변, 신규 `test_training_grounds.gd`가 존 파티션 강제. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지. [motion-lab-plan-phase-8](motion-lab-plan-phase-8)
+
+## Phase 9 — 플레이어 컨트롤러 opt-in 능력 모듈화 + `motion_lab` 애드온 추출
+Phase 7의 이동모드 FSM 7상태 + 컴포넌트 5개를 `Player/Modules` 자식 노드 단위로 켜고 끄는 능력 모듈로 재구성하고, `res://addons/motion_lab/` 애드온으로 추출([ADR-010](motion-lab-adr-010-opt-in-capability-modules), ADR-008 대체). `basic` = 이동+카메라+회전만, 그 위에 Jump/Parkour/Interaction/Combat/Stance/Swim/Emote를 자식 노드로 얹는다. strangler — 모놀리식은 `test_playground.gd`가 모듈 기반에서 그대로 통과한 뒤 은퇴. Stage A(basic tier + 애드온 골격 + basic 전용 export)가 독립 출하 단위. `clip_metrics.json` golden diff 0 불변. Phase 4보다 먼저. [motion-lab-plan-phase-9](motion-lab-plan-phase-9)

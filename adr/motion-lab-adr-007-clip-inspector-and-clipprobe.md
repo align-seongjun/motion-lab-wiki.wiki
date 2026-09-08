@@ -2,6 +2,12 @@
 
 > 최초 작성일: 2026-09-03
 > 상태: Accepted
+>
+> 개정 (2026-09-08, [ADR-010](motion-lab-adr-010-opt-in-capability-modules)):
+> `ClipProbe.controller_src()`의 커버리지 스캔 루트가 `res://scenes/player` 하나에서
+> `["res://scenes/player", "res://addons/motion_lab"]`로 넓어진다 — 컨트롤러가 애드온
+> 모듈로 옮겨가도 클립 리터럴이 커버리지 blob에 계속 잡히도록. `ClipProbe` 측정 로직과
+> 클립 인스펙터 씬은 불변.
 
 ## 배경
 

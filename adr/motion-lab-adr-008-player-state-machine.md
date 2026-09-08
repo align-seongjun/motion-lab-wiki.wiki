@@ -1,7 +1,15 @@
 # ADR-008: `player.gd`를 이동모드 FSM + 재생 컴포넌트로 분해
 
 > 최초 작성일: 2026-09-03
-> 상태: Accepted
+> 상태: Superseded by [ADR-010](motion-lab-adr-010-opt-in-capability-modules) (2026-09-08)
+>
+> 개정 (2026-09-08): 여기서 정한 이동모드 FSM 7상태 + 컴포넌트 5개 분해는
+> [ADR-010](motion-lab-adr-010-opt-in-capability-modules)의 능력 모듈 *안에서* 그대로
+> 존속한다. ADR-010이 바꾸는 것은 그 상태·컴포넌트가 **항상 켜진 한 덩어리**가 아니라
+> `Player/Modules` **자식 노드 단위로 켜고 끄는 opt-in 모듈**이 된다는 점, `_free_input`이
+> `PlayerInputRouter`로 해체된다는 점, `player.gd` 호스트가 `addons/motion_lab/core/`로
+> 옮겨 축소되고 모놀리식은 은퇴한다는 점이다. 아래 본문의 상태 표·전이 그래프·컴포넌트
+> 소유 규칙은 모듈 내부 설계로 계속 유효하다.
 
 ## 배경
 
