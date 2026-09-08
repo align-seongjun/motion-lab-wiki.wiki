@@ -40,10 +40,12 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   모듈 간 공유 런타임 값은 `PlayerBlackboard`(필드당 writer 1개), 공유 상수는
   `PlayerConfig`. `tests/test_module_isolation.gd`가 형제 `class_name` 참조를 매 커밋
   차단한다.
-- **basic tier = `LocomotionModule` 하나** — WASD 이동 + 카메라 + 진행방향 회전 +
-  중력/접지 + `move_and_slide` + `blend_position` + step-up(≤ 0.65m). 그 외 전부
-  제거 가능한 모듈이다. 배포 씬은 `addons/motion_lab/scenes/player_basic.tscn`,
-  검증 씬은 `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)).
+- **basic tier = `LocomotionModule` 하나 = "휠체어 모델"**([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) —
+  WASD 이동 + 3인칭 카메라 + 진행방향 회전 + 중력/접지 + `move_and_slide` +
+  `blend_position` + 걸을 수 있는 경사. **계단·연석·턱은 못 넘는다**(step-up 없음, `#43`
+  되돌림). 점프·파쿠르·수영·상호작용·전투·스탠스·감정표현과 함께 수직 이동은 전부
+  opt-in 모듈. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
+  `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)).
 
 배포(ADR-011): Stage A가 basic tier를 애드온으로 세운 뒤, 모놀리식 `scenes/player/` +
 Phase 6/8 검증 레이어는 `scenes/_legacy/`로 통째 아카이브했다. `test_playground.gd`

@@ -31,7 +31,7 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
   $GODOT --headless --path . --script tests/test_motion_lab_assets.gd  # 벤더 glb ↔ res://assets 바이트 동일성
   $GODOT --headless --path . --script tests/test_basic_player.gd       # basic tier 조립·opt-out 스모크
   $GODOT --headless --path . --script tests/test_module_isolation.gd   # 모듈/상태 class_name 결합 차단
-  $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·계단·벽
+  $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·경사·수직장애물 막힘
   ```
 - 이전 검증 레이어의 테스트(`test_playground`/`test_stage`/`test_training_grounds`/`test_clips`/`test_clip_probe_smoke`/`test_clip_inspector`)와 `tests/golden/clip_metrics.json`은 `tests/_legacy/`로 아카이브됐다([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)). 게이트에서 제외이며 유지보수 대상이 아니다.
 - 리그·애니메이션·구역을 바꾼 뒤에는 반드시 재실행한다([motion-lab-req-validation](motion-lab-req-validation)).
@@ -42,7 +42,7 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 cd godot-test
 /Applications/Godot.app/Contents/MacOS/Godot --path . --editor
 ```
-- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier 검증 씬([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)). 60×60 평지 + 레인별 장애물 — x=0 계단 3단(각 상면 +0.5m, step-up ≤0.65m), x=-8 벽 1.2m(step-up 거부), x=8 경사 ~20°. WASD 이동·3인칭 카메라·중력·계단 오름 확인.
+- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인.
 - **이전 세트장** — `scenes/_legacy/playground.tscn`(통합 순회), `scenes/_legacy/training/hub.tscn`(훈련장 허브 5종), `scenes/_legacy/inspector/clip_inspector.tscn`(클립 육안 검증)은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 아카이브. 능력 모듈 on-demand 포팅 시 참조([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds) · [motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
 
 ## 플레이어 코드 레이아웃
@@ -75,7 +75,7 @@ addons/motion_lab/
   motion_lab.gd        @tool EditorPlugin — 거의 빔(에디터 확장 없음)
   README.md            활성화법 · 모듈 추가/제거 · 3 glb CC0 provenance 표
   core/
-    player_host.gd       CharacterBody3D 호스트 — 노드 refs·코어 조립·이동 프리미티브·step-up
+    player_host.gd       CharacterBody3D 호스트 — 노드 refs·코어 조립·이동 프리미티브(휠체어: step-up 없음, ADR-012)
     player_module.gd     PlayerModule    — 능력 모듈 라이프사이클 베이스
     player_blackboard.gd PlayerBlackboard — 모듈 간 공유 런타임 플래그(필드당 writer 1개)
     player_config.gd     PlayerConfig    — 여러 모듈이 참조하는 타이밍 상수만

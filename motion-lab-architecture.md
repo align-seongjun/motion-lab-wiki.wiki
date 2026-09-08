@@ -12,7 +12,7 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 스탠스별 `BlendSpace1D`(`Loco_*`) → `Transition`(Stance) → `OneShot`(Action) 구조. 단발/유지 동작 전부를 OneShot 하나로 처리하고, 재생 대상은 GDScript 인자로 결정한다(ADR-001). OneShot의 shot 입력은 `ActionA`/`ActionB` + `ActionMix`(Transition, xfade 0.14s)로 물려 시작→유지 동작 전환을 크로스페이드한다(Phase 5 D2 다듬기). 클립은 출처별 라이브러리 2개 `quaternius/{클립}`·`m2m/{클립}`에서 온다(ADR-004). 자세히: [motion-lab-arch-animation-tree](motion-lab-arch-animation-tree)
 
 ## 캐릭터 동작 상태 관리
-[ADR-010](motion-lab-adr-010-opt-in-capability-modules)로 컨트롤러를 **호스트 + 중립 공유 레이어 + opt-in 능력 모듈**(`Player/Modules` 밑 자식 `Node`, 빼면 그 능력이 없어지고 에러 0)로 재구성하고 `res://addons/motion_lab/` 애드온으로 추출한다. [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 롤아웃 전략이 바뀌어, **활성 트리에는 basic tier(`LocomotionModule` — WASD 이동·카메라·회전·중력/접지·step-up ≤0.65m)만** 산다. 아래 모놀리식 서술이 가리키는 코드 — 이동모드 FSM `PlayerState` 7종(Locomotion/Airborne/Climb/Hang/Slide/Interaction/Combo) + 컴포넌트(`ActionAnim`·`LedgeSensor`·`ZoneInteractor`·`Combat`·`CameraRig`, ADR-008) — 는 `scenes/_legacy/player/`로 아카이브됐고, jump/parkour/… 를 모듈로 포팅할 때 참조할 동결 소스다. `AnimationTree`는 불변. 자세히: [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)
+[ADR-010](motion-lab-adr-010-opt-in-capability-modules)로 컨트롤러를 **호스트 + 중립 공유 레이어 + opt-in 능력 모듈**(`Player/Modules` 밑 자식 `Node`, 빼면 그 능력이 없어지고 에러 0)로 재구성하고 `res://addons/motion_lab/` 애드온으로 추출한다. [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 롤아웃 전략이 바뀌어, **활성 트리에는 basic tier만** 산다 — "휠체어 모델"([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)): WASD 이동·카메라·회전·중력/접지·`move_and_slide`·`blend_position`·걸을 수 있는 경사. 계단·연석·턱은 못 넘는다(step-up 없음). 아래 모놀리식 서술이 가리키는 코드 — 이동모드 FSM `PlayerState` 7종(Locomotion/Airborne/Climb/Hang/Slide/Interaction/Combo) + 컴포넌트(`ActionAnim`·`LedgeSensor`·`ZoneInteractor`·`Combat`·`CameraRig`, ADR-008) — 는 `scenes/_legacy/player/`로 아카이브됐고, jump/parkour/… 를 모듈로 포팅할 때 참조할 동결 소스다. `AnimationTree`는 불변. 자세히: [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)
 
 ## 오르기 판정 지오메트리
 사전 배치 마커 없이 4단계 레이캐스트(벽 감지→높이→두께→분기)로 mantle/vault를 판정한다. hang은 `m2m/Ledge_Hang`(`custom/Hang` 대체, ADR-004), 나머지 실제 parkour 클립(`Climb_Wall`·`Land_Three_Point` 등)은 Phase 5 C8에서 `m2m`에 추가. 자세히: [motion-lab-arch-climbing-system](motion-lab-arch-climbing-system)
@@ -24,7 +24,7 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 - **훈련장 씬**: `scenes/_legacy/training/*.tscn` — 상속 씬 베이스(`training_ground.tscn`)를 파생해 `Ground.ground_id`만 오버라이드하면 `ground.gd`가 `GROUNDS[id]`로 단독 그라운드 + 패밀리 지형·존을 세운다. `locomotion`/`traversal`/`combat`/`props`/`poses` + `hub`. 지형 조립은 `StageKit` static 헬퍼 공유. 자세히: [motion-lab-arch-training-grounds](motion-lab-arch-training-grounds)
 
 ## 헤드리스 테스트 하네스
-`SceneTree` 스크립트 모드의 순수 GDScript 검증 + `tests/run.sh` 게이트. [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 basic tier 4종으로 축소 — 벤더 glb 바이트 동일성(`test_motion_lab_assets`), basic 조립·opt-out 스모크(`test_basic_player`), 모듈/상태 `class_name` 결합 차단(`test_module_isolation`), `training_basic.tscn` 보행·계단·벽(`test_training_basic`). 스켈레톤 포즈 실측으로 "실제로 움직이는가"까지 본다. 이전 골든패스·클립·매니페스트·훈련장 테스트와 `clip_metrics.json` golden은 `tests/_legacy/`로 아카이브. 자세히: [motion-lab-arch-test-harness](motion-lab-arch-test-harness)
+`SceneTree` 스크립트 모드의 순수 GDScript 검증 + `tests/run.sh` 게이트. [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 basic tier 4종으로 축소 — 벤더 glb 바이트 동일성(`test_motion_lab_assets`), basic 조립·opt-out 스모크(`test_basic_player`), 모듈/상태 `class_name` 결합 차단(`test_module_isolation`), `training_basic.tscn` 보행·경사·수직장애물 막힘(`test_training_basic`, [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)). 스켈레톤 포즈 실측으로 "실제로 움직이는가"까지 본다. 이전 골든패스·클립·매니페스트·훈련장 테스트와 `clip_metrics.json` golden은 `tests/_legacy/`로 아카이브. 자세히: [motion-lab-arch-test-harness](motion-lab-arch-test-harness)
 
 ## 클립 인스펙터 (Dormant — ADR-011)
 `scenes/_legacy/inspector/clip_inspector.tscn` — 클립을 블렌드 트리 없이 raw로 재생·관찰하는 전용 씬. `ClipProbe`(측정)를 공유. [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 아카이브됐으며 결정([ADR-007](motion-lab-adr-007-clip-inspector-and-clipprobe)) 자체는 유효 — 클립 품질 작업 재개 시 되살린다. 자세히: [motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)
@@ -43,5 +43,6 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 | 009 | [검증 세트장을 동작 패밀리별 훈련장 씬으로 분리](motion-lab-adr-009-training-ground-scene-split) | Dormant (ADR-011, `_legacy/`) |
 | 010 | [플레이어 이동 능력을 opt-in 모듈 레이어로 분해 + `motion_lab` 애드온 추출](motion-lab-adr-010-opt-in-capability-modules) | Accepted (롤아웃 전략은 ADR-011로 대체) |
 | 011 | [basic tier만 정착시키고 이전 검증 레이어 + 모놀리식을 `_legacy/`로 아카이브](motion-lab-adr-011-basic-tier-ship-legacy-archive) | Accepted |
+| 012 | [basic tier = 휠체어 모델 — step-up을 basic에서 제거](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) | Accepted (ADR-010 "step-up=table-stakes" 대체) |
 
 전체 목록: [adr-index](adr-index)

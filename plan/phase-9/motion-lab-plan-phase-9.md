@@ -197,12 +197,17 @@ Godot 프로젝트가 `basic`(이동+카메라+회전)만 가져가거나 필요
   B–G Dormant), `motion-lab-architecture.md` 스냅샷, `setup` 파일 목록/실행 씬,
   glossary(`_legacy/`, `training_basic`), 인덱스, `progress.md` Phase 9 행 확인 대기.
 
+> **[ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) (Stage L 머지 후):**
+> step-up 을 basic 에서 제거("휠체어 모델"). L5 계단은 "basic 이 못 넘는 것" 시연으로
+> 남고, L6 의 "계단 → y 상승" 단언은 "계단·벽 앞에서 막힘(y 불변)" + "경사는 올라감"
+> 으로 교체됐다. `player_host` 의 `_try_step_up`/`_probe`/`_step_visual`/`STEP_*` 제거.
+
 ### 완료 기준 — Stage L
 
 1. `bash godot-test/tests/run.sh` exit 0, allowlist 밖 WARNING/ERROR 0 (`TESTS` 4종).
 2. `godot --headless --path godot-test $scene` 또는 에디터로 `training_basic.tscn` 실행 →
-   WASD 이동 · 3인칭 카메라 추적 · 진행방향 회전 · 중력 착지 · ≤ 0.65m 계단 오름 ·
-   ~1.2m 벽 안 오름. `jump`/`stance_*`/`attack` 무반응.
+   WASD 이동 · 3인칭 카메라 추적 · 진행방향 회전 · 중력 착지 · ~20° 경사 오르내림 ·
+   계단·벽 앞에서 막힘(ADR-012). `jump`/`stance_*`/`attack` 무반응.
 3. `git -C godot-test grep -l "res://scenes/player\b" -- ':!scenes/_legacy' ':!tests/_legacy'`
    빈 출력(활성 트리에 모놀리식 참조 없음).
 4. 새 빈 Godot 4.7 프로젝트에 `addons/motion_lab/` 복사 → 플러그인 활성화 →
