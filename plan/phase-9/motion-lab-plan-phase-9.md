@@ -1,7 +1,23 @@
 # Phase 9 — 플레이어 컨트롤러를 opt-in 능력 모듈로 분해 + `motion_lab` 애드온 추출
 
 > 최초 작성일: 2026-09-08
-> 근거: [ADR-010](motion-lab-adr-010-opt-in-capability-modules) (ADR-008 대체)
+> 근거: [ADR-010](motion-lab-adr-010-opt-in-capability-modules) (ADR-008 대체) ·
+> [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive) (ADR-010 롤아웃 전략 대체)
+
+## 방향 전환 — ADR-011 (2026-09-08)
+
+Stage A 머지 후([PR #62](https://github.com/align-seongjun/motion-lab-godot/pull/62),
+godot `main@5a3bca6`) 롤아웃 전략을 바꿨다. **ADR-010의 모듈 시스템·중립 레이어·basic
+tier·애드온 추출은 유효**하되, 아래는 **폐기**된다:
+
+- Stage B–G 통합/순차 포팅 (`JumpModule`~`EmoteModule` 8모듈) → 다운스트림 수요 확정 시
+  `_legacy/` 소스에서 개별 포팅하는 **on-demand 후속**으로 재정의
+- `player_full.tscn`, G6 상속 씬 스왑, G8 모놀리식 `git rm` 게이트, 스테이지별 마일스톤
+- strangler 전제("모놀리식·검증 레이어를 바이트 그대로 유지") — 대신 **지금 통째로
+  `scenes/_legacy/`로 아카이브**
+
+**현재 유효한 작업은 아래 "Stage L"뿐이다.** Stage A는 완료 기록으로 남기고, Stage B–G
+절은 on-demand 포팅 시 참조할 소스 목록으로만 둔다.
 
 ## 목표
 
@@ -25,6 +41,9 @@ Godot 프로젝트가 `basic`(이동+카메라+회전)만 가져가거나 필요
 - 게임플레이/파라미터 값 변경 없음. 훈련장 씬·`ZoneManifest` 구조·클립 인스펙터 불변.
 
 ## 전략 — strangler, 단계별
+
+> **[ADR-011]로 폐기.** 아래는 Stage A 시점의 원안이다. `_legacy/` 아카이브 이후의
+> 유효 전략은 "Stage L" 절 참조.
 
 기존 모놀리식 `scenes/player/player.gd` + `class_name` 상태 7개 + 컴포넌트와 그 테스트
 (`playground.tscn`, `test_playground.gd` 등)를 **Stage A–F 내내 바이트 그대로** 둔다.
@@ -140,6 +159,59 @@ Godot 프로젝트가 `basic`(이동+카메라+회전)만 가져가거나 필요
   (ADR-010)" 절, `arch-animation-tree` 한 단락, glossary, `guidelines/asset-lifecycle`
   glb 재동기화 주석, `setup` 파일 목록, `progress.md`, 인덱스.
 
+## Stage L — 이전 검증 레이어 `_legacy/` 아카이브 + basic 훈련장 정착 (ADR-011)
+
+> **현재 유효한 유일 작업 묶음.** task당 커밋 1개, `refs #N`. 매 task: `run.sh` exit 0
+> + allowlist 밖 WARNING/ERROR 0. GitHub Issues가 진행 정본, 이 절은 동결 스펙.
+> 마일스톤: `Phase 9 — basic 씬 정착 + 레거시 아카이브`.
+
+- **L1** — 위키(master 직접, 구현 전). ADR-011 작성, `adr-index`(006/007/009 →
+  Dormant, 010 롤아웃 대체 주석, 011 행), 이 문서 방향 전환 절, `progress.md`.
+- **L2** — `git mv`로 `scenes/_legacy/` 아카이브:
+  `scenes/player/` → `scenes/_legacy/player/` ·
+  `scenes/playground.tscn` → `scenes/_legacy/playground.tscn` ·
+  `scenes/stage/` → `scenes/_legacy/stage/` ·
+  `scenes/inspector/` → `scenes/_legacy/inspector/` ·
+  `scenes/training/` → `scenes/_legacy/training/` ·
+  `scenes/ui/` → `scenes/_legacy/ui/` ·
+  `tests/{test_playground,test_stage,test_training_grounds,test_clips,test_clip_probe_smoke,test_clip_inspector}.gd`
+  (+`.uid`) → `tests/_legacy/` ·
+  `tests/golden/clip_metrics.json` → `tests/_legacy/golden/`.
+  `.tscn`/`.gd` 내부 상대 참조를 이동에 맞춰 한 번 정리(`_legacy/` 안에서 일관되게).
+- **L3** — `scenes/_legacy/README.md`. 표: 파일 그룹 → 원래 위치 → Phase/ADR → 용도
+  ("B–G 포팅 시 소스"). "컴파일 정합성 미보장, 게이트/​export 격리" 명시.
+- **L4** — `run.sh` `TESTS` 배열을 4개로 축소(`test_motion_lab_assets` ·
+  `test_basic_player` · `test_module_isolation` · `test_training_basic`). `--import`
+  단계가 `_legacy/` 파싱 에러로 실패하지 않는지 확인(실패 시 ADR-011 번복 조건대로
+  제외 설정 또는 확장자 변경).
+- **L5** — `scenes/training_basic.tscn` 신설. `WorldEnvironment` + `DirectionalLight3D`
+  + 평지 `StaticBody3D` + 계단 3단(각 ≤ 0.65m) + 경사(~20°) + step-up 거부용 벽
+  (~1.2m) + `addons/motion_lab/scenes/player_basic.tscn` 인스턴스. `project.godot`
+  `run/main_scene` → 이 씬.
+- **L6** — `tests/test_training_basic.gd` 신설 + `run.sh` 등록. 단언: 씬 인스턴스화 +
+  에러 0 / `move_forward` 몇 틱 → 위치 전진 + 포즈 변화 / `*/blend_position` ≥ 1개 갱신 /
+  계단 진입 → `y` 상승 + `is_on_floor()` 유지 / 벽 진입 → `y` 불변(step-up 거부).
+- **L7** — 애드온 doc 주석의 `scenes/player/` 경로 → `scenes/_legacy/player/`로 갱신
+  (`core/player_host.gd`·`core/player_config.gd`·`states/locomotion_state.gd`, 동작 무관).
+- **L8** — 위키 마감. `arch-character-state-machine`에 ADR-011 절(검증 레이어 교체,
+  B–G Dormant), `motion-lab-architecture.md` 스냅샷, `setup` 파일 목록/실행 씬,
+  glossary(`_legacy/`, `training_basic`), 인덱스, `progress.md` Phase 9 행 확인 대기.
+
+### 완료 기준 — Stage L
+
+1. `bash godot-test/tests/run.sh` exit 0, allowlist 밖 WARNING/ERROR 0 (`TESTS` 4종).
+2. `godot --headless --path godot-test $scene` 또는 에디터로 `training_basic.tscn` 실행 →
+   WASD 이동 · 3인칭 카메라 추적 · 진행방향 회전 · 중력 착지 · ≤ 0.65m 계단 오름 ·
+   ~1.2m 벽 안 오름. `jump`/`stance_*`/`attack` 무반응.
+3. `git -C godot-test grep -l "res://scenes/player\b" -- ':!scenes/_legacy' ':!tests/_legacy'`
+   빈 출력(활성 트리에 모놀리식 참조 없음).
+4. 새 빈 Godot 4.7 프로젝트에 `addons/motion_lab/` 복사 → 플러그인 활성화 →
+   `player_basic.tscn` 인스턴스 → 위 2번 동작 재확인(애드온 자립성).
+
+---
+
+## (참조 전용) Stage B–G 원본 소스 목록 — ADR-011로 폐기, on-demand 포팅 시 참조
+
 ### Stage B — JumpModule
 
 - B1 `states/airborne_state.gd`(no `class_name`) — 포팅, 상수 → `PlayerConfig`.
@@ -222,7 +294,10 @@ Godot 프로젝트가 `basic`(이동+카메라+회전)만 가져가거나 필요
 - G9 위키 마감 — `arch-character-state-machine` 전면 재작성, ADR-008 완전 Superseded,
   `motion-lab-architecture.md` 스냅샷, 전 인덱스, `setup`.
 
-## 완료 기준
+## 완료 기준 (Stage A 이력 + 폐기된 B–G)
+
+> Stage A 게이트는 실제로 충족돼 머지됐다(이력). Stage B–F/G 게이트는 [ADR-011]로
+> 폐기 — 현재 유효 게이트는 "완료 기준 — Stage L" 참조.
 
 ### Stage A (basic 출하 게이트)
 
