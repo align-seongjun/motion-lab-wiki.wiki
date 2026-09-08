@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-04 19:30 기준_
+_2026-09-08 15:05 기준_
 
-- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 구현 완료** — 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 7건 전부 커밋(각 헤드리스 회귀 테스트 포함, run.sh green). 위키 arch(animation-tree·character-state-machine) 갱신
-- **다음**: [PR #48](https://github.com/align-seongjun/motion-lab-godot/pull/48) 사용자 머지 대기. 머지 후 로컬 동기화 + 마일스톤 #5 닫기
-- **브랜치**: `fix/motion-polish`(godot) `@6917a18` — push 완료, PR #48
+- **동작 다듬기 마일스톤 [#5](https://github.com/align-seongjun/motion-lab-godot/milestone/5) 완료·마감** — [PR #48](https://github.com/align-seongjun/motion-lab-godot/pull/48) 머지(`godot@4dd56e0`), 이슈 [#41](https://github.com/align-seongjun/motion-lab-godot/issues/41)~[#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) 7건 종료, 마일스톤 closed
+- **다음**: Phase 9 착수 — 플레이어 컨트롤러를 opt-in 능력 모듈로 분해 + `motion_lab` 애드온 추출(ADR-010 예정, ADR-008 대체). Stage A(basic tier + `Player/Modules` 자식 노드 시스템 + basic 전용 export)부터. A1(위키·ADR-010 초안·`plan/phase-9` 작성) → Phase 9 마일스톤·Stage A 이슈 생성 → 브랜치
+- **브랜치**: 없음(godot `main@4dd56e0`)
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
@@ -121,3 +121,5 @@ _2026-09-04 19:30 기준_
 | 2026-09-04 19:28 | 동작 다듬기 #47 — 슬라이드 종료 팝 완화. `Slide_Exit`(비루프 OneShot이 클립 끝에서 페이드 없이 스냅)를 정착 자세 `Idle_A`(kind `slide_settle`, hold)로 크로스페이드 체인. `LocomotionState` 가 이동 시작하면 정착 자세 해제. `test_playground` 9 회귀. run.sh green | godot@6917a18 · [#47](https://github.com/align-seongjun/motion-lab-godot/issues/47) |
 | 2026-09-04 19:30 | 동작 다듬기 위키 arch 갱신 — `arch-animation-tree` 에 `ActionSpeed`(TimeScale) 노드(ADR-001 이후 트리 첫 구조 변경, #46), `arch-character-state-machine` 상태 표에 스텝업/수영 부력/코요테 점프/이동 착지/부채꼴 레이/밀기 모델 반영 | wiki |
 | 2026-09-04 19:33 | 동작 다듬기 마일스톤 #5 PR — 브랜치 push, [PR #48](https://github.com/align-seongjun/motion-lab-godot/pull/48)(`Closes #41~#47`). 사용자 머지 대기 | [PR#48](https://github.com/align-seongjun/motion-lab-godot/pull/48) |
+| 2026-09-08 15:05 | 동작 다듬기 #5 마감 — PR #48 머지(`godot@4dd56e0`), 이슈 #41~#47 종료, 마일스톤 closed, 로컬 `main` 동기화 | [PR#48](https://github.com/align-seongjun/motion-lab-godot/pull/48) |
+| 2026-09-08 15:05 | Phase 9 계획 확정 — 플레이어 컨트롤러 opt-in 능력 모듈화 + `motion_lab` 애드온 추출(strangler, Stage A–G). 구현은 A1부터 | ~/.claude/plans/lively-drifting-sparkle.md |
