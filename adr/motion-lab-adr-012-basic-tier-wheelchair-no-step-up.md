@@ -52,6 +52,28 @@ ADR-010 은 `LocomotionModule`(basic tier)에 **낮은 계단 걸어 오르기**
 자체를 부드럽게 하거나, `StepUpModule` 로 뗀다. 어느 쪽이든 지금의 jank 를 안고 가지
 않는다.
 
+### 중립 레이어를 basic 실사용분으로 축소 (2026-09-08, [#76])
+
+step-up 제거 후 애드온 코드를 감사해 보니, [ADR-010] 이 "모듈이 나중에 꽂을 자리"로
+미리 선언해 둔 중립 레이어의 상당수가 **basic 에서 한 번도 읽히지 않는** 모놀리식 이식
+잔재였다. ADR-010 의 "전부 선언해 두고 모듈은 plug-in" 방침을 **"basic 이 실제로 쓰는
+것 + 걷기 자체에 필요한 것만 두고, 모듈이 붙을 때 각자 필요한 걸 다시 가져온다"** 로
+바꾼다:
+
+- **제거**: `PlayerConfig`(전 상수 미사용), `PlayerBlackboard` 필드 12개(`airborne` 등
+  jump/swim/stance/combat 전용), `PlayerInputRouter`/`LeaveGroundRouter`(핸들러 0개
+  no-op seam), `ActionAnim` + `AnimationTree` 의 Action/OneShot 서브트리(basic 은 액션
+  클립 미재생), `AnimSet.STANCES` 의 `unarmed` 외 11개 + `loop_clips()`, `ctx` 의
+  `camera`/`sensor`/`config`/`input`/`leave_ground`, `$ZoneSensor` 노드.
+- **유지**: host 이동 프리미티브, `PlayerStateMachine`/`PlayerState`/`PlayerModule`
+  베이스, `CameraRig`, `Loco_unarmed` BlendSpace → output 트리, `bb.applied_stance`/
+  `move_walk`/`move_run`, `LocomotionModule`/`LocomotionState` 핵심 경로.
+
+모듈을 포팅할 때는 그 모듈이 쓰는 blackboard 필드·config 상수·seam·트리 노드·stance
+정의를 그 시점에 `_legacy/` + ADR-010 을 참조해 다시 넣는다. 중립 레이어의 "필드당
+writer 1개" 규약([ADR-010])은 그대로다 — 다만 **필드 집합이 정적 선언이 아니라 활성
+모듈의 합집합**이 된다.
+
 ## 근거
 
 - **일관된 스코프 기준** — "이 동작이 basic 에 들어가나?" 를 "휠체어로 되나?" 로 판단할 수
