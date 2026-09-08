@@ -8,12 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-08 15:35 기준_
+_2026-09-08 16:10 기준_
 
-- **Phase 9 착수** — 플레이어 컨트롤러를 opt-in 능력 모듈로 분해 + `motion_lab` 애드온 추출([ADR-010](adr/motion-lab-adr-010-opt-in-capability-modules.md), ADR-008 대체 · [계획](plan/phase-9/motion-lab-plan-phase-9.md)). strangler, Stage A–G. A1 완료(wiki@6de3a0a: ADR-010 + plan/phase-9 + 인덱스). [Stage A 마일스톤 #6](https://github.com/align-seongjun/motion-lab-godot/milestone/6) + 이슈 [#49](https://github.com/align-seongjun/motion-lab-godot/issues/49)~[#61](https://github.com/align-seongjun/motion-lab-godot/issues/61)(A1~A13) 생성, 보드 #4 추가, #49 종료
+- **Phase 9 착수** — 플레이어 컨트롤러를 opt-in 능력 모듈로 분해 + `motion_lab` 애드온 추출([ADR-010](adr/motion-lab-adr-010-opt-in-capability-modules.md), ADR-008 대체 · [계획](plan/phase-9/motion-lab-plan-phase-9.md)). strangler, Stage A–G. [Stage A 마일스톤 #6](https://github.com/align-seongjun/motion-lab-godot/milestone/6) + 이슈 [#49](https://github.com/align-seongjun/motion-lab-godot/issues/49)~[#61](https://github.com/align-seongjun/motion-lab-godot/issues/61)(A1~A13). A1 완료(wiki@6de3a0a). A2 완료(`godot@01010ad`): 공유 코어 5파일 → `addons/motion_lab/core/`, `ClipProbe.controller_src()` 루트 목록화(A5 선반영 — 파일 이동이 게이트를 깨서)
 - **동작 다듬기 마일스톤 #5 완료·마감** — PR #48 머지(`godot@4dd56e0`), #41~#47 종료
-- **다음**: A2([#50](https://github.com/align-seongjun/motion-lab-godot/issues/50)) — 브랜치 `feat/phase-9-stage-a` 생성 후 공유 코어 5파일(`anim_set`/`action_anim`/`camera_rig`/`state_machine`/`player_state`.gd) `git mv` → `addons/motion_lab/core/`, `player.tscn` ext_resource 경로 수정, `run.sh` green
-- **브랜치**: 없음(godot `main@4dd56e0`) — A2에서 `feat/phase-9-stage-a` 생성
+- **다음**: A3([#51](https://github.com/align-seongjun/motion-lab-godot/issues/51)) — `PlayerStateMachine.start()`에 `has()` 가드(`if not _states.has(name): push_error(...); return`). behavior-neutral, Stage A 유일한 공유 FSM 편집. (A5는 A2에서 선반영됨 — 착수 시 남은 범위 확인)
+- **브랜치**: `feat/phase-9-stage-a` (godot `@01010ad`) — A2 커밋 완료, 미push
 - **Phase 8 완료(대응)** — 동작 패밀리별 훈련장 씬 5종 + 런타임 허브. [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) 머지(`godot@c2be5bf`), 8-12 위키 마감. 확인 `[ ]` = 사용자 육안 패스 대기. [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [계획](motion-lab-plan-phase-8) · [arch](motion-lab-arch-training-grounds)
 - **보류**: Phase 4(장르/플랫폼 미정) · Phase 6 육안 패스([#26](https://github.com/align-seongjun/motion-lab-godot/issues/26)) · Phase 8 육안 패스(허브→각 훈련장 순회) · 클립 이음매 마일스톤([#7](https://github.com/align-seongjun/motion-lab-godot/issues/7)~[#9](https://github.com/align-seongjun/motion-lab-godot/issues/9))
 
@@ -126,3 +126,4 @@ _2026-09-08 15:35 기준_
 | 2026-09-08 15:05 | Phase 9 계획 확정 — 플레이어 컨트롤러 opt-in 능력 모듈화 + `motion_lab` 애드온 추출(strangler, Stage A–G). 구현은 A1부터 | ~/.claude/plans/lively-drifting-sparkle.md |
 | 2026-09-08 15:20 | Phase 9 A1 — ADR-010 신설(ADR-008 대체), ADR-007/008 헤더 개정, `plan/phase-9` + plan-index/plan/_Sidebar 갱신 | [ADR-010](adr/motion-lab-adr-010-opt-in-capability-modules.md) · wiki@6de3a0a |
 | 2026-09-08 15:35 | Phase 9 Stage A 부트스트랩 — [마일스톤 #6](https://github.com/align-seongjun/motion-lab-godot/milestone/6) + 이슈 #49~#61(A1~A13) 생성, 보드 #4 추가, #49(A1) 종료 | — |
+| 2026-09-08 16:10 | Phase 9 A2 — 공유 코어 5파일(+`.uid`) `git mv` → `addons/motion_lab/core/`, `player.tscn` ext_resource 1곳 수정. `ClipProbe.controller_src()` 루트 목록화(A5 선반영 — 파일 이동이 커버리지 게이트를 깸). `run.sh` green, golden diff 0 | `godot@01010ad` · refs [#50](https://github.com/align-seongjun/motion-lab-godot/issues/50) |
