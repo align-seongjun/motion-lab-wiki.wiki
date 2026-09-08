@@ -22,7 +22,7 @@ $BLENDER -b characters/mannequin.blend --python scripts/build-character.py  # �
 ## 헤드리스 검증 게이트
 ```
 cd godot-test
-bash tests/run.sh                 # --import + 테스트 6종 + 경고 게이트, 종료 코드 0 = 통과
+bash tests/run.sh                 # --import + 테스트 9종 + 경고 게이트, 종료 코드 0 = 통과
 GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 ```
 - 통과: 마지막 줄 `run.sh: 전부 통과 (실패 0 / 경고 0)`, 종료 코드 0.
@@ -46,21 +46,18 @@ cd godot-test
 - **`scenes/playground.tscn`**(F6): 통합 순회용 세트장 — hub → 이동 레인(경사·계단·물·밀기) → 파쿠르 코스 → 전투 아레나 → 상호작용 마을 → 상태 코너. 조작은 게임 내 `Tab` 도움말.
 - **`scenes/inspector/clip_inspector.tscn`** (또는 게임 내에서 `F1`): 클립 육안 검증 — `[` `]` 이전/다음, `\` 정지, `,` `.` 스크럽, `-` `=` 속도, `F2` 축, `F3` 궤적, `F5` 루프. 86 클립을 하나씩 재생하며 터짐·프리즈·이음매·리드아웃 수치 확인([motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
 
-## `scenes/player/` 코드 레이아웃
+## 플레이어 코드 레이아웃
 
-`player.gd`는 `CharacterBody3D` 호스트(노드 참조·`velocity`·공유 상태·이동 프리미티브)이고, 나머지는 이동모드 FSM + 재생 컴포넌트다([ADR-008](motion-lab-adr-008-player-state-machine) · [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine)).
+Phase 9([ADR-010](motion-lab-adr-010-opt-in-capability-modules))가 진행 중이라 **두 세계가 공존**한다: `scenes/player/` 모놀리식(불변, Stage G에서 은퇴)과 `res://addons/motion_lab/` opt-in 모듈 애드온. 공유 코어 5파일(`anim_set`/`camera_rig`/`action_anim`/`state_machine`/`player_state`)은 Stage A에서 애드온으로 이동했고, 모놀리식 `player.tscn`이 그 새 경로를 참조한다.
+
+### `scenes/player/` — 모놀리식 (검증 세트장·`test_playground.gd`가 사용)
 
 ```
 scenes/player/
   player.gd            호스트 — _physics_process가 tick → zone.scan → machine.physics_process
-  anim_set.gd          AnimSet.build() — AnimationTree 코드 조립(FSM 분해와 무관, 불변)
-  camera_rig.gd        CameraRig      — 마우스룩·pivot/arm·consume_click
-  action_anim.gd       ActionAnim     — OneShot 클립 재생·ActionMix 슬롯·next 체이닝
   ledge_sensor.gd      LedgeSensor    — find_ledge() + CLIMB_*/HANG_* 상수
   zone_interactor.gd   ZoneInteractor — scan/prompt_text/interact/drag_carried/spawn_thrown
   combat.gd            Combat         — 스탠스별 공격·조준·strike
-  state_machine.gd     PlayerStateMachine — 상태 등록·transition_to·physics_process 위임
-  player_state.gd      PlayerState    — FSM 상태 베이스(enter/exit/physics_process)
   states/
     locomotion_state.gd  지상 자유 이동·입력 라우팅·감정표현(_emote_input)
     airborne_state.gd    점프·낙하·착지·코요테 타임
@@ -70,5 +67,32 @@ scenes/player/
     interaction_state.gd 스티키 상호작용(sit/drive/push/chop/rail) — INTERACTIONS config
     combo_state.gd       검·맨손 콤보 스텝 순환
 ```
+
+### `addons/motion_lab/` — opt-in 모듈 애드온 (`plugin.cfg`로 활성)
+
+```
+addons/motion_lab/
+  plugin.cfg           플러그인 매니페스트 (project.godot [editor_plugins]로 활성)
+  motion_lab.gd        @tool EditorPlugin — 거의 빔(에디터 확장 없음)
+  README.md            활성화법 · 모듈 추가/제거 · 3 glb CC0 provenance 표
+  core/
+    player_host.gd       CharacterBody3D 호스트 — 노드 refs·코어 조립·이동 프리미티브·step-up
+    player_module.gd     PlayerModule    — 능력 모듈 라이프사이클 베이스
+    player_blackboard.gd PlayerBlackboard — 모듈 간 공유 런타임 플래그(필드당 writer 1개)
+    player_config.gd     PlayerConfig    — 여러 모듈이 참조하는 타이밍 상수만
+    player_input_router.gd / leave_ground_router.gd  — _free_input·_try_leave_ground seam
+    anim_set.gd / camera_rig.gd / action_anim.gd / state_machine.gd / player_state.gd  (A2 이동, 불변)
+  modules/
+    locomotion_module.gd  LocomotionModule — basic tier 유일 능력
+  states/
+    locomotion_state.gd   basic LocomotionState (class_name 없음)
+  scenes/
+    player_basic.tscn     Player(player_host) + Modules/LocomotionModule
+  assets/
+    mannequin.glb / quaternius.glb / m2m.glb   res://assets/** 의 바이트 동일 사본
+    LICENSE-quaternius.txt / LICENSE-mesh2motion.txt
+```
+
+Stage B–G에서 `modules/`·`states/`에 `jump`/`parkour`/`interaction`/… 이 하나씩 추가되고 `scenes/player_full.tscn`이 생긴다.
 
 `class_name`을 새로 추가/이동한 뒤에는 `--import` 1회가 필요하다(위 게이트 주의 참고).

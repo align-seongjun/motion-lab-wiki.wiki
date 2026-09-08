@@ -2,6 +2,47 @@
 
 > [ADR-008](motion-lab-adr-008-player-state-machine)로 재작성 — 이전에는 명시적 상태
 > 클래스 없이 `_action_*` 플래그 조합으로 표현했다(이력은 git).
+>
+> [ADR-010](motion-lab-adr-010-opt-in-capability-modules)이 ADR-008을 대체한다 —
+> 아래 FSM·컴포넌트 분해는 **모듈 안에서 그대로 존속**하고, 달라지는 것은 그것들이
+> 항상 켜진 한 덩어리가 아니라 자식 노드 단위로 켜고 끄는 능력 모듈이 된다는 점이다.
+> 이 문서 본문(`scenes/player/player.gd` 모놀리식 기준)은 Phase 9 Stage A–F 동안
+> **바이트 그대로 유효**하고, 모놀리식이 은퇴하는 Stage G에서 전면 개정한다.
+
+## opt-in 모듈 레이어 (ADR-010, Phase 9 진행 중)
+
+`res://addons/motion_lab/` 애드온이 위 컨트롤러를 **호스트 + 중립 공유 레이어 +
+능력 모듈**로 재구성한다. 능력 하나 = `Player/Modules` 밑 자식 `Node` 하나이고,
+노드를 빼면 그 능력이 없어지되 컴파일·런타임 에러는 없다.
+
+```
+Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
+  ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig) · ZoneSensor
+  └─ Modules (Node)
+       ├─ LocomotionModule     (basic tier — 유일)
+       ├─ ParkourModule        (JumpModule 앞 — jump/crouch 키 우선권)
+       ├─ JumpModule
+       └─ SwimModule · StanceModule · InteractionModule · CombatModule · EmoteModule
+```
+
+- `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
+  `physics_pre → machine.physics_process → physics_post` → `reset` 구동한다.
+  트리 자식 순서 = 라이프사이클 훅 순서 = 입력/leave-ground 라우터 순서 = 우선순위.
+- 모듈은 `setup()`에서 자기 `PlayerState`를 `ctx.machine.add(&"Name", …)`로 등록하고,
+  필요하면 `ctx.input.add(self)`(`_free_input` 해체분) / `ctx.leave_ground.add(self)`에
+  자신을 건다.
+- **`class_name` 결합 차단** — 모듈 상태는 `class_name`이 없고(`extends PlayerState`,
+  소유 모듈이 경로로 `preload()`), 전이는 문자열만(`ctx.machine.transition_to(&"Name")`).
+  모듈 간 공유 런타임 값은 `PlayerBlackboard`(필드당 writer 1개), 공유 상수는
+  `PlayerConfig`. `tests/test_module_isolation.gd`가 형제 `class_name` 참조를 매 커밋
+  차단한다.
+- **basic tier = `LocomotionModule` 하나** — WASD 이동 + 카메라 + 진행방향 회전 +
+  중력/접지 + `move_and_slide` + `blend_position` + step-up(≤ 0.65m). 그 외 전부
+  제거 가능한 모듈이다. 배포 씬은 `addons/motion_lab/scenes/player_basic.tscn`.
+
+strangler 배포: 모놀리식 `scenes/player/`와 모듈 세계가 Stage A–F 동안 공존하고,
+`test_playground.gd` 골든패스가 모듈 기반 세트장에서 그대로 통과 + `clip_metrics.json`
+diff 0 임을 확인한 뒤(Stage G)에만 모놀리식을 `git rm` 한다.
 
 ## 개요
 

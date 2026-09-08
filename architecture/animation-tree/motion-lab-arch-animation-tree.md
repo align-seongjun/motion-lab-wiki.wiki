@@ -28,5 +28,7 @@ Loco_<stance N> ─┘                                          ↑ (shot 입력
 
 동작 다듬기 마일스톤([#46](https://github.com/align-seongjun/motion-lab-godot/issues/46))에서 `ActionSpeed`(TimeScale) 노드 하나가 추가됐다 — ADR-001 이후 트리 구조에 가한 첫 변경이다. "클립 재생 속도를 프레임마다 조절"은 클립 이름 교체(GDScript 레이어)로는 안 되는 일이라 노드가 필요했고, 영향 범위는 밀기 한 동작으로 좁다. "이름만 바꾼다" 원칙은 그대로 — 새 동작 추가에는 여전히 트리를 안 건드린다.
 
+[ADR-010](motion-lab-adr-010-opt-in-capability-modules)(Phase 9 — 컨트롤러를 opt-in 능력 모듈로 분해 + `motion_lab` 애드온 추출)도 이 트리를 **건드리지 않는다**. `AnimSet.build`가 만드는 노드·연결과 `AnimSet.STANCES` 테이블은 불변이고, 달라지는 건 그 트리를 구동하는 GDScript가 한 덩어리 FSM에서 자식 노드 단위로 켜고 끄는 모듈로 재구성된다는 점뿐이다. `anim_set.gd`·`action_anim.gd`는 애드온 `core/`로 옮겨 가지만 내용은 그대로다. 어떤 클립을 shot 입력에 실을지는 여전히 GDScript(이제는 각 모듈의 상태)가 정한다.
+
 ## 관련
 - 실제 상태 전이·잠금 로직은 [motion-lab-arch-character-state-machine](motion-lab-arch-character-state-machine) 참고. shot 입력을 구동하는 `ActionAnim` 컴포넌트도 거기 있다.

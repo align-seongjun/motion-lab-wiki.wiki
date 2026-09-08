@@ -25,6 +25,7 @@
 - **`quaternius.glb`** — `build-quaternius.py`가 `blender/animations/quaternius/*.blend` 82개를 순회 append → `export_def_bones` export. 프루닝·`_RM` 베이크아웃은 `extract-quaternius.py`(run-once)가 이미 반영. 클립을 추가/수정하면 해당 파일 + `build-quaternius.py` 재실행. 팩 재추출은 upstream 재동기화 시에만([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)의 절차).
 - **`m2m.glb`** — `blender/animations/m2m/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합. 클립을 추가/수정하면 이것만 다시 돌려 `godot-test/assets/animations/m2m.glb`를 갱신한다.
 - `blender/characters/`의 캐릭터 `.blend`를 수정했다면 대응 `.glb`를 `godot-test/assets/characters/`로 수동 재익스포트한다.
+- **애드온 벤더 사본 재동기화** — `mannequin`/`quaternius`/`m2m` `.glb` 3개는 `godot-test/assets/**`와 `godot-test/addons/motion_lab/assets/`에 **바이트 동일한 사본**으로 이중 존재한다([ADR-010](motion-lab-adr-010-opt-in-capability-modules) — 애드온이 자족적이어야 다른 프로젝트가 그대로 가져간다). 위 빌드로 `res://assets/**` 쪽을 갱신했으면 애드온 쪽 사본도 함께 덮어쓰고, `.import`은 `source_file`을 애드온 경로로 재지정 + `uid` 줄 제거 후 `--import`이 재생성하게 한다. `tests/test_motion_lab_assets.gd`가 5쌍(3 `.glb` + `LICENSE-*` 2개)의 바이트 동일성을 매 게이트에서 검사하므로, 한쪽만 갱신하면 `run.sh`가 실패한다.
 - 자동 동기화는 없다([motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)). 재익스포트/재병합 후에는 반드시 [motion-lab-req-validation](motion-lab-req-validation)의 헤드리스 테스트를 돌려 리그·애니메이션 배선과 커버리지가 깨지지 않았는지 확인한다.
 
 ## 커밋 단위
