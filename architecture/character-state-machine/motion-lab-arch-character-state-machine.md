@@ -13,15 +13,23 @@
 > combat/stance/swim/emote 상태·컴포넌트를 모듈로 포팅할 때 참조할 **동결 소스**이며,
 > 현재 빌드에서는 Dormant다.
 
-## opt-in 모듈 레이어 (ADR-010 · ADR-011)
+## opt-in 모듈 레이어 (ADR-010 · ADR-011 · ADR-012)
 
 `res://addons/motion_lab/` 애드온이 위 컨트롤러를 **호스트 + 중립 공유 레이어 +
 능력 모듈**로 재구성한다. 능력 하나 = `Player/Modules` 밑 자식 `Node` 하나이고,
 노드를 빼면 그 능력이 없어지되 컴파일·런타임 에러는 없다.
 
+> **[ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) #76:** 중립 공유
+> 레이어를 **basic 실사용분까지 축소**했다. `PlayerConfig`(상수 미사용), 입력·
+> leave-ground 라우터 seam(핸들러 0개), `ActionAnim` + Action(OneShot) 서브트리
+> (액션 클립 미재생), `PlayerBlackboard` 필드 12개, `AnimSet.STANCES` 11개는
+> 제거 — **모듈이 붙을 때 그 모듈이 자기가 쓰는 config·seam·트리 노드·필드를
+> `_legacy/` + git 이력을 참조해 다시 넣는다.** blackboard 필드 집합은 정적 선언이
+> 아니라 활성 모듈의 합집합이다.
+
 ```
 Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
-  ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig) · ZoneSensor
+  ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig)
   └─ Modules (Node)
        └─ LocomotionModule     (basic tier — 현재 유일)
 
@@ -31,15 +39,14 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
 
 - `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
   `physics_pre → machine.physics_process → physics_post` → `reset` 구동한다.
-  트리 자식 순서 = 라이프사이클 훅 순서 = 입력/leave-ground 라우터 순서 = 우선순위.
-- 모듈은 `setup()`에서 자기 `PlayerState`를 `ctx.machine.add(&"Name", …)`로 등록하고,
-  필요하면 `ctx.input.add(self)`(`_free_input` 해체분) / `ctx.leave_ground.add(self)`에
-  자신을 건다.
+  트리 자식 순서 = 라이프사이클 훅 순서 = 우선순위.
+- 모듈은 `setup()`에서 자기 `PlayerState`를 `ctx.machine.add(&"Name", …)`로 등록한다.
+  자유 입력·leave-ground 판정이 필요하면 그 seam 라우터를 만들어 `ctx`에 얹고
+  자신을 건다(basic 엔 그 라우터가 없다 — #76).
 - **`class_name` 결합 차단** — 모듈 상태는 `class_name`이 없고(`extends PlayerState`,
   소유 모듈이 경로로 `preload()`), 전이는 문자열만(`ctx.machine.transition_to(&"Name")`).
-  모듈 간 공유 런타임 값은 `PlayerBlackboard`(필드당 writer 1개), 공유 상수는
-  `PlayerConfig`. `tests/test_module_isolation.gd`가 형제 `class_name` 참조를 매 커밋
-  차단한다.
+  모듈 간 공유 런타임 값은 `PlayerBlackboard`(필드당 writer 1개).
+  `tests/test_module_isolation.gd`가 형제 `class_name` 참조를 매 커밋 차단한다.
 - **basic tier = `LocomotionModule` 하나 = "휠체어 모델"**([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) —
   WASD 이동 + 3인칭 카메라 + 진행방향 회전 + 중력/접지 + `move_and_slide` +
   `blend_position` + 걸을 수 있는 경사. **계단·연석·턱은 못 넘는다**(step-up 없음, `#43`

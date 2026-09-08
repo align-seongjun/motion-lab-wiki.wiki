@@ -74,13 +74,13 @@ addons/motion_lab/
   plugin.cfg           플러그인 매니페스트 (project.godot [editor_plugins]로 활성)
   motion_lab.gd        @tool EditorPlugin — 거의 빔(에디터 확장 없음)
   README.md            활성화법 · 모듈 추가/제거 · 3 glb CC0 provenance 표
-  core/
-    player_host.gd       CharacterBody3D 호스트 — 노드 refs·코어 조립·이동 프리미티브(휠체어: step-up 없음, ADR-012)
+  core/                  ([ADR-012] #76 로 basic 실사용분까지 축소)
+    player_host.gd       CharacterBody3D 호스트 — 노드 refs·FSM 조립·수평 이동 프리미티브(휠체어: step-up 없음)
     player_module.gd     PlayerModule    — 능력 모듈 라이프사이클 베이스
-    player_blackboard.gd PlayerBlackboard — 모듈 간 공유 런타임 플래그(필드당 writer 1개)
-    player_config.gd     PlayerConfig    — 여러 모듈이 참조하는 타이밍 상수만
-    player_input_router.gd / leave_ground_router.gd  — _free_input·_try_leave_ground seam
-    anim_set.gd / camera_rig.gd / action_anim.gd / state_machine.gd / player_state.gd  (A2 이동, 불변)
+    player_blackboard.gd PlayerBlackboard — 공유 런타임 값(basic = applied_stance/move_walk/move_run 3필드)
+    state_machine.gd / player_state.gd   — 이동모드 FSM + 상태 베이스
+    anim_set.gd          Loco_unarmed BlendSpace → output 트리 조립 + STANCES(unarmed)
+    camera_rig.gd        CamPivot 3인칭 카메라
   modules/
     locomotion_module.gd  LocomotionModule — basic tier 유일 능력
   states/
@@ -92,6 +92,6 @@ addons/motion_lab/
     LICENSE-quaternius.txt / LICENSE-mesh2motion.txt
 ```
 
-능력 모듈은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 on-demand 포팅 — 다운스트림이 jump/parkour/… 을 요구할 때 `scenes/_legacy/player/` 소스를 참조해 `modules/`·`states/`에 새로 작성한다(`class_name` 결합 차단 규약은 [ADR-010](motion-lab-adr-010-opt-in-capability-modules)).
+능력 모듈은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 on-demand 포팅 — 다운스트림이 jump/parkour/… 을 요구할 때 `scenes/_legacy/player/` + git 이력을 참조해 `modules/`·`states/`에 새로 작성하고, 그 모듈이 쓰는 config 상수·seam 라우터(옛 `player_input_router.gd`/`leave_ground_router.gd`)·`ActionAnim`·blackboard 필드·트리 노드도 같이 되살린다([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) #76). `class_name` 결합 차단 규약은 [ADR-010](motion-lab-adr-010-opt-in-capability-modules).
 
 `class_name`을 새로 추가/이동한 뒤에는 `--import` 1회가 필요하다(위 게이트 주의 참고).

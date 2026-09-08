@@ -1,7 +1,16 @@
 # AnimationTree 블렌드 구조
 
+> **[ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) #76:** 애드온의
+> `AnimSet.build()` 는 basic tier 용으로 **`Loco_unarmed` BlendSpace1D → output** 만
+> 만든다. 아래에 서술된 12-스탠스 `Stance`(Transition), `ActionA/B/ActionMix/
+> ActionSpeed/Action`(OneShot) 서브트리, `ActionAnim` 컴포넌트는 basic 에서 제거됐고
+> (모놀리식 `scenes/_legacy/player/` + git 이력으로 참조), Stance/Jump/Combat/Emote
+> 모듈이 붙을 때 그 모듈이 자기 stance 정의와 Action 서브트리를 다시 넣는다.
+> `AnimationTree` 자체와 클립 라이브러리 구조는 그대로다.
+
 ## 개요
-`scenes/player/anim_set.gd`의 `AnimSet.build()`가 `AnimationNodeBlendTree`를 코드로 조립한다(씬 에디터에서 수동 배선하지 않음). 클립은 출처별 `AnimationLibrary` 2개 — `quaternius`(Quaternius 팩 풀)와 `m2m`(M2M 자체 클립) — 에서 오며, 코드·노드의 애니메이션 참조는 `quaternius/{클립}` 또는 `m2m/{클립}` 형태다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). `AnimationPlayer`는 두 라이브러리를 한 네임스페이스로 합쳐 재생한다.
+`AnimSet.build()`(모놀리식 원본 `scenes/_legacy/player/anim_set.gd`, 현재는
+`addons/motion_lab/core/anim_set.gd`)가 `AnimationNodeBlendTree`를 코드로 조립한다(씬 에디터에서 수동 배선하지 않음). 클립은 출처별 `AnimationLibrary` 2개 — `quaternius`(Quaternius 팩 풀)와 `m2m`(M2M 자체 클립) — 에서 오며, 코드·노드의 애니메이션 참조는 `quaternius/{클립}` 또는 `m2m/{클립}` 형태다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). `AnimationPlayer`는 두 라이브러리를 한 네임스페이스로 합쳐 재생한다.
 
 ## 구조
 
