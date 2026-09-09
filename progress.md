@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-09 12:43 기준_
+_2026-09-09 12:49 기준_
 
-- **[마일스톤 11 — 애드온 재사용 준비](https://github.com/align-seongjun/motion-lab-godot/milestone/11)** — 배포 아님, 본인 프로젝트에 폴더 복사로 재사용하는 게 목표. [#93](https://github.com/align-seongjun/motion-lab-godot/issues/93)·[#94](https://github.com/align-seongjun/motion-lab-godot/issues/94) 완료(`03aea13`)
-- **다음**: [#95](https://github.com/align-seongjun/motion-lab-godot/issues/95) player_basic.tscn 미사용 m2m 라이브러리 제거 → [#96](https://github.com/align-seongjun/motion-lab-godot/issues/96)(마감). 그 후 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) 복귀
-- **브랜치**: `feat/addon-reuse-prep` `godot@03aea13`(In Progress: #93·#94) · `blender main@0395302`
+- **[마일스톤 11 — 애드온 재사용 준비](https://github.com/align-seongjun/motion-lab-godot/milestone/11)** — 배포 아님, 본인 프로젝트에 폴더 복사로 재사용하는 게 목표. [#93](https://github.com/align-seongjun/motion-lab-godot/issues/93)·[#94](https://github.com/align-seongjun/motion-lab-godot/issues/94)·[#95](https://github.com/align-seongjun/motion-lab-godot/issues/95) 완료(`592b8fb`)
+- **다음**: [#96](https://github.com/align-seongjun/motion-lab-godot/issues/96) 빈 프로젝트 반입 검증 + README 설치 절·subtree 승격 조건(마일스톤 11 마감, 반입 검증은 육안). 그 후 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) 복귀
+- **브랜치**: `feat/addon-reuse-prep` `godot@592b8fb`(In Progress: #93·#94·#95) · `blender main@0395302`
 
 ---
 
@@ -161,3 +161,4 @@ _2026-09-09 12:43 기준_
 | 2026-09-09 11:55 | Phase 10 로드맵 수립(능력 11종 복잡도·난이도 + seam 부채 표) + M1 마일스톤·이슈 6건 생성(#75 편입 + #88~#92), 보드 추가 | [계획](plan/phase-10/motion-lab-plan-phase-10.md) · [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) |
 | 2026-09-09 12:28 | 마일스톤 11(애드온 재사용 준비) 신설 + #93 InputMap 액션 계약 구현·검증·커밋 — 반입 시나리오 실측 중 EditorPlugin 초기화 타이밍 버그(기존 바인딩 덮어쓰기)를 잡아 수정 | [#93](https://github.com/align-seongjun/motion-lab-godot/issues/93) `godot d2e31ad` |
 | 2026-09-09 12:43 | #94 CameraRig 마우스 캡처 opt-out — `capture_mouse` 스위치(기본 true=기존 동작) + `set_mouse_captured()`, `_ready`·Esc·클릭 재캡처를 전부 게이트. `test_camera_rig.gd` + windowed로 mode 왕복 확인. run.sh green | [#94](https://github.com/align-seongjun/motion-lab-godot/issues/94) `godot 03aea13` |
+| 2026-09-09 12:49 | #95 player_basic.tscn 에서 미사용 `libraries/m2m` + ext_resource 제거(basic 은 quaternius 4클립만). m2m.glb 파일·provenance 표는 존치. run.sh green, 육안은 후속 | [#95](https://github.com/align-seongjun/motion-lab-godot/issues/95) `godot 592b8fb` |
