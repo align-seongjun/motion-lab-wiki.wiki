@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-09 13:00 기준_
+_2026-09-09 13:20 기준_
 
-- **[마일스톤 11 — 애드온 재사용 준비](https://github.com/align-seongjun/motion-lab-godot/milestone/11)** — 배포 아님, 본인 프로젝트에 폴더 복사로 재사용하는 게 목표. [#93](https://github.com/align-seongjun/motion-lab-godot/issues/93)~[#96](https://github.com/align-seongjun/motion-lab-godot/issues/96) 구현 완료(`a8e9c61`) — #96 반입 검증은 `tests/verify_addon_import.sh` 로 자동화(헤드리스 green)
-- **다음**: 마일스톤 11 PR(`Closes #93~#96`) + 창 있는 Godot 로 반입 육안 확인(빈 프로젝트에 addons/motion_lab/ 복사→걷기+마우스룩). 머지 후 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) 복귀
-- **브랜치**: `feat/addon-reuse-prep` `godot@a8e9c61`(In Progress: #93·#94·#95·#96, 미push) · `blender main@0395302`
+- **[마일스톤 11 — 애드온 재사용 준비](https://github.com/align-seongjun/motion-lab-godot/milestone/11)** — 배포 아님, 본인 프로젝트에 폴더 복사로 재사용하는 게 목표. [#93](https://github.com/align-seongjun/motion-lab-godot/issues/93)~[#96](https://github.com/align-seongjun/motion-lab-godot/issues/96) 구현 완료 + [PR #97](https://github.com/align-seongjun/motion-lab-godot/pull/97) 열림(In Review). 반입 육안 확인 완료(빈 프로젝트 걷기+마우스룩)
+- **다음**: PR #97 사용자 머지 → 로컬 동기화 + 마일스톤 11 닫기. 그 후 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) 복귀
+- **브랜치**: `feat/addon-reuse-prep` `godot@a8e9c61`(origin push 완료, PR #97) · `blender main@0395302`
 
 ---
 
@@ -163,3 +163,4 @@ _2026-09-09 13:00 기준_
 | 2026-09-09 12:43 | #94 CameraRig 마우스 캡처 opt-out — `capture_mouse` 스위치(기본 true=기존 동작) + `set_mouse_captured()`, `_ready`·Esc·클릭 재캡처를 전부 게이트. `test_camera_rig.gd` + windowed로 mode 왕복 확인. run.sh green | [#94](https://github.com/align-seongjun/motion-lab-godot/issues/94) `godot 03aea13` |
 | 2026-09-09 12:49 | #95 player_basic.tscn 에서 미사용 `libraries/m2m` + ext_resource 제거(basic 은 quaternius 4클립만). m2m.glb 파일·provenance 표는 존치. run.sh green, 육안은 후속 | [#95](https://github.com/align-seongjun/motion-lab-godot/issues/95) `godot 592b8fb` |
 | 2026-09-09 13:00 | #96 반입 검증 자동화(`verify_addon_import.sh` + `verify_addon_walk.gd` — 임시 빈 프로젝트에 애드온만 복사→--import 자동 액션 등록 확인→헤드리스 걷기, 16 check green) + README "설치" 절(InputMap 6액션·마우스 캡처 토글)·subtree 승격 조건. 반입 육안 + PR 은 후속 | [#96](https://github.com/align-seongjun/motion-lab-godot/issues/96) `godot a8e9c61` |
+| 2026-09-09 13:20 | 마일스톤 11 PR #97 열림 — #93~#96 `Closes`, 브랜치 origin push. 반입 육안(빈 프로젝트 걷기+마우스룩+capture_mouse opt-out) 확인 완료. 4이슈 자동 In Review | [PR #97](https://github.com/align-seongjun/motion-lab-godot/pull/97) |
