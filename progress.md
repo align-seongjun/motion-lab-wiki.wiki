@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-09 16:29 기준_
+_2026-09-09 16:47 기준_
 
 - **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 인지 완료 — [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 4건(basic 흡수 · facing/camera 독립 · BlendSpace2D · 옆뒤 walk 상한), M1~M4 / task 11-1~11-12. **[Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md)([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10), 열린 이슈 6)은 이 Phase 뒤로 대기**
-- **다음**: [11-1](https://github.com/align-seongjun/motion-lab-blender/issues/5) `build-m2m.py` 에 strafe 3클립 추가 — **blender 레포**, 브랜치 생성부터. **선행 조회는 끝났다**: raw action 이름 `Strafe_left`/`Strafe_right`/`Walk_Backwards`(대소문자 불규칙), 붙여넣을 `CLIPS` 3줄과 in-place·사이클길이 확인 결과가 [이슈 코멘트](https://github.com/align-seongjun/motion-lab-blender/issues/5#issuecomment-5597948028)에 있다 → [11-2](https://github.com/align-seongjun/motion-lab-godot/issues/98) ~ [11-12](https://github.com/align-seongjun/motion-lab-godot/issues/108)
-- **브랜치**: `godot main@bfeaa7e` · `blender main@0395302` — 둘 다 깨끗·동기화됨, Phase 11 코드 미착수(작업 브랜치 없음). `wiki master` 미push 12건
+- **다음**: [11-2](https://github.com/align-seongjun/motion-lab-godot/issues/98) `player_basic.tscn` 에 `libraries/m2m` 재연결([#95] 되돌림, 이번엔 실사용) + 3클립 헤드리스 조회 확인 → [11-3](https://github.com/align-seongjun/motion-lab-godot/issues/99) ~ [11-12](https://github.com/align-seongjun/motion-lab-godot/issues/108). M1 은 11-2 로 끝난다
+- **브랜치**: `godot feat/dual-pov-controller@23dd236` · `blender feat/strafe-clips@71cdeb4` — 둘 다 깨끗, **미push**(모델링 작업이라 PR 낼 때 모아서). `wiki master` 미push 13건
 
 ---
 
@@ -169,3 +169,4 @@ _2026-09-09 16:29 기준_
 | 2026-09-09 15:51 | Phase 11 인지 — 1인칭/3인칭 양용 설계 확정. 조사로 격차 축소 확인(카메라 상대 이동·스트레이프 물리는 이미 있고 `_face()` 한 줄이 turn-to-move) + strafe/후진 클립이 벤더 m2m 풀에 존재. ADR-015 + 계획 문서 + 인덱스 3곳 | [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) · [계획](plan/phase-11/motion-lab-plan-phase-11.md) |
 | 2026-09-09 16:21 | Phase 11 마일스톤 + 이슈 12건 생성(godot #98~#108, blender #5), 보드 12건 추가. blender 레포 첫 마일스톤 | [마일스톤 12](https://github.com/align-seongjun/motion-lab-godot/milestone/12) · [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5) |
 | 2026-09-09 16:29 | 11-1 선행 조회 — 벤더 3클립 raw action 이름 확정(`Strafe_left`/`Strafe_right`/`Walk_Backwards`, 대소문자 불규칙 → 빌드 스크립트 정확매칭 함정) · 전부 in-place(힙 Δ 0, quaternius 대조군 동일) · 사이클 24프레임(기존 40/28/20과 달라 대각 블렌드 케이던스 관찰 필요). 결과를 blender#5·godot#99 코멘트로 | [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5#issuecomment-5597948028) |
+| 2026-09-09 16:47 | 11-1 완료 — `build-m2m.py` `CLIPS` 에 벤더 3클립 추가, 작업 사본 3개 생성·relink, `m2m.glb` 4 → 7 클립(`Strafe_Left`/`Strafe_Right`/`Walk_Backwards`). 스킨 조인트 66본이 `mannequin.glb`·`quaternius.glb` 와 동일하고 신규 3클립도 66본 전부에 채널. `tests/run.sh` 종전 5종 green. 산출물이 애드온으로 직접 나가 godot 레포에도 커밋 | [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5) `blender 71cdeb4` · `godot 23dd236` |
