@@ -3,3 +3,4 @@
 | 영역 | 최신 파일 |
 |------|----------|
 | .blend 저장·익스포트·추적 워크플로우 | [motion-lab-guide-asset-lifecycle](motion-lab-guide-asset-lifecycle) |
+| 1인칭/3인칭 조합 | [motion-lab-guide-dual-pov](motion-lab-guide-dual-pov) |

@@ -27,6 +27,9 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 - FR-ML-030(P0) 12개 스탠스(맨손·검·방패·권총·마법·좀비·운반·횃불·랜턴·정장·웅크리기·수영)
 - FR-ML-031(P0) 스탠스별 이동 속도에 따른 애니메이션 블렌딩
 - FR-ML-032(P1) 웅크리기/수영 오버레이
+- FR-ML-033(P1) 1인칭/3인칭 양용 — 카메라 시점과 몸 정면 정책이 독립 파라미터([ADR-015](motion-lab-adr-015-dual-pov-facing-policy))
+- FR-ML-034(P1) 방향별 이동 속력 상한 = 블렌드 껍질 반경(옆·뒤는 walk, 앞 대각은 3단 gait)
+- FR-ML-035(P1) 1인칭에서 자기 몸 처리 2모드(`HIDE_BODY`/`HIDE_HEAD`)
 
 자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
 

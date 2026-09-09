@@ -1,7 +1,7 @@
 # AnimationTree 블렌드 구조
 
 > **[ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) #76:** 애드온의
-> `AnimSet.build()` 는 basic tier 용으로 **`Loco_unarmed` BlendSpace1D → output** 만
+> `AnimSet.build()` 는 basic tier 용으로 **`Loco_unarmed` BlendSpace2D → output** 만
 > 만든다. 아래에 서술된 12-스탠스 `Stance`(Transition), `ActionA/B/ActionMix/
 > ActionSpeed/Action`(OneShot) 서브트리, `ActionAnim` 컴포넌트는 basic 에서 제거됐고
 > (모놀리식 `scenes/_legacy/player/` + git 이력으로 참조), Stance/Jump/Combat/Emote
@@ -24,7 +24,10 @@ Loco_<stance N> ─┘                                          ↑ (shot 입력
              ActionB ─┘
 ```
 
-- **스탠스별 `Loco_<stance>`**: `AnimationNodeBlendSpace1D` 하나씩, 수평 속력(m/s)을 축으로 Idle→Walk→Jog→Sprint를 블렌딩한다([motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)).
+- **스탠스별 `Loco_<stance>`**: `AnimationNodeBlendSpace2D` 하나씩. 좌표는 **메시 로컬 수평 속도(m/s)** 이고 x = 우측 · y = 전방이라, gait 속력이 곧 전방 축 좌표다([ADR-015](motion-lab-adr-015-dual-pov-facing-policy) 결정 3, [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)). `unarmed` 기준 포인트 11개 — 전방 4(Idle/Walk/Jog/Sprint) · 옆·뒤 3(strafe 좌우 + 후진, walk 페이스) · 앞 대각 4(좌우 × jog/run, **전방 클립을 재사용**한다: CC0 풀에 대각 클립이 없다).
+  - 좌표는 전부 `STANCES` 표의 **gait 속력 × 방향**으로 파생한다 — 크기를 따로 적으면 속력을 튜닝할 때 한쪽만 바뀌어 "옆·뒤는 walk 상한" 이 조용히 깨진다([#83]).
+  - `AnimSet.max_speed_in_dir()` 가 이 포인트들의 볼록 껍질 반경을 돌려주고, `LocomotionState` 가 그걸 속력 상한으로 쓴다. 껍질 밖 좌표는 BlendSpace2D 가 껍질 위로 클램프하므로, 자르지 않으면 이동과 애니메이션이 조용히 어긋난다(FR-ML-034).
+  - `MOVEMENT` facing 에서는 몸이 진행 방향으로 돌아 좌표가 늘 전방 축(x≈0)이다 — 1D 였던 종전 거동이 2D 의 부분집합으로 보존된다. 전방 축은 두 삼각형의 **공유 변**이라 대각 포인트의 가중치가 0이고, 그 제3 정점이 같은 클립(Jog 옆 Jog · Sprint 옆 Sprint)이라 3인칭 포즈는 구조적으로 무변경이다.
 - **`Stance`(Transition)**: 12개 `Loco_*` 노드 중 현재 스탠스를 고른다. `reset=false`로 둬서 전환 시 애니메이션이 0프레임으로 튀지 않는다.
 - **`Action`(OneShot)**: 단발 동작(공격·감정표현·구르기 등)과 유지 동작(앉기·매달리기 등)을 모두 이 하나의 OneShot으로 처리한다. 재생할 애니메이션 이름만 shot 입력의 클립 노드에 갈아끼우고 `ONE_SHOT_REQUEST_FIRE`를 쏜다.
 - **`ActionA` / `ActionB` + `ActionMix`(Transition)**: shot 입력은 클립 노드 하나가 아니라 A/B 두 개를 `ActionMix`(Transition, xfade 0.14s)로 물려 둔다. 시작 동작 → 유지 동작으로 이어질 때(예: `Slide_Start` → `Slide`) 슬롯을 번갈아 쓰며 짧게 크로스페이드해, 클립이 한 프레임에 툭 바뀌며 움찔하는 것과 기본 블렌드(idle/walk)로 자세가 새는 것을 막는다([Phase 5](motion-lab-plan-phase-5) D2 다듬기). 순수 콤보(`_Rec`)만 종전대로 재발사한다.

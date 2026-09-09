@@ -14,3 +14,11 @@
 - `blender/`와 `godot-test/`는 별도 레포이므로 원본 수정과 재익스포트 반영은 각 레포에서 독립적으로 커밋하고, 인과관계를 커밋 메시지에 남긴다. 벤더링 커밋과 저작 커밋은 분리한다.
 
 자세히: [motion-lab-guide-asset-lifecycle](motion-lab-guide-asset-lifecycle)
+
+## 1인칭/3인칭 조합
+- 시점(`camera_mode`)과 몸 정면(`facing_policy`)은 독립 파라미터다. 쓰는 조합은 **TP+`MOVEMENT`(기본) · FP+`CAMERA` · TP+`CAMERA`** 3종이고, FP+`MOVEMENT`는 비권장(몸이 카메라 밑에서 돌아 조준 기준이 어긋난다).
+- `CAMERA` facing 에서만 방향별 속력 상한(블렌드 껍질 반경)이 걸린다 — 옆·뒤는 walk, 앞 대각은 전방과 같은 3단 gait.
+- 1인칭 자기 몸은 `first_person_body`(`HIDE_BODY` 기본 / `HIDE_HEAD`)로 고른다 — 발 존재감과 그림자 온전함을 맞바꾼다.
+- 검증 씬 토글: **I** = 시점 · **O** = facing (검증 씬 전용 액션).
+
+자세히: [motion-lab-guide-dual-pov](motion-lab-guide-dual-pov)
