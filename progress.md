@@ -8,10 +8,10 @@
 
 ## 현재 상태
 
-_2026-09-09 15:51 기준_
+_2026-09-09 16:21 기준_
 
 - **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 인지 완료 — [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 4건(basic 흡수 · facing/camera 독립 · BlendSpace2D · 옆뒤 walk 상한), M1~M4 / task 11-1~11-12. **[Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md)([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10), 열린 이슈 6)은 이 Phase 뒤로 대기**
-- **다음**: Phase 11 마일스톤·이슈 12건 생성(미생성) → M1 11-1 `build-m2m.py` 에 strafe 3클립 추가(blender 레포) → 11-2 `player_basic.tscn` `libraries/m2m` 재연결
+- **다음**: [11-1](https://github.com/align-seongjun/motion-lab-blender/issues/5) `build-m2m.py` 에 strafe 3클립 추가(**blender 레포**, `m2m.glb` 4→7) → [11-2](https://github.com/align-seongjun/motion-lab-godot/issues/98) `libraries/m2m` 재연결 → [11-3](https://github.com/align-seongjun/motion-lab-godot/issues/99)~[11-12](https://github.com/align-seongjun/motion-lab-godot/issues/108)
 - **브랜치**: `godot main@bfeaa7e` · `blender main@0395302` · `wiki master` (Phase 11 문서만 커밋, 코드 미착수)
 
 ---
@@ -32,7 +32,7 @@ _2026-09-09 15:51 기준_
 | [x] 2026-09-04 | [x] godot@c2be5bf · wiki 2026-09-04 | [ ] | 8 — 훈련장 씬 분리 (동작 패밀리별) | [계획](motion-lab-plan-phase-8) | [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) · 8-1~8-12 완료 · Dormant([ADR-011]·[ADR-013]) — 대상 씬 제거, 육안 패스 폐기 |
 | [x] 2026-09-08 | [x] `godot main@39cd69f` 2026-09-08 | [x] 2026-09-08 | 9 — opt-in 능력 모듈 분해 + `motion_lab` 애드온 | [계획](plan/phase-9/motion-lab-plan-phase-9.md) | [ADR-010](motion-lab-adr-010-opt-in-capability-modules)+[011](motion-lab-adr-011-basic-tier-ship-legacy-archive)+[012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) · Stage A(#62)+L(#71) 머지 · B–G 폐기→on-demand · step-up 제거(#74)+중립 레이어 축소(#77, ms #8) · 육안 패스 완료 |
 | [x] 2026-09-09 | [ ] | [ ] | 10 — basic 이후 능력 모듈 로드맵 (수직 이동부터) | [계획](plan/phase-10/motion-lab-plan-phase-10.md) | seam 부채 기준 난이도 정리 · M1 [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 열린 채 **Phase 11 뒤로 대기**(#75·#88~#92) |
-| [x] 2026-09-09 | [ ] | [ ] | 11 — 1인칭/3인칭 양용 컨트롤러 | [계획](plan/phase-11/motion-lab-plan-phase-11.md) | [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md)([ADR-012] 부분 개정) · M1 클립 파이프라인 → M2 2D 블렌드 → M3 facing → M4 카메라 모드 |
+| [x] 2026-09-09 | [ ] | [ ] | 11 — 1인칭/3인칭 양용 컨트롤러 | [계획](plan/phase-11/motion-lab-plan-phase-11.md) | [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md)([ADR-012] 부분 개정) · [마일스톤 12](https://github.com/align-seongjun/motion-lab-godot/milestone/12) 이슈 12건(11-1 은 [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5)) · M1 클립 → M2 2D 블렌드 → M3 facing → M4 카메라 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -167,3 +167,4 @@ _2026-09-09 15:51 기준_
 | 2026-09-09 13:20 | 마일스톤 11 PR #97 열림 — #93~#96 `Closes`, 브랜치 origin push. 반입 육안(빈 프로젝트 걷기+마우스룩+capture_mouse opt-out) 확인 완료. 4이슈 자동 In Review | [PR #97](https://github.com/align-seongjun/motion-lab-godot/pull/97) |
 | 2026-09-09 13:23 | 마일스톤 11 완료 — PR #97 머지(`bfeaa7e`), #93~#96 종료, 로컬 동기화 + 브랜치 로컬 삭제, 마일스톤 11 닫힘 | [PR #97](https://github.com/align-seongjun/motion-lab-godot/pull/97) `godot bfeaa7e` |
 | 2026-09-09 15:51 | Phase 11 인지 — 1인칭/3인칭 양용 설계 확정. 조사로 격차 축소 확인(카메라 상대 이동·스트레이프 물리는 이미 있고 `_face()` 한 줄이 turn-to-move) + strafe/후진 클립이 벤더 m2m 풀에 존재. ADR-015 + 계획 문서 + 인덱스 3곳 | [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) · [계획](plan/phase-11/motion-lab-plan-phase-11.md) |
+| 2026-09-09 16:21 | Phase 11 마일스톤 + 이슈 12건 생성(godot #98~#108, blender #5), 보드 12건 추가. blender 레포 첫 마일스톤 | [마일스톤 12](https://github.com/align-seongjun/motion-lab-godot/milestone/12) · [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5) |
