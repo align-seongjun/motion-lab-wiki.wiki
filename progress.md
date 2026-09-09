@@ -8,11 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-09 21:43 기준_
+_2026-09-09 21:48 기준_
 
 - **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 인지 완료 — [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 4건(basic 흡수 · facing/camera 독립 · BlendSpace2D · 옆뒤 walk 상한), M1~M4 / task 11-1~11-12. **[Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md)([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10), 열린 이슈 6)은 이 Phase 뒤로 대기** — 착수 전 [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md)(에셋 tier 번들 재편, 이슈 미생성)이 선행
-- **M2 완료**(11-3·11-4·11-5) — `Loco_unarmed` 이 BlendSpace2D(포인트 7개, x = 우측 / y = 전방)이고 `LocomotionState` 가 메시 로컬 수평 속도를 `Vector2` 로 실어 준다. 헤드리스 게이트가 사분면 매핑(메시 yaw 고정 + `_blend_target()` 직접 호출, yaw 2종)과 **`MOVEMENT` facing 은 4방향·대각 전부 x≈0** 을 못 박는다 — 좌우 부호를 뒤집어 보면 사분면 4건만 실패하고 MOVEMENT 5건은 통과(3인칭에선 안 보이는 자리, [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 3). 4.7 의 주기 동기화(`CYCLIC_MUTABLE`)는 idle 까지 시간 스케일해 3인칭 전이가 바뀌므로 11-12 육안 지렛대로 보류 — [근거](https://github.com/align-seongjun/motion-lab-godot/issues/99#issuecomment-5601702121). **다음**: M3 [11-6](https://github.com/align-seongjun/motion-lab-godot/issues/102) `player_host` 에 `enum FacingPolicy { MOVEMENT, CAMERA }` + `_face()` 정책 분기
-- **브랜치**: `godot feat/dual-pov-controller@3758570` · `blender feat/strafe-clips@71cdeb4` — 둘 다 깨끗, **미push**(모델링 작업이라 PR 낼 때 모아서). `wiki master` 미push 15건
+- **M2 완료**(11-3·11-4·11-5) — `Loco_unarmed` 이 BlendSpace2D(포인트 7개, x = 우측 / y = 전방)이고 `LocomotionState` 가 메시 로컬 수평 속도를 `Vector2` 로 실어 준다. 헤드리스 게이트가 사분면 매핑(메시 yaw 고정 + `_blend_target()` 직접 호출, yaw 2종)과 **`MOVEMENT` facing 은 4방향·대각 전부 x≈0** 을 못 박는다 — 좌우 부호를 뒤집어 보면 사분면 4건만 실패하고 MOVEMENT 5건은 통과(3인칭에선 안 보이는 자리, [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 3). 4.7 의 주기 동기화(`CYCLIC_MUTABLE`)는 idle 까지 시간 스케일해 3인칭 전이가 바뀌므로 11-12 육안 지렛대로 보류 — [근거](https://github.com/align-seongjun/motion-lab-godot/issues/99#issuecomment-5601702121).
+- **M3 진행** — 11-6 완료: `player_host` 가 `FacingPolicy { MOVEMENT, CAMERA }` 를 갖고 `_move()` 의 facing 이 분기한다. `CAMERA` 는 정지 중에도 카메라 yaw 를 따라가고(조준 기준이 낡지 않도록 `moving` 바깥), `_camera_yaw()` 가 리그 -Z ↔ 마네킹 +Z 반 바퀴 보정을 갖는다. 기본값이 `MOVEMENT` 라 게이트 무변경. **다음**: [11-7](https://github.com/align-seongjun/motion-lab-godot/issues/103) `LocomotionModule` 에 `facing_policy` export + `CAMERA` facing 에서 카메라 정면 원뿔 밖이면 walk 상한([ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 4)
+- **브랜치**: `godot feat/dual-pov-controller@71c5afa` · `blender feat/strafe-clips@71cdeb4` — 둘 다 깨끗, **미push**(모델링 작업이라 PR 낼 때 모아서). `wiki master` 미push 20건
 
 ---
 
@@ -175,3 +176,4 @@ _2026-09-09 21:43 기준_
 | 2026-09-09 21:18 | 11-3 완료 — `AnimSet` 이동 블렌드 `BlendSpace1D` → `BlendSpace2D`(x = 우측 / y = 전방), `STANCES.strafe` 3방향 추가·`blend_points()` 로 두 표기를 한 축계로 합침, `min/max_space` 를 포인트에서 성분별 산출. `sync` 는 4.7 에서 `sync_mode` 의 레거시 별칭이라 `INDEPENDENT` 명시. 헤드리스로 포인트 7개·`Vector2` 노출·포인트별 포즈 분리 확인 | [#99](https://github.com/align-seongjun/motion-lab-godot/issues/99) `godot 70f4003` |
 | 2026-09-09 21:35 | 11-4 완료 — `LocomotionState._blend_pos` float → `Vector2`, 목표 좌표는 메시 로컬 수평 속도(`_blend_target()`), 축별 `move_toward`. **좌우 부호 정정**: 마네킹 정면이 +Z 라 캐릭터 오른쪽은 로컬 -X(`hand_l`/`foot_l` 이 +X 인 것으로 실측) → `(-local.x, local.z)`. 이슈 본문의 `(local.x, local.z)` 를 그대로 뒀으면 스트레이프 좌우가 뒤바뀌고 3인칭 게이트로는 못 잡힘. 테스트 3곳의 float 읽기도 Vector2 로(타입 불일치 시 단언 실패가 아니라 게이트가 멈춘다) | [#100](https://github.com/align-seongjun/motion-lab-godot/issues/100) `godot 9ab1fc4` |
 | 2026-09-09 21:43 | 11-5 2D 블렌드 사분면 + `MOVEMENT` facing x≈0 회귀 고정 | [#101](https://github.com/align-seongjun/motion-lab-godot/issues/101) · godot@3758570 |
+| 2026-09-09 21:48 | 11-6 완료 — `player_host` 에 facing policy(`MOVEMENT`/`CAMERA`) + `set_facing_policy()`. `_face()` 는 방향 벡터 표면 그대로 두고 yaw 목표를 받는 `_face_yaw()` 위에 얹음 | [#102](https://github.com/align-seongjun/motion-lab-godot/issues/102) · godot@71c5afa |
