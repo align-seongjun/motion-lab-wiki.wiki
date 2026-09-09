@@ -18,3 +18,4 @@
 | 012 | [basic tier = 휠체어 모델 — step-up을 basic에서 제거](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) | Accepted | 2026-09-08 |
 | 013 | [`_legacy/` 아카이브 은퇴 — git 이력을 포팅 참조원으로](motion-lab-adr-013-retire-legacy-archive) | Accepted | 2026-09-08 |
 | 014 | [FSM 전이는 프레임당 1회 — 전이 프레임엔 `enter()` 까지만](motion-lab-adr-014-one-transition-per-frame) | Accepted | 2026-09-08 |
+| 015 | [1인칭/3인칭 양용 — facing policy + 2D 이동 블렌드](motion-lab-adr-015-dual-pov-facing-policy) | Accepted ([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)의 "3인칭 카메라·진행방향 회전" 항목 개정) | 2026-09-09 |
