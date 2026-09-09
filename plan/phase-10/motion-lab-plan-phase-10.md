@@ -1,0 +1,116 @@
+# Phase 10 — basic 이후 능력 모듈 로드맵 (수직 이동부터)
+
+> 최초 작성일: 2026-09-09
+> 근거: [ADR-010](motion-lab-adr-010-opt-in-capability-modules) (모듈 시스템) ·
+> [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive) (on-demand 포팅) ·
+> [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) (휠체어 모델 = 무엇이 모듈인가)
+
+## 목표
+
+basic tier("휠체어 모델")가 Phase 9로 닫혔다. 이 문서는 **그 위에 무엇을 어떤 순서로
+얹을지**를 복잡도·구현 난이도 기준으로 정리하고, 착수 단위(마일스톤)로 나눈다.
+
+ADR-011이 능력 8종을 "다운스트림 수요 확정 시 on-demand 포팅"으로 재정의했으므로 이
+로드맵은 **고정된 실행 순서가 아니라 우선순위 판단의 근거**다. 수요가 특정 능력을 먼저
+부르면 그 능력을 앞당기되, 아래 "seam 부채" 표가 그때의 실제 비용을 알려준다.
+
+## 난이도를 결정하는 변수 — seam 부채
+
+[ADR-012] [#76](https://github.com/align-seongjun/motion-lab-godot/issues/76)이 중립 레이어를
+basic 실사용분까지 축소하면서, 모놀리식이 갖고 있던 공용 seam이 대부분 트리에서 빠졌다.
+따라서 능력 하나의 비용은 다음 합이다:
+
+```
+비용 = 그 능력 자체 + 그 능력이 처음으로 되살려야 하는 공용 seam
+```
+
+**seam은 최초 부담자가 전액 낸다.** 그 뒤 같은 seam을 쓰는 모듈은 거의 공짜다 — 순서를
+정할 때 이게 가장 큰 변수이며, "코드 줄 수"는 오해를 부른다(점프는 레거시 82줄이지만
+seam 2개를 함께 갚아야 한다).
+
+| seam | 현재 | 최초 부담자 | 비고 |
+|------|------|-------------|------|
+| `ActionAnim` + `AnimationTree` Action/OneShot 서브트리 | #76으로 제거 | **점프** | `jump-start/air/land`은 BlendSpace 밖 단발 클립 |
+| `LeaveGroundRouter` + `bb.airborne`/`air_time`/`jump_lock` | #76으로 제거 | **점프** | 파쿠르·수영이 뒤에 같은 라우터에 건다 |
+| `PlayerInputRouter` (자유 입력 사다리) | #76으로 제거 | 크라우치/스탠스/감정표현 중 첫 모듈 | 프레임당 "한 동작" early-return 규약 |
+| `AnimSet.STANCES` 데이터 주도화 | `const` 고정 | **스탠스** | `const`라 모듈이 stance를 못 넣는다 |
+| 물 감지 `bb.in_water` | 레거시에선 `ZoneInteractor` 소유 | **수영** | 마이크로 water sensor 분리 선행([ADR-010] 트레이드오프에 별건으로 명시) |
+| `ZoneManifest` + 세트장 | [ADR-013](motion-lab-adr-013-retire-legacy-archive)로 트리에서 제거 | **구역 상호작용** | 레벨 재건이 동반된다 |
+
+## 능력별 복잡도·난이도
+
+포팅 원본은 전부 git 이력 앵커 `godot 39cd69f`에 있다([ADR-013]) —
+`git show 39cd69f:<경로>`. 클립은 82개 `quaternius` + 4개 `m2m` 보유분 기준.
+
+| 능력 | 개념 복잡도 | 구현 난이도 | 되살릴 seam | 클립 | 포팅 원본 |
+|------|-------------|-------------|-------------|------|-----------|
+| 지형 오르기(step-up / climb-latch) | 중 | 중 — seam 0, **설계 미정이 리스크** | 없음 | `climbup-1m` | 폐기된 `_try_step_up`(반면교사) |
+| 점프 | 낮 | 높 — seam 2개 상환 | ActionAnim+트리, leave-ground, bb 3필드 | `jump-start`/`jump-air`/`jump-land` | `states/airborne_state.gd` 82줄 |
+| 가속·모멘텀(enhanced movement) | 낮 | 낮 — 신규, seam 0 | 없음 | 기존 BlendSpace | 없음(신규) |
+| 크라우치 | 낮 | 낮~중 | 입력 라우터 | `crouch-idle`/`crouch-walk` | `_free_input` 일부 |
+| 슬라이드 | 중 | 중 | 입력 라우터, Action | `slide-start`/`slide`/`slide-exit` | `states/slide_state.gd` 61줄 |
+| 수영 | 중 | 중~높 | 물 감지 마이크로 모듈, 부력 | `swim-fwd`/`swim-idle` | 부력 분기(locomotion/airborne) |
+| 파쿠르(mantle/vault/hang) | 높 | 높 — 부채꼴 레이, 점프키 우선권 | leave-ground(점프 뒤) | `climbup-1m`, `ledge-hang`(m2m) | `ledge_sensor.gd` 121 + `climb_state` 80 + `hang_state` 58 |
+| 스탠스 전환 | 중 | 중~높 | `STANCES` 데이터화, Transition 노드, 입력 | 12스탠스 클립군 | `_set_stance` + 원본 `AnimSet` |
+| 감정표현 | 낮 | 낮 (Action seam 이후) | Action, 입력 | `dance-simple`/`yes`/`idle-talking` | `_emote_input` |
+| 전투 | 높 | 높 — 히트박스·더미 필요 | Action, 입력 | `sword-*`/`punch-jab`/`shield-*`/`spell-*` | `combat.gd` 165 + `combo_state` 101 |
+| 구역 상호작용 | 높 | **최고** — 세트장 재건 동반 | `ZoneManifest`, 세트장 | `interact`/`chest-open`/`consume`/`sitting-*`/`farm-*` | `zone_interactor` 238 + `interaction_state` 140 + `stage` 200 + `zone_manifest` 167 |
+
+## 착수 단계 (마일스톤)
+
+y축(수직 이동)이 다음 과제다. **단 y축 안에서도 둘로 갈린다** — 지형 오르기는 seam 부채가
+0이고 점프는 2개다. 싼 쪽으로 수직 이동 설계를 먼저 확정한 뒤 점프에서 seam을 갚으면
+M3 이후가 전부 싸진다.
+
+### M1 — 수직 이동 I: 지형 오르기
+
+계단·연석·턱을 넘는다. [ADR-012]가 명시적으로 남긴 숙제이며 [#75]가 그 설계 이슈다.
+seam을 하나도 건드리지 않아 basic 위에 순수 가산이고, 육안 검증이 즉시 가능하다.
+
+- 설계 결정(ADR): climb-latch를 코어에 되돌릴지 `StepUpModule`로 뗄지 — [#75]
+- 검증 지형: `training_basic.tscn`에 단차 계단·연석·넘을 수 없는 벽 추가
+- 모듈 스켈레톤: 노드를 빼면 basic 그대로(에러 0)임을 격리 테스트로 고정
+- 오르기 구현: 결정된 방식대로. **ADR-012가 폐기한 "한 프레임 순간이동"을 재현하지 않는다**
+- 헤드리스 테스트: 낮은 단차 오름 / 높은 턱 막힘 / y 튐 임계
+- 육안 확인 + 문서 마감
+
+### M2 — 수직 이동 II: 점프
+
+`ActionAnim` + Action/OneShot 서브트리와 leave-ground 라우터를 **여기서 상환**한다.
+그래서 M1보다 비싸지만, 파쿠르·수영이 뒤에 같은 seam을 공짜로 쓴다.
+
+- Action 재생 seam 복원(`ActionAnim` + `AnimationTree` 서브트리)
+- leave-ground seam 복원 + `bb.airborne`/`air_time`/`jump_lock`
+- `JumpModule` + `Airborne` 상태 포팅 — 레거시의 `_free_input`/`ctx.zone`/`_in_water`/
+  `_ninja_air` 결합은 **떼어내고** 옮긴다(그 모듈들이 아직 없다)
+- 코요테 타임·점프 락아웃, [ADR-014](motion-lab-adr-014-one-transition-per-frame)(프레임당 전이 1회) 준수
+- 착지 클립·헤드리스 테스트·육안
+
+### M3 — 지상 이동 확장
+
+입력 라우터를 상환하고, basic이 의도적으로 지지 않은 것들을 얹는다.
+
+- enhanced movement(가속·모멘텀) — [ADR-012]가 basic에서 빼며 명시적으로 위임한 몫
+- `PlayerInputRouter` 복원 + 크라우치
+- 슬라이드
+
+### M4 이후 — 수요 확정 시
+
+파쿠르 → 스탠스 → 수영 → 감정표현 → 전투 → 구역 상호작용. 위 표의 seam·클립·포팅 원본을
+근거로 그 시점에 마일스톤을 연다. 구역 상호작용은 세트장 재건이 동반되므로 단독 능력이
+아니라 별도 Phase로 본다.
+
+## 함께 정리되는 별건
+
+이미 식별돼 있고 이 로드맵의 특정 단계가 트리거인 것들:
+
+- `AnimSet.STANCES` 데이터 주도화 — **스탠스 착수 직전**(두 번째 stance가 생길 때)
+- 애드온 InputMap 액션 선언 — 애드온을 외부 프로젝트로 낼 때
+- 에셋 범위 ADR — basic이 82클립 중 4개만 쓴다. 능력이 늘수록 이 비율이 바뀌므로 M3 이후 재검토
+- Dormant 아키텍처 문서 6종의 `_legacy/` 경로 repoint([ADR-013] 결정 3)
+
+## 범위 밖
+
+- 게임 장르·플랫폼 확정(Phase 4) — 이 로드맵은 장르와 무관한 기반 정비다
+- `AnimationTree` 단일 OneShot 구조([ADR-001](motion-lab-adr-001-single-oneshot-action-node)) 변경
+- 클립 자체의 품질 보정(루프 이음매 등) — 측정 레이어가 [ADR-013]으로 사라져 필요 시 새로 세운다

@@ -35,3 +35,6 @@ Phase 0~2는 이 위키가 생기기 전에 이미 완료된 상태에서 소급
 
 ## Phase 9 — 플레이어 컨트롤러 opt-in 능력 모듈화 + `motion_lab` 애드온 추출
 Phase 7의 이동모드 FSM 7상태 + 컴포넌트 5개를 `Player/Modules` 자식 노드 단위로 켜고 끄는 능력 모듈로 재구성하고, `res://addons/motion_lab/` 애드온으로 추출([ADR-010](motion-lab-adr-010-opt-in-capability-modules), ADR-008 대체). `basic` = 이동+카메라+회전+step-up. **Stage A 머지 후 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 방향 전환** — strangler Stage B–G(Jump/Parkour/Interaction/Combat/Stance/Swim/Emote 8모듈)·`player_full.tscn`·상속 씬 스왑 폐기, 모놀리식 `scenes/player/` + Phase 6/8 검증 레이어를 `scenes/_legacy/`로 아카이브, basic 전용 `training_basic.tscn`으로 검증. B–G는 다운스트림 수요 확정 시 `_legacy/` 소스에서 on-demand 포팅. Phase 4보다 먼저. [motion-lab-plan-phase-9](motion-lab-plan-phase-9)
+
+## Phase 10 — basic 이후 능력 모듈 로드맵 (수직 이동부터)
+basic tier 위에 얹을 능력 11종을 복잡도·구현 난이도로 정리하고 착수 단계를 나눈다. 난이도의 지배 변수는 능력 자체가 아니라 **seam 부채** — ADR-012 #76이 제거한 공용 seam(ActionAnim·leave-ground·입력 라우터 등)을 그 seam을 처음 필요로 하는 모듈이 전액 부담한다. M1 수직 이동 I(지형 오르기, seam 0) → M2 수직 이동 II(점프, seam 2개 상환) → M3 지상 이동 확장(입력 seam) → M4 이후 수요 확정 시. [motion-lab-plan-phase-10](motion-lab-plan-phase-10)
