@@ -40,6 +40,7 @@ _2026-09-09 11:55 기준_
 | [x] 2026-09-03 | [x] godot@798f61b · wiki 2026-09-04 | [x] 2026-09-04 | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) · 7-1~7-14 완료 |
 | [x] 2026-09-04 | [x] godot@c2be5bf · wiki 2026-09-04 | [ ] | 8 — 훈련장 씬 분리 (동작 패밀리별) | [계획](motion-lab-plan-phase-8) | [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) · 8-1~8-12 완료 · Dormant([ADR-011]·[ADR-013]) — 대상 씬 제거, 육안 패스 폐기 |
 | [x] 2026-09-08 | [x] `godot main@39cd69f` 2026-09-08 | [x] 2026-09-08 | 9 — opt-in 능력 모듈 분해 + `motion_lab` 애드온 | [계획](plan/phase-9/motion-lab-plan-phase-9.md) | [ADR-010](motion-lab-adr-010-opt-in-capability-modules)+[011](motion-lab-adr-011-basic-tier-ship-legacy-archive)+[012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) · Stage A(#62)+L(#71) 머지 · B–G 폐기→on-demand · step-up 제거(#74)+중립 레이어 축소(#77, ms #8) · 육안 패스 완료 |
+| [x] 2026-09-09 | [ ] | [ ] | 10 — basic 이후 능력 모듈 로드맵 (수직 이동부터) | [계획](plan/phase-10/motion-lab-plan-phase-10.md) | seam 부채 기준 난이도 정리 · M1 [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 진행 중(#75·#88~#92) |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
