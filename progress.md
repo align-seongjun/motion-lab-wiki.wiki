@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-09 17:12 기준_
+_2026-09-09 17:31 기준_
 
 - **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 인지 완료 — [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md) 결정 4건(basic 흡수 · facing/camera 독립 · BlendSpace2D · 옆뒤 walk 상한), M1~M4 / task 11-1~11-12. **[Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md)([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10), 열린 이슈 6)은 이 Phase 뒤로 대기** — 착수 전 [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md)(에셋 tier 번들 재편, 이슈 미생성)이 선행
-- **다음**: [11-2](https://github.com/align-seongjun/motion-lab-godot/issues/98) `player_basic.tscn` 에 `libraries/m2m` 재연결([#95] 되돌림, 이번엔 실사용) + 3클립 헤드리스 조회 확인 → [11-3](https://github.com/align-seongjun/motion-lab-godot/issues/99) ~ [11-12](https://github.com/align-seongjun/motion-lab-godot/issues/108). M1 은 11-2 로 끝난다
-- **브랜치**: `godot feat/dual-pov-controller@23dd236` · `blender feat/strafe-clips@71cdeb4` — 둘 다 깨끗, **미push**(모델링 작업이라 PR 낼 때 모아서). `wiki master` 미push 13건
+- **M1 완료**(11-1·11-2) — `m2m.glb` 7클립 + `player_basic` 에 `libraries/m2m` 연결, 옆·뒤 클립이 헤드리스에서 조회됨. **다음**: [11-3](https://github.com/align-seongjun/motion-lab-godot/issues/99) `AnimSet` 을 BlendSpace2D 로(블렌드 포인트 7개) — M2 착수. 11-1 선행 조회에서 나온 **사이클 길이 불일치**(신규 3클립 24프레임 vs `Walk` 40 / `Jog` 28 / `Sprint` 20)를 여기서 동기화 옵션으로 다룬다 → [11-4](https://github.com/align-seongjun/motion-lab-godot/issues/100) ~ [11-12](https://github.com/align-seongjun/motion-lab-godot/issues/108)
+- **브랜치**: `godot feat/dual-pov-controller@c098342` · `blender feat/strafe-clips@71cdeb4` — 둘 다 깨끗, **미push**(모델링 작업이라 PR 낼 때 모아서). `wiki master` 미push 14건
 
 ---
 
@@ -171,3 +171,4 @@ _2026-09-09 17:12 기준_
 | 2026-09-09 16:29 | 11-1 선행 조회 — 벤더 3클립 raw action 이름 확정(`Strafe_left`/`Strafe_right`/`Walk_Backwards`, 대소문자 불규칙 → 빌드 스크립트 정확매칭 함정) · 전부 in-place(힙 Δ 0, quaternius 대조군 동일) · 사이클 24프레임(기존 40/28/20과 달라 대각 블렌드 케이던스 관찰 필요). 결과를 blender#5·godot#99 코멘트로 | [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5#issuecomment-5597948028) |
 | 2026-09-09 16:47 | 11-1 완료 — `build-m2m.py` `CLIPS` 에 벤더 3클립 추가, 작업 사본 3개 생성·relink, `m2m.glb` 4 → 7 클립(`Strafe_Left`/`Strafe_Right`/`Walk_Backwards`). 스킨 조인트 66본이 `mannequin.glb`·`quaternius.glb` 와 동일하고 신규 3클립도 66본 전부에 채널. `tests/run.sh` 종전 5종 green. 산출물이 애드온으로 직접 나가 godot 레포에도 커밋 | [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5) `blender 71cdeb4` · `godot 23dd236` |
 | 2026-09-09 17:12 | [ADR-016] — 애드온 에셋을 tier별 번들 1개로(`basic.glb`, 키=tier, 참조 `{tier}/{클립}`), 풀 82+7클립은 애드온 밖 `assets/pool/` 참고용. 6.2MB → 약 1MB. 근거: 반입 계약(#96) 이후 basic이 안 쓰는 5MB가 따라감 + tier 늘면 `libraries/` 키 충돌. 세 glb의 deform 66본이 이름·순서까지 동일함을 확인해 병합 전제 성립 → m2m 클립 사전 베이크(`nla.bake(clear_constraints=True)`)로 형식 통일. ADR-004 런타임 패키징 항목 개정(빌드 측 출처 분리는 유효). 구현은 Phase 11 완료 후·Phase 10 착수 전 | [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) |
+| 2026-09-09 17:31 | 11-2 완료 → **M1 마감**. `player_basic.tscn` 에 `m2m.glb` `ext_resource` + `libraries/m2m` 복원(`load_steps` 7→8), #95 가 미사용이라 뗐던 걸 실사용으로 되돌림. 한 번 빠졌던 연결이라 일회성 확인 대신 `test_basic_player` 에 3클립 조회 단언을 고정(`has_animation` 선행 — 없을 때 `get_animation` ERROR 로 게이트가 두 번 우는 것 방지). `run.sh` green | [#98](https://github.com/align-seongjun/motion-lab-godot/issues/98) `godot c098342` |
