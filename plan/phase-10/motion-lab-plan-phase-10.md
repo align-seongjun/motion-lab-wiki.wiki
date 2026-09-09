@@ -106,7 +106,7 @@ seam을 하나도 건드리지 않아 basic 위에 순수 가산이고, 육안 �
 
 - `AnimSet.STANCES` 데이터 주도화 — **스탠스 착수 직전**(두 번째 stance가 생길 때)
 - 애드온 InputMap 액션 선언 — 애드온을 외부 프로젝트로 낼 때
-- 에셋 범위 ADR — basic이 82클립 중 4개만 쓴다. 능력이 늘수록 이 비율이 바뀌므로 M3 이후 재검토
+- 에셋 범위 → [ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)으로 결정됨(tier별 번들 1개, 참조 `{tier}/{클립}`, 풀은 애드온 밖 `assets/pool/`). 트리거를 "M3 이후"에서 **이 Phase 착수 전**으로 앞당긴다 — 모듈이 첫날부터 그 규칙 아래 만들어지도록
 - Dormant 아키텍처 문서 6종의 `_legacy/` 경로 repoint([ADR-013] 결정 3)
 
 ## 범위 밖

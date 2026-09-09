@@ -5,6 +5,11 @@
 > **2026-09-03 개정**: `quaternius` 빌드 소스(vendor 번들 직접)와 "동결" 성격은
 > [ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)로 대체 —
 > `animations/quaternius/` 클립별 `.blend` 82개에서 빌드한다. 나머지 결정은 유효.
+> **2026-09-09 개정**: 애드온이 출처별 라이브러리 2개를 싣고 코드가
+> `quaternius/{클립}`·`m2m/{클립}`으로 참조한다는 **런타임 패키징 하위 결정**은
+> [ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)으로 대체 — 애드온은
+> tier별 번들 1개(`basic.glb` 등)를 싣고 참조는 `{tier}/{클립}`이 된다. 출처 분리
+> 자체는 **빌드 측에서 그대로 유효**하다(소스 디렉토리·재빌드 케이던스·저작 규칙).
 
 ## 배경
 
