@@ -48,6 +48,7 @@ cd godot-test
 ```
 - **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인.
 - **`scenes/training_step_up.tscn`**: `StepUpModule` 검증 씬([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)) — x=-8 연석 0.15→0.3·x=0 계단 0.5×3(파랑, 넘음) / x=8 턱 0.7·x=16 벽 1.2(빨강, 막힘). basic 씬은 불변.
+- **`scenes/training_jump.tscn`**: `JumpModule` 검증 씬([ADR-019](motion-lab-adr-019-jump-module-airborne-state), basic + Jump 만) — x=-8 경사로→덱 1.0→낙하(코요테, 마네킹 노란 오버레이) · x=0 단 0.8(점프로 오름) · x=8 단 1.5(막힘) · x=16 경사로→덱→간격 1.5 m→덱(Shift 달리기 점프). 장애물 위 `Label3D` 라벨 + 공용 HUD(`scenes/hud/training_hud.tscn` — 조작·모듈·시점·상태·범례).
 - **이전 세트장** — `scenes/_legacy/playground.tscn`(통합 순회), `scenes/_legacy/training/hub.tscn`(훈련장 허브 5종), `scenes/_legacy/inspector/clip_inspector.tscn`(클립 육안 검증)은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 아카이브. 능력 모듈 on-demand 포팅 시 참조([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds) · [motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
 
 ## 플레이어 코드 레이아웃
@@ -90,8 +91,10 @@ addons/motion_lab/
     locomotion_module.gd  LocomotionModule — basic tier 유일 능력
     interaction_module.gd InteractionModule — opt-in, E → 단발 클립 + 이동 잠금 (ADR-017)
     step_up_module.gd     StepUpModule — opt-in, 계단·연석 수직 성분만 주입, 상태 없음 (ADR-018)
+    jump_module.gd        JumpModule — opt-in, Space 이륙/걸어나감/착지 훅, Airborne 등록, jump.glb (ADR-019)
   states/
     locomotion_state.gd   basic LocomotionState (class_name 없음)
+    airborne_state.gd     Airborne — 공중 물리(중력·가속 조향·blend), 전이는 JumpModule 몫 (ADR-019)
   scenes/
     player_basic.tscn     Player(player_host) + Modules/LocomotionModule
   assets/

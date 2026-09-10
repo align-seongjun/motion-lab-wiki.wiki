@@ -31,6 +31,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 - FR-ML-034(P1) 방향별 이동 속력 상한 = 블렌드 껍질 반경(옆·뒤는 walk, 앞 대각은 3단 gait)
 - FR-ML-035(P1) 1인칭에서 자기 몸 처리 2모드(`HIDE_BODY`/`HIDE_HEAD`)
 - FR-ML-036(P1) 계단·연석 걸어 넘기 — opt-in `StepUpModule`: 수직만 부드럽게, 수평 Locomotion 불변, 상태 없음, 닿기 전 선행 감지([ADR-018](motion-lab-adr-018-step-up-module-vertical-only))
+- FR-ML-037(P1) 점프·낙하·착지 — opt-in `JumpModule` + `Airborne` 상태: Space 이륙(코요테 0.2 s·락아웃), 걸어나감 낙하(발밑 `fall_probe` 안 바닥이면 낙하 아님), 가속 조향(`air_accel`, 상한 `max(이륙 속력, walk)`), 정지 착지 클립/이동 착지 즉시 복귀([ADR-019](motion-lab-adr-019-jump-module-airborne-state))
 
 자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
 

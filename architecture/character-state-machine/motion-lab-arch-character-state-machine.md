@@ -34,9 +34,10 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   └─ Modules (Node)
        ├─ LocomotionModule     (basic tier — player_basic.tscn 에 유일)
        ├─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
-       └─ StepUpModule         (opt-in, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
+       ├─ StepUpModule         (opt-in, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
+       └─ JumpModule           (opt-in, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
 
-   ParkourModule / JumpModule / SwimModule / StanceModule / CombatModule / EmoteModule
+   ParkourModule / SwimModule / StanceModule / CombatModule / EmoteModule
    는 ADR-011로 on-demand 포팅 대상(현재 미존재).
 ```
 
@@ -57,6 +58,21 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
 연 seam 은 그 필드 하나. 클립 없음(Locomotion 블렌드 그대로). 촘촘한 계단(디딤판 < 선행 거리)은
 레벨 쪽 램프 콜라이더 몫.
 
+**`JumpModule`**([ADR-019](motion-lab-adr-019-jump-module-airborne-state)) — Space(`jump`) 이륙 ·
+걸어나감 낙하 · 착지. `Airborne` 상태(`states/airborne_state.gd`, class_name 없음)를 등록하는데
+이유는 물리가 아니라 **경계** — 공중 동안 `current_name != Locomotion` 이라 Interaction 의 E,
+StepUp 의 latch, 뒤의 자유 입력 모듈이 점프를 몰라도 꺼진다. 이륙(`physics_pre`: Locomotion +
+Space + 접지/코요테 창 → `velocity.y`, 락아웃, `bb.airborne`, `Jump_Start → Jump_air(hold)` 체인,
+전이)·걸어나감/착지(`physics_post`: 신선한 `is_on_floor()`)는 **모듈 훅**이 내고, 상태는 공중
+물리만 — 중력 + 가속 조향(`host._input_wish()` 방향으로 `air_accel`, 상한 `max(이륙 속력, walk)`,
+놓으면 관성) + facing + blend + `move_and_slide`. `bb.airborne` writer 는 이 모듈 하나,
+`bb.move_wish` writer 는 "이동을 소유한 상태"(Locomotion·Airborne)로 넓어졌다. 걸어나감은
+코요테 창(0.2 s)이 지나고 **발밑 `fall_probe`(0.6 m) 안에 바닥이 없을 때만** — 연석·계단
+내려서기는 낙하가 아니다. 라우터는 없다(핸들러 1개 — 파쿠르·수영은 훅 순서로 앞에 서고, 안
+풀리면 그때 라우터). Action seam 은 [ADR-017] 최소형을 hold·`next`·ActionA/B 크로스페이드로
+확장(재발사 판정은 `internal_active`). 게임 훅 `jumped`/`landed` + `jump() -> bool`, 관측
+`is_airborne`/`is_coyote`.
+
 - `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
   `physics_pre → machine.physics_process → physics_post` → `reset` 구동한다.
   트리 자식 순서 = 라이프사이클 훅 순서 = 우선순위.
@@ -72,9 +88,12 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   `blend_position` + 걸을 수 있는 경사. **계단·연석·턱은 못 넘는다**(step-up 없음, `#43`
   되돌림). 점프·파쿠르·수영·상호작용·전투·스탠스·감정표현과 함께 수직 이동은 전부
   opt-in 모듈 — 계단·연석은 `StepUpModule`([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)),
-  나머지 수직 이동은 미포팅. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
+  점프·낙하는 `JumpModule`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)), 나머지
+  수직 이동(파쿠르·수영)은 미포팅. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
   `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)) +
-  `scenes/training_step_up.tscn`(step-up 레인, basic 씬 불변).
+  `scenes/training_step_up.tscn`(step-up 레인) + `scenes/training_jump.tscn`(점프 레인) — 모듈
+  검증 씬은 basic + 그 모듈만([가이드라인](motion-lab-guide-module-scenes)), 공용 HUD
+  `scenes/hud/training_hud.tscn`.
 
 배포(ADR-011): Stage A가 basic tier를 애드온으로 세운 뒤, 모놀리식 `scenes/player/` +
 Phase 6/8 검증 레이어는 `scenes/_legacy/`로 통째 아카이브했다. `test_playground.gd`

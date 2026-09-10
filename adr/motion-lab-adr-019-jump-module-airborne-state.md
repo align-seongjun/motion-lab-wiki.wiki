@@ -1,9 +1,15 @@
 # ADR-019: 점프는 `JumpModule` + `Airborne` 상태 — 상태는 지상 전용 동작의 경계, leave-ground seam 은 `bb.airborne` 하나, 공중 조향은 가속만
 
 > 최초 작성일: 2026-09-11
-> 상태: Proposed ([Phase 10 M2](motion-lab-plan-phase-10), godot
+> 상태: Accepted — 구현 완료 2026-09-11 ([Phase 10 M2](motion-lab-plan-phase-10), godot
 > [#125](https://github.com/align-seongjun/motion-lab-godot/issues/125)·[#126](https://github.com/align-seongjun/motion-lab-godot/issues/126)~[#132](https://github.com/align-seongjun/motion-lab-godot/issues/132),
-> blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12))
+> blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12)). 육안 통과(#132 피드백 7건 반영 —
+> 아래 "구현 중 개정"). 낙하 팔 벌림 포즈는 클립 스타일이라 **보류**(blender [#13](https://github.com/align-seongjun/motion-lab-blender/issues/13)).
+> **구현 중 개정(2026-09-11, #132 육안)**: (a) 결정 3 걸어나감 조건에 발밑 `fall_probe`(0.6 m) 추가 +
+> 상승 중 창 미계수 — 연석·계단 내려서기가 낙하 상태로 새지 않게. (b) `ActionAnim.play()` 의
+> 크로스페이드/재발사 판단을 `internal_active` 로 — 페이드아웃 중 재점프가 클립 없이 지나가던
+> 것. (c) 검증 씬은 basic + JumpModule 만(모듈 검증 씬 원칙 — 개발 가이드라인), 덱 진입은 경사로.
+> (d) `is_coyote` 관측 표면 + 검증 씬 코요테 오버레이, 공용 HUD.
 > 개정 대상: [Phase 10 계획](motion-lab-plan-phase-10) M2 절과 seam 표 leave-ground 행
 > (`LeaveGroundRouter` + `bb.airborne/air_time/jump_lock` → `bb.airborne` 하나 + `Airborne` 상태),
 > [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) 결정 3 의 `ActionAnim` 최소형
@@ -86,7 +92,7 @@ enhanced movement 몫([ADR-012] 가 basic 에서 빼며 위임)이라 지금 즉
 |----|----------------|--------------|
 | `physics_pre` | `jump` just_pressed + (접지 or 코요테 창 `_air_time <= coyote_time`) → `velocity.y = jump_velocity`, `_jump_lock = JUMP_LOCKOUT`, `bb.airborne = true`, `Jump_Start → Jump_air(hold)` 체인 재생, `transition_to(&"Airborne")` | (없음) |
 | 상태 `physics_process` | Locomotion 평소대로. **이륙 프레임은 이미 Airborne 이 돈다**(pre 에서 전이 — [ADR-014]) — 아직 `is_on_floor()` 참이라 중력 없이, 직전 프레임의 x/z 그대로 `move_and_slide` 가 상향 속도를 싣는다 | 중력 + 가속 조향(결정 4, `bb.move_wish` 갱신 + facing) + `blend_position` + `move_and_slide`. 점프 키 안 읽음 |
-| `physics_post` | `_air_time` 갱신(접지면 0, 아니면 `+= delta`). `not on_floor and _air_time > coyote_time` → **걸어나감**: `bb.airborne = true`, `Jump_air` hold, `transition_to(&"Airborne")` | `_jump_lock -= delta`. `is_on_floor() and _jump_lock <= 0` → **착지**: 정지 중이면 `Jump_Land` 단발 / 이동 중이면 `stop()`(착지 클립이 이동 위에 얹혀 미끄러지는 것 방지 — 레거시 #44), `bb.airborne = false`, `transition_to(&"Locomotion")` |
+| `physics_post` | `_air_time` 갱신(접지 **또는 상승 중**(`velocity.y > 0`, StepUp latch)이면 0, 아니면 `+= delta`). `not on_floor and _air_time > coyote_time` **and 발밑 `fall_probe` 안에 바닥 없음**(`test_move` 아래로) → **걸어나감**: `bb.airborne = true`, `Jump_air` hold, `transition_to(&"Airborne")`. 바닥이 있으면 Locomotion 이 그냥 내려선다(연석·계단 — 낙차 ≈ `fall_probe + 0.2` 이하는 낙하 상태 없음) | `_jump_lock -= delta`. `is_on_floor() and _jump_lock <= 0` → **착지**: 정지 중이면 `Jump_Land` 단발 / 이동 중이면 `stop()`(착지 클립이 이동 위에 얹혀 미끄러지는 것 방지 — 레거시 #44), `bb.airborne = false`, `transition_to(&"Locomotion")` |
 
 모듈 훅에서 전이하면 그 프레임 상태 `physics_process` 는 이미(post) 또는 곧(pre) 정확히
 1회 돈다 — [ADR-014](motion-lab-adr-014-one-transition-per-frame) 그대로. 이륙을 `pre` 에
@@ -101,7 +107,11 @@ Locomotion 이 아니라 Airborne 이다, Interaction 의 E 와 같은 꼴), 착
 
 - **코요테 타임** 0.2 s(레거시 `COYOTE_TIME`): 턱에서 막 벗어난 뒤에도 점프를 받는다(#41).
   같은 값이 "이보다 짧은 체공은 낙하가 아니다" 의 임계 — 경사에서 한 프레임 뜨는 경우가
-  `Airborne` 으로 새지 않는다.
+  `Airborne` 으로 새지 않는다. `is_coyote`(관측 표면)가 이 창을 밖에 알린다 — 검증 씬이
+  마네킹에 노란 오버레이를 씌우는 데 쓴다.
+- **낙하 프로브** `fall_probe` 0.6 m(#132 육안 개정): 시간 임계만으로는 0.3 m 연석을 내려설 때
+  (체공 0.25 s > 0.2 s) `Jump_air` 가 스치듯 재생됐다. 창이 지나도 발밑에 바닥이 가까우면
+  낙하가 아니다 — StepUp 이 올리는 동안(`velocity.y > 0`)도 창을 세지 않는다.
 - **점프 락아웃** 0.12 s(레거시 `JUMP_LOCKOUT`): 이륙 프레임엔 `move_and_slide` 전이라
   `is_on_floor()` 가 아직 참이고, 첫 상승 프레임도 floor snap 여유 안에 있을 수 있다 — 이
   동안 착지를 보지 않는다.
@@ -162,6 +172,9 @@ ActionB 두 슬롯 + `ActionMix`(Transition, xfade 0.14) 크로스페이드로 �
   세지 않는다(코드가 `stop()`/다음 `play` 로 끝냄). `next = {anim, hold}` 면 `CHAIN_LEAD`
   (0.16 s) 만큼 일찍 끊고 반대 슬롯으로 크로스페이드. 유지 자세가 한쪽에라도 걸린 전환은
   재발사 없이 크로스페이드, 순수 단발은 슬롯 0 재발사(원본 규칙). 관측 표면에 `hold` 추가.
+  "도는 중" 판정은 `active` 가 아니라 **`internal_active`** — 페이드아웃 중에도 `active` 는
+  참이라 그걸로 보면 이동 착지(`stop()`) 직후 재점프가 재발사 없이 슬롯만 바꾸고 클립이 안
+  나온다(#132 연속 점프). 페이드아웃이 시작되면 재발사한다.
 - `kind`/`lock`/`sticky`/`ActionSpeed` 는 **여전히 안 가져온다** — 이동 잠금은 상태
   (`Interaction`)가 하고, sticky 는 앉기 몫, `kind` 는 원본이 상태 분기용으로 쓰던 것이라
   FSM 이 있는 지금은 필요 없다.
@@ -183,18 +196,28 @@ ActionB 두 슬롯 + `ActionMix`(Transition, xfade 0.14) 크로스페이드로 �
 | `jump_velocity` (`@export`) | 4.6 m/s | 레거시 `player.gd` 그대로. 정점 ≈ v²/2g = 1.08 m — StepUp 상한(0.5) 위, 파쿠르 mantle(1 m 턱) 아래 |
 | `coyote_time` (`@export`) | 0.2 s | 레거시 `COYOTE_TIME` |
 | `air_accel` (`@export`) | 6.0 m/s² | 결정 4 — 90° 꺾기는 되고 반전은 안 되는 정도. 상한은 노브가 아니라 규칙(`max(이륙 속력, walk)`) |
+| `fall_probe` (`@export`) | 0.6 m | 걸어나감을 낙하로 볼 발밑 빈 공간 하한 — 낙차 ≈ 0.8 m 이하는 낙하 상태 없이 지나간다. 0.8 단에서 뛰어내려도 낙하 모션을 원하면 0.4 |
 | `JUMP_LOCKOUT` (const) | 0.12 s | 레거시. 조정할 이유가 생기기 전엔 노브로 안 낸다 |
 | `CHAIN_LEAD` (const, `ActionAnim`) | 0.16 s | 원본 — `ActionMix` xfade 0.14 보다 커야 시작 클립이 한 바퀴 돌기 전에 크로스페이드가 끝난다 |
 
-### 8. 검증 지형·테스트 ([#130]·[#131]) — basic 씬과 분리
+### 8. 검증 지형·테스트 ([#130]·[#131]) — basic 씬과 분리, 모듈은 basic + Jump 만
 
-[ADR-018] 결정 6 과 같은 방식. `scenes/training_jump.tscn` 4레인 — 낙하 턱 1.0(코요테),
-오르는 단 0.8(점프로만 — StepUp 상한 초과), 못 오르는 단 1.5(파쿠르 몫), 간격 1.5 m(조향으로
-착지 지점을 고치는 레인). `test_training_jump.gd` 가 레인 기하 계약 + 모듈 없는 baseline(basic 은
-0.8 단을 못 오르고 턱에서 그냥 떨어지되 `Locomotion` 유지)을 걸고, `test_jump.gd` 가 격리
-(모듈 없으면 상태·라이브러리·`ctx.anim` 없음, Space 무반응) + 골든패스(이륙 → 정점 ≈ 1.08 →
-hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료, 2단 금지, 공중 E·latch 무시, 조향:
-제자리 점프 + W 로 착지점 이동·sprint 점프 속력 유지·입력 없으면 관성)를 건다.
+[ADR-018] 결정 6 과 같은 방식. `scenes/training_jump.tscn` 4레인 — 경사로(9.5°) → 덱 1.0 →
+끝에서 낙하(코요테), 오르는 단 0.8(점프로만 — StepUp 상한 초과), 못 오르는 단 1.5(파쿠르 몫),
+경사로 → 덱 → 간격 1.5 m → 덱(조향으로 착지 지점을 고치는 레인). **`Player/Modules` 는
+`LocomotionModule` + `JumpModule` 뿐**(모듈 검증 씬 원칙 — [개발 가이드라인](motion-lab-guide-module-scenes),
+#132 사용자 결정) — 그래서 덱 진입이 계단(StepUp 몫)이 아니라 basic 이 오르는 경사로다. 모듈
+조합은 별도 복합 검증 씬(godot #133 백로그). 장애물마다 `Label3D` 빌보드 라벨이 그 레인의 기대
+동작을 적고, 공용 HUD(`scenes/hud/training_hud.tscn`)가 조작·모듈·시점·상태·범례 행을, 씬
+스크립트가 코요테 창 동안 마네킹 노란 오버레이를 그린다.
+
+`test_training_jump.gd` 가 씬 계약(모듈 = [Locomotion, Jump]·경사로·라벨·HUD) + 레인 기하 +
+모듈 없는 baseline(basic 은 경사로로 덱까지 오르고, 0.8 단을 못 오르고, 턱에서 그냥 떨어지되
+`Locomotion` 유지) + 부착(0.8 오름·1.5 막힘·낙하→Airborne→착지·sprint 점프로 간격 통과)을 걸고,
+`test_jump.gd` 가 격리(모듈 없으면 상태·라이브러리·`ctx.anim` 없음, Space 무반응) + 골든패스
+(이륙 → 정점 ≈ 1.08 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료, 2단 금지, 공중 E·latch
+무시, 연석 0.3 오르내림에 낙하 상태 없음, 이동 착지 직후 재점프 3회 모두 클립 표시, 조향: 제자리
+점프 + D 로 착지점 이동·sprint 점프 속력 유지·입력 없으면 관성·역입력 감속)를 건다.
 
 ## 근거
 
@@ -232,6 +255,12 @@ hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료,
 - **이륙 → 착지 클립 사이 1인칭** — `HIDE_HEAD` 에서 `Jump_Start`/`Jump_Land` 의 상체
   숙임이 시야에 들어올 수 있다([ADR-015] 트레이드오프의 연장). 육안에서 보고, 문제면
   클립 쪽 처리(별건).
+- **낙하 포즈가 팔을 벌린다** — Quaternius `Jump_Start` 후반과 `Jump_air` 의 스타일(렌더로
+  확인). 코드로는 안 풀리고 클립 교체(M2M jump-2/run-jump/land-three-point 구간 분할 —
+  파이프라인 슬라이스 필요)가 답이라 **보류**(blender #13). `Jump_Start`(1.67 s)가 체공
+  (0.94 s)보다 길어 보통 점프에선 `Jump_air` 로 못 넘어가는 것도 같은 이슈에서 본다.
+- **낙차 ≈ 0.8 m 이하는 낙하 상태가 없다** — `fall_probe` 의 대가. 0.8 단에서 뛰어내리면
+  Locomotion 인 채 떨어져 공중 E 가 통한다(basic 이 원래 그렇다). 노브로 조정 가능.
 - **`test_interaction` 의 슬롯 단언이 바뀐다** — `ActionClip` → `ActionA/B/ActionMix`.
   seam 모양 변경이라 단언도 따라간다(동작은 무변경).
 - **라우터를 안 세운 대가는 파쿠르가 진다** — 훅 순서로 안 풀리는 우선순위(예: 같은

@@ -82,9 +82,12 @@ seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육
 
 ### M2 — 수직 이동 II: 점프
 
-> **착수 2026-09-11** — [ADR-019](motion-lab-adr-019-jump-module-airborne-state) Proposed,
+> **완료 2026-09-11** — [ADR-019](motion-lab-adr-019-jump-module-airborne-state) Accepted,
 > godot [마일스톤 15](https://github.com/align-seongjun/motion-lab-godot/milestone/15)
-> (#125 설계·#126~#132), blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12) 번들.
+> (#125 설계·#126~#132), blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12) 번들, FR-ML-037.
+> 육안 피드백 7건 반영(라벨·코요테 표시·낮은 낙차·모듈 검증 씬 원칙·연속 점프·공용 HUD). 보류:
+> 낙하 팔 벌림 포즈 → blender [#13](https://github.com/align-seongjun/motion-lab-blender/issues/13),
+> 복합 검증 씬 → godot [#133](https://github.com/align-seongjun/motion-lab-godot/issues/133).
 
 `ActionAnim` + Action/OneShot 서브트리와 leave-ground seam 을 **여기서 상환**한다.
 그래서 M1보다 비싸지만, 파쿠르·수영이 뒤에 같은 seam을 공짜로 쓴다.

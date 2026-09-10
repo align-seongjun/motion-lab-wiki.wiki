@@ -40,5 +40,10 @@
 - **설명**: `Player/Modules` 밑에 `StepUpModule` 노드를 두면 `max_step_height`(기본 0.5m) 이하의 턱·연석·계단을 걷는 애니메이션 그대로 넘는다. 수직 성분만 `step_time`(0.15s) 에 걸쳐 부드럽게 오르고 수평 이동 로직은 Locomotion 불변, FSM 상태 없음, 한 프레임 순간이동 없음([ADR-018] 결정 2). 닿기 전에 올리기 시작해 riser 앞에서 수평이 멈추지 않는다(#123). 노드를 빼면 basic 그대로(휠체어 모델, 막힘).
 - **수용 기준**: `training_step_up.tscn` 에서 연석 0.15/0.3·계단 0.5×3 은 넘고 턱 0.7·벽 1.2 는 막힌다. 오르는 동안 콜라이더 y 는 프레임당 `rise/step_time·δ` 이하로 단조 상승, 수평 속력은 gait 그대로, 상태는 `Locomotion`. 모듈 없는 basic 은 연석 0.15 에도 막힌다.
 
+### FR-ML-037: 점프·낙하·착지 (opt-in `JumpModule` + `Airborne` 상태)
+- **우선순위**: P1
+- **설명**: `Player/Modules` 밑에 `JumpModule` 노드를 두면 Space(`jump`)로 이륙(`jump_velocity` 4.6 → 정점 ≈ 1.08 m), 발판에서 걸어나가면 낙하, 접지하면 착지한다. 공중은 FSM `Airborne` 상태 — 지상 전용 동작(상호작용 E·step-up latch)이 점프를 몰라도 `Locomotion` 가드 하나로 꺼진다. 코요테 창 0.2 s(막 벗어난 뒤에도 점프 성립, `is_coyote` 관측), 락아웃 0.12 s, 발밑 `fall_probe`(0.6 m) 안에 바닥이 있으면 낙하 상태로 안 간다(연석·계단 내려서기). 공중 조향은 가속만(`air_accel` 6.0, 상한 `max(이륙 시 수평 속력, walk)`, 놓으면 관성). 클립 `Jump_Start → Jump_air(hold) → Jump_Land`(tier 번들 `jump.glb`), 정지 착지만 착지 클립·이동 착지는 곧장 걷기. 게임 훅 `jumped`/`landed` 시그널 + `jump() -> bool`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)).
+- **수용 기준**: `training_jump.tscn`(basic + JumpModule 만)에서 0.8 단은 점프로 오르고 1.5 단은 막히며, 덱 끝에서 걸어나가면 `Airborne` 을 거쳐 착지하고, sprint 점프로 1.5 m 간격을 넘는다. 모듈 없는 basic 은 Space 무반응·0.8 단 막힘·낙하해도 `Locomotion`. 2단 점프 없음, 공중 E 무시, 연석 0.3 오르내림에 낙하 상태·클립 없음, 이동 착지 직후 재점프에도 클립이 보인다.
+
 ## 제약사항
 - 스탠스 전환 중에는 이동 애니메이션이 0프레임부터 다시 시작하지 않는다(발이 튀는 문제 방지, `reset=false`).
