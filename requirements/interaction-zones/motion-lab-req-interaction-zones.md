@@ -1,5 +1,10 @@
 # 상호작용 구역
 
+> **[ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)(2026-09-10)로 개정**: 아래 FR-ML-060~062 는
+> `ZoneManifest` + 세트장 기반이며, 그 시스템은 포팅하지 않기로 결정됐다. 현행 상호작용 요구사항은
+> [motion-lab-req-interaction](motion-lab-req-interaction)(FR-ML-063 — 캐릭터 쪽 단발 액션 + 게임 훅)이다.
+> 이 문서는 `godot 39cd69f` 레거시 기준 기록으로 보존한다.
+
 ## 개요
 `Area3D` + 메타데이터(`zone`)로 정의된 구역(현재 17개, `ZoneManifest.ZONES` 정본)이 캐릭터 컨트롤러가 가진 대부분의 애니메이션(감정표현 제외 나머지)을 문맥에 맞게 트리거한다.
 

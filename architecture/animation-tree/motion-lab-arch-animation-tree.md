@@ -7,6 +7,15 @@
 > (모놀리식 `scenes/_legacy/player/` + git 이력으로 참조), Stance/Jump/Combat/Emote
 > 모듈이 붙을 때 그 모듈이 자기 stance 정의와 Action 서브트리를 다시 넣는다.
 > `AnimationTree` 자체와 클립 라이브러리 구조는 그대로다.
+>
+> **[ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) Phase 12:** 단발 슬롯이
+> **최소형**으로 돌아왔다 — `AnimSet.ensure_action_slot(tree)`(멱등)가 `Loco_unarmed → ActionClip
+> (AnimationNodeAnimation) / Action(OneShot, fadein 0.1 · fadeout 0.15) → output` 을 끼우고,
+> `core/action_anim.gd`(`ActionAnim`, 슬롯 1개: `play`/`stop`/`tick`/`playing`)가 쏜다.
+> `build()` 는 여전히 `Loco_unarmed → output` 만 만든다 — `InteractionModule.setup()` 이 슬롯을
+> 열므로 **모듈이 없으면 슬롯도 없다**(`tests/test_interaction.gd` 격리 단언). 아래의 ActionA/B +
+> ActionMix 크로스페이드·ActionSpeed·hold/sticky/next 체인은 아직 없고, 점프·감정표현·앉기가
+> 올 때 같은 클래스를 확장한다. 클립 참조는 `{tier}/{클립}`([ADR-016]) — `interaction/Interact`.
 
 ## 개요
 `AnimSet.build()`(모놀리식 원본 `scenes/_legacy/player/anim_set.gd`, 현재는

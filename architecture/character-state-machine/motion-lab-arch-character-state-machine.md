@@ -9,9 +9,10 @@
 >
 > [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 롤아웃 전략이 바뀌었다.
 > 활성 트리에는 **basic tier(`LocomotionModule`)만** 산다. 이 문서 본문(모놀리식 기준)이
-> 서술하는 코드는 `scenes/_legacy/player/`로 아카이브됐다 — jump/parkour/interaction/
+> 서술하는 코드는 `scenes/_legacy/player/`로 아카이브됐다 — jump/parkour/
 > combat/stance/swim/emote 상태·컴포넌트를 모듈로 포팅할 때 참조할 **동결 소스**이며,
-> 현재 빌드에서는 Dormant다.
+> 현재 빌드에서는 Dormant다. 상호작용은 [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)로
+> 레거시 `InteractionState`(sticky 5종)·`ZoneInteractor` 를 포팅하지 않고 단발 액션만 새로 썼다.
 
 ## opt-in 모듈 레이어 (ADR-010 · ADR-011 · ADR-012)
 
@@ -31,11 +32,20 @@
 Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig)
   └─ Modules (Node)
-       └─ LocomotionModule     (basic tier — 현재 유일)
+       ├─ LocomotionModule     (basic tier — player_basic.tscn 에 유일)
+       └─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
 
-   ParkourModule / JumpModule / SwimModule / StanceModule / InteractionModule /
-   CombatModule / EmoteModule 는 ADR-011로 on-demand 포팅 대상(현재 미존재).
+   ParkourModule / JumpModule / SwimModule / StanceModule / CombatModule / EmoteModule
+   는 ADR-011로 on-demand 포팅 대상(현재 미존재).
 ```
+
+**`InteractionModule`**([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)) — E(`interact`)
+→ `Interaction` 상태(`states/interaction_state.gd`, class_name 없음): `ctx.anim.play("interaction/Interact")`,
+매 프레임 중력·감속·`move_and_slide` 만 하고 입력을 안 읽으며, 클립이 끝나면 `&"Locomotion"`.
+`setup()` 이 `AnimSet.ensure_action_slot()` + `interaction.glb` 라이브러리 등록 + `ctx.anim`(`ActionAnim`,
+없을 때만 생성·생성자만 `tick`) + 상태 등록을 한다. 게임 훅은 `interacted` 시그널과 `interact() -> bool`
+뿐 — 대상 탐지·오브젝트 로직은 애드온 밖. 입력 라우터가 없어 `physics_pre` 에서 `Locomotion` 일 때만
+직접 전이한다(두 번째 자유 입력 모듈이 오면 라우터로 이관).
 
 - `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
   `physics_pre → machine.physics_process → physics_post` → `reset` 구동한다.

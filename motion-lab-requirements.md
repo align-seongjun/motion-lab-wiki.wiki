@@ -47,12 +47,11 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 
 자세히: [motion-lab-req-parkour-system](motion-lab-req-parkour-system)
 
-## 상호작용 구역
-- FR-ML-060(P0) 구역 감지 및 프롬프트 (`ZoneManifest.ZONES` 정본, id 집합 일치)
-- FR-ML-061(P0) 구역별 고유 동작 (현재 17개, 6 district 배치)
-- FR-ML-062(P1) sticky 구역 명시적 탈출
+## 상호작용 액션 ([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical))
+- FR-ML-063(P0) 단발 상호작용 액션 + 게임 훅 — `InteractionModule`: E → `interaction/Interact` 이동 위 재생 + 이동 잠금 + `interacted` 시그널/`interact()`. 대상 탐지·오브젝트 로직은 게임 몫
+- (개정) FR-ML-060~062 구역 감지·구역별 동작·sticky 탈출 — `ZoneManifest` 기반, 포팅 안 함(레거시 기록)
 
-자세히: [motion-lab-req-interaction-zones](motion-lab-req-interaction-zones)
+자세히: [motion-lab-req-interaction](motion-lab-req-interaction) · 레거시 [motion-lab-req-interaction-zones](motion-lab-req-interaction-zones)
 
 ## 자동 검증
 - FR-ML-070(P0) 스켈레톤 포즈 변화 검증

@@ -1,8 +1,10 @@
 # 헤드리스 테스트 하네스
 
 > [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 게이트가 basic tier
-> 4종(`test_motion_lab_assets` · `test_basic_player` · `test_module_isolation` ·
-> `test_training_basic`)으로 축소됐다. 아래에 서술된 골든패스·클립·매니페스트·훈련장
+> 로 축소됐다. 현행 `run.sh` 게이트 7종: `test_state_machine` · `test_basic_player` ·
+> `test_module_isolation` · `test_training_basic` · `test_camera_rig`(Phase 11) ·
+> `test_bundle_parity`([ADR-016]) · `test_interaction`([ADR-017] — 모듈 없으면 basic 그대로 +
+> E → 단발 클립 골든패스). 반입 계약은 `tests/verify_addon_import.sh`(#96, 상호작용 포함). 아래에 서술된 골든패스·클립·매니페스트·훈련장
 > 테스트와 `tests/golden/clip_metrics.json`은 `tests/_legacy/`로 아카이브 — 능력 모듈
 > 포팅 시 참조하며, 그 서술은 `_legacy/` 코드 기준이다.
 

@@ -30,12 +30,12 @@ seam 2개를 함께 갚아야 한다).
 
 | seam | 현재 | 최초 부담자 | 비고 |
 |------|------|-------------|------|
-| `ActionAnim` + `AnimationTree` Action/OneShot 서브트리 | #76으로 제거 | **점프** | `jump-start/air/land`은 BlendSpace 밖 단발 클립 |
+| `ActionAnim` + `AnimationTree` Action/OneShot 서브트리 | ~~#76으로 제거~~ → **[ADR-017] Phase 12 가 최소형으로 개방**(단일 슬롯, `ensure_action_slot`) | ~~점프~~ → **상호작용**(필요분만) — 점프는 hold 루프·크로스페이드를 **확장** | `jump-start/air/land`은 BlendSpace 밖 단발 클립 |
 | `LeaveGroundRouter` + `bb.airborne`/`air_time`/`jump_lock` | #76으로 제거 | **점프** | 파쿠르·수영이 뒤에 같은 라우터에 건다 |
 | `PlayerInputRouter` (자유 입력 사다리) | #76으로 제거 | 크라우치/스탠스/감정표현 중 첫 모듈 | 프레임당 "한 동작" early-return 규약 |
 | `AnimSet.STANCES` 데이터 주도화 | `const` 고정 | **스탠스** | `const`라 모듈이 stance를 못 넣는다 |
 | 물 감지 `bb.in_water` | 레거시에선 `ZoneInteractor` 소유 | **수영** | 마이크로 water sensor 분리 선행([ADR-010] 트레이드오프에 별건으로 명시) |
-| `ZoneManifest` + 세트장 | [ADR-013](motion-lab-adr-013-retire-legacy-archive)로 트리에서 제거 | **구역 상호작용** | 레벨 재건이 동반된다 |
+| `ZoneManifest` + 세트장 | [ADR-013](motion-lab-adr-013-retire-legacy-archive)로 트리에서 제거 — **[ADR-017]로 포팅 안 함 확정** | ~~구역 상호작용~~ (상호작용은 구역 없이 Phase 12 로 감) | 되살리려면 새 ADR |
 
 ## 능력별 복잡도·난이도
 
@@ -54,7 +54,7 @@ seam 2개를 함께 갚아야 한다).
 | 스탠스 전환 | 중 | 중~높 | `STANCES` 데이터화, Transition 노드, 입력 | 12스탠스 클립군 | `_set_stance` + 원본 `AnimSet` |
 | 감정표현 | 낮 | 낮 (Action seam 이후) | Action, 입력 | `dance-simple`/`yes`/`idle-talking` | `_emote_input` |
 | 전투 | 높 | 높 — 히트박스·더미 필요 | Action, 입력 | `sword-*`/`punch-jab`/`shield-*`/`spell-*` | `combat.gd` 165 + `combo_state` 101 |
-| 구역 상호작용 | 높 | **최고** — 세트장 재건 동반 | `ZoneManifest`, 세트장 | `interact`/`chest-open`/`consume`/`sitting-*`/`farm-*` | `zone_interactor` 238 + `interaction_state` 140 + `stage` 200 + `zone_manifest` 167 |
+| ~~구역 상호작용~~ → 상호작용 액션 | 낮 | **낮 — [ADR-017] Phase 12 완료**(구역 시스템 없이 단발 액션만) | Action(최소형) | `interact` | ~~745줄~~ → `interact()` 의 `"lever"` 분기 1줄 + `ActionAnim` 원본(`6d7146e^`) |
 
 ## 착수 단계 (마일스톤)
 

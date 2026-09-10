@@ -1,7 +1,7 @@
 # ADR-017: 상호작용 액션(레버·버튼 단발 클립)을 수직 이동보다 먼저 — Action seam 을 최소형으로 연다
 
 > 최초 작성일: 2026-09-10
-> 상태: Proposed — 구현은 [Phase 12 계획](motion-lab-plan-phase-12)
+> 상태: Accepted — 구현 완료 2026-09-10 (blender [#10](https://github.com/align-seongjun/motion-lab-blender/issues/10), godot [#114](https://github.com/align-seongjun/motion-lab-godot/issues/114)~[#121](https://github.com/align-seongjun/motion-lab-godot/issues/121), [Phase 12 계획](motion-lab-plan-phase-12)). 육안 2조합은 PR 머지 전 사용자 확인
 > 개정 대상: [Phase 10 계획](motion-lab-plan-phase-10)의 착수 순서(M1 수직 이동이 다음)와
 > seam 부채 표의 두 행 — `ActionAnim` 최초 부담자(점프 → 이 모듈), `ZoneManifest` + 세트장
 > (구역 상호작용의 전제 → 포팅 안 함). 요구사항 FR-ML-060~062(구역 기반)는 Phase 12 마감 때
