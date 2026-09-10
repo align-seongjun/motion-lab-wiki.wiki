@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 14:50 기준_
+_2026-09-10 15:10 기준_
 
-- **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 완료 — task 11-1~11-12, [PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109) · [blender PR #6](https://github.com/align-seongjun/motion-lab-blender/pull/6) 머지, 마일스톤 둘 다 닫힘
-- **다음**: [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 마감 대기 — **사용자 육안**(`training_basic.tscn` 4 gait + strafe 3 + 대각, 베이크된 옆·뒤 클립) → [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) 머지(사용자) → 로컬 동기화·마일스톤 닫기. 그 뒤 ADR-017(퍼즐 장르 가정 → 상호작용 3동사 선행, 미작성) 또는 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md)
-- **브랜치**: `blender chore/adr-016-tier-bundles@6efd45e` (PR #9, push됨) · `godot chore/adr-016-tier-bundles@d50600e` (PR #113, push됨) · `wiki master` 미push 37건
+- **[ADR-016 — tier 번들 재편](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md)** 완료 — 애드온 `basic.glb` 하나(0.9 MB), 풀은 `assets/pool/`, 정합성 게이트. [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) 머지, 마일스톤 둘 다 닫힘. Phase 11은 그 전에 마감([PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109))
+- **다음**: 로드맵 재배열 결정 반영 — 퍼즐 장르 가정으로 **상호작용 3동사(들기=용접·밀기=접촉·단발 클립)를 수직 이동보다 앞당김**(2026-09-10 대화, 문서 미작성). ADR-017 + Phase 12 계획 문서 → 이슈 → 착수. [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로(레벨에 단차가 생기면). 포팅 원본: `godot 39cd69f` `zone_interactor.gd` `drag_carried`/`_push_box`, `ActionAnim`(7-3)
+- **브랜치**: `blender main@94029a6` · `godot main@b73c7a1` (ADR-016 브랜치 삭제) · `wiki master` 미push 38건
 
 ---
 
@@ -31,7 +31,7 @@ _2026-09-10 14:50 기준_
 | [x] 2026-09-03 | [x] godot@798f61b · wiki 2026-09-04 | [x] 2026-09-04 | 7 — `player.gd` FSM 분해 | [계획](motion-lab-plan-phase-7) | [ADR-008](motion-lab-adr-008-player-state-machine) · [PR #28](https://github.com/align-seongjun/motion-lab-godot/pull/28) · 7-1~7-14 완료 |
 | [x] 2026-09-04 | [x] godot@c2be5bf · wiki 2026-09-04 | [ ] | 8 — 훈련장 씬 분리 (동작 패밀리별) | [계획](motion-lab-plan-phase-8) | [ADR-009](motion-lab-adr-009-training-ground-scene-split) · [PR #40](https://github.com/align-seongjun/motion-lab-godot/pull/40) · 8-1~8-12 완료 · Dormant([ADR-011]·[ADR-013]) — 대상 씬 제거, 육안 패스 폐기 |
 | [x] 2026-09-08 | [x] `godot main@39cd69f` 2026-09-08 | [x] 2026-09-08 | 9 — opt-in 능력 모듈 분해 + `motion_lab` 애드온 | [계획](plan/phase-9/motion-lab-plan-phase-9.md) | [ADR-010](motion-lab-adr-010-opt-in-capability-modules)+[011](motion-lab-adr-011-basic-tier-ship-legacy-archive)+[012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) · Stage A(#62)+L(#71) 머지 · B–G 폐기→on-demand · step-up 제거(#74)+중립 레이어 축소(#77, ms #8) · 육안 패스 완료 |
-| [x] 2026-09-09 | [ ] | [ ] | 10 — basic 이후 능력 모듈 로드맵 (수직 이동부터) | [계획](plan/phase-10/motion-lab-plan-phase-10.md) | seam 부채 기준 난이도 정리 · M1 [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 열린 채 대기(#75·#88~#92) — 착수 전 [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 선행 |
+| [x] 2026-09-09 | [ ] | [ ] | 10 — basic 이후 능력 모듈 로드맵 (수직 이동부터) | [계획](plan/phase-10/motion-lab-plan-phase-10.md) | seam 부채 기준 난이도 정리 · M1 [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 열린 채 대기(#75·#88~#92) — 선행 [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 완료(2026-09-10), 순서는 상호작용(ADR-017 예정) 뒤로 |
 | [x] 2026-09-09 | [x] `godot main@1bd9217` `blender main@5e574b1` 2026-09-10 | [x] 2026-09-09 | 11 — 1인칭/3인칭 양용 컨트롤러 | [계획](plan/phase-11/motion-lab-plan-phase-11.md) | [ADR-015](adr/motion-lab-adr-015-dual-pov-facing-policy.md)([ADR-012] 부분 개정) · [마일스톤 12](https://github.com/align-seongjun/motion-lab-godot/milestone/12) 이슈 12건(11-1 은 [blender#5](https://github.com/align-seongjun/motion-lab-blender/issues/5)) · M1 클립 → M2 2D 블렌드 → M3 facing → M4 카메라 · [PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109) |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
@@ -190,3 +190,4 @@ _2026-09-10 14:50 기준_
 | 2026-09-10 13:55 | G1 — 애드온 `basic.glb` 하나(`libraries/basic`, 참조 `basic/…` 11곳), 풀 glb `assets/pool/` 이동, 애드온 에셋 6.2→0.9 MB. 게이트 5/5 + 반입 검증 OK | [#110](https://github.com/align-seongjun/motion-lab-godot/issues/110) · `godot b5a58b5` |
 | 2026-09-10 14:20 | G2 — `test_bundle_parity.gd`: `GLTFDocument` 전 트랙으로 `basic.glb` 7클립 vs 풀 원본(위치 1mm·회전 1°, 실측 바닥 0.000mm·0.35°) + 애드온 용량 ≤1.5MB. 게이트 6/6 | [#111](https://github.com/align-seongjun/motion-lab-godot/issues/111) · `godot d50600e` |
 | 2026-09-10 14:50 | ADR-016 마감 문서 — 위키 14파일(setup·asset-lifecycle·requirements·glossary·ADR-016 전제 정정) + PR 2건 오픈. 육안·머지는 사용자 | [#112](https://github.com/align-seongjun/motion-lab-godot/issues/112) · `wiki 60cefdc` · [PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) · [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) |
+| 2026-09-10 15:10 | ADR-016 머지 마감 — 양 레포 main 동기화·브랜치 삭제, 이슈 5건 종료, 마일스톤 2건 닫음 | [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) |
