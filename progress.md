@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 20:45 기준_
+_2026-09-10 21:10 기준_
 
 - **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 완료 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) Accepted. `InteractionModule`(E → `interaction/Interact` 단발 클립 + 이동 잠금 + `interacted`/`interact()`), Action seam 최소형(`ActionAnim` + `ensure_action_slot`), `interaction.glb`, 게이트 7종 + 반입 검증. [godot PR #122](https://github.com/align-seongjun/motion-lab-godot/pull/122) · [blender PR #11](https://github.com/align-seongjun/motion-lab-blender/pull/11) 머지, 이슈 9건 종료, 마일스톤 godot 14 · blender 3 닫음(2026-09-10)
-- **다음**: 미정 — 다음 Phase 결정 필요. 후보: (a) [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) 수직 이동([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 열려 있음, #75·#88~#92), (b) 퍼즐 프로토타입 쪽 수요(대상 게이팅·레버/버튼 전용 클립 등 — ADR-017 번복 조건 참조), (c) 감정표현 모듈(Action seam 이 열려 있어 싸짐). 세션 경계 — 새 세션은 여기서 시작
-- **브랜치**: `blender main@564dba6` · `godot main@75c5e10` (Phase 12 로컬 브랜치 삭제, 원격 `feat/phase-12-interaction` 은 남아 있음) · `wiki master` 미push 51건
+- **다음**: [Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md) 착수 — [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) 설계 결정(climb-latch 코어 vs `StepUpModule`, ADR-018) 부터. 이후 #88 지형 → #89 스켈레톤 → #90 구현 → #91 헤드리스 → #92 마감 ([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10))
+- **브랜치**: `blender main@564dba6` · `godot feat/phase-10-m1-step-up@75c5e10`(main 에서 분기, 커밋 0) · `wiki master` 미push 12건
 
 ---
 
@@ -204,3 +204,4 @@ _2026-09-10 20:45 기준_
 | 2026-09-10 19:50 | 12-9 — 마감 문서(ADR-017 Accepted · FR-ML-063 · 아키텍처 3 + 스냅샷 · 용어 · Phase 10 seam 표) + PR 2건 오픈(보드 9건 In Review). 육안·머지는 사용자 | [#121](https://github.com/align-seongjun/motion-lab-godot/issues/121) · `wiki f964202` · [PR #122](https://github.com/align-seongjun/motion-lab-godot/pull/122) · [blender PR #11](https://github.com/align-seongjun/motion-lab-blender/pull/11) |
 | 2026-09-10 20:20 | 육안 1차 반영 — 이동 중 E 후 제자리 jog 버스트 수정(`AnimSet.to_blend_space` 공유 · Interaction 이 감속 중 blend 갱신 · Locomotion `enter()` 동기화) + 회귀 테스트. 게이트 7/7 · 반입 green, PR 코멘트 | [#121](https://github.com/align-seongjun/motion-lab-godot/issues/121) · `godot fddd43c` |
 | 2026-09-10 20:45 | Phase 12 머지 마감 — 양 레포 main 동기화·로컬 브랜치 삭제, 이슈 9건 종료·보드 Done 확인, 마일스톤 godot 14 · blender 3 닫음. 다음 Phase 미정 | [PR #122](https://github.com/align-seongjun/motion-lab-godot/pull/122) · [blender PR #11](https://github.com/align-seongjun/motion-lab-blender/pull/11) |
+| 2026-09-10 21:10 | Phase 10 M1 착수 결정 — 후보 (a) 선택, 보드 #75 In Progress, godot 브랜치 생성 | [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) |
