@@ -70,7 +70,7 @@ M3 이후가 전부 싸진다.
 seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육안 검증이 즉시 가능하다.
 
 - 설계 결정(ADR): ~~climb-latch를 코어에 되돌릴지 `StepUpModule`로 뗄지~~ → [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) `StepUpModule`, FSM 상태 없이 `physics_pre` 에서 `velocity.y` 만 주입(수평은 Locomotion 불변), 클립 없음 — [#75]
-- 검증 지형: `training_basic.tscn`에 연석(0.15)·상한 초과 턱(0.7) 추가(계단 0.5×3·벽 1.2 는 이미 있음)
+- 검증 지형: **별도 씬** `training_step_up.tscn`(basic 씬은 불변) — 연석 0.15→0.3·계단 0.5×3·상한 초과 턱 0.7·벽 1.2. `test_training_step_up.gd` 가 레인 계약 + 모듈 없는 baseline
 - 모듈 스켈레톤: 노드를 빼면 basic 그대로(에러 0)임을 격리 테스트로 고정
 - 오르기 구현: 결정된 방식대로. **ADR-012가 폐기한 "한 프레임 순간이동"을 재현하지 않는다**
 - 헤드리스 테스트: 낮은 단차 오름 / 높은 턱 막힘 / y 튐 임계
