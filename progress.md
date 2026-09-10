@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 21:40 기준_
+_2026-09-11 00:20 기준_
 
 - **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 완료 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) Accepted. `InteractionModule`(E → `interaction/Interact` 단발 클립 + 이동 잠금 + `interacted`/`interact()`), Action seam 최소형(`ActionAnim` + `ensure_action_slot`), `interaction.glb`, 게이트 7종 + 반입 검증. [godot PR #122](https://github.com/align-seongjun/motion-lab-godot/pull/122) · [blender PR #11](https://github.com/align-seongjun/motion-lab-blender/pull/11) 머지, 이슈 9건 종료, 마일스톤 godot 14 · blender 3 닫음(2026-09-10)
-- **다음**: [Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md) — [#88](https://github.com/align-seongjun/motion-lab-godot/issues/88) 검증 지형(`training_basic.tscn` 연석 0.15 + 상한 초과 턱 0.7 추가). 설계는 [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md)(Proposed) — `StepUpModule`, 상태 없이 `velocity.y` 만 주입, 수평 Locomotion 불변, 클립 없음. 이후 #89 스켈레톤 → #90 구현 → #91 헤드리스 → #92 마감(ADR Accepted) ([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10))
-- **브랜치**: `blender main@564dba6` · `godot feat/phase-10-m1-step-up@75c5e10`(main 에서 분기, 커밋 0) · `wiki master` 미push 14건
+- **다음**: [Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md) — [#89](https://github.com/align-seongjun/motion-lab-godot/issues/89) 모듈 스켈레톤(`step_up_module.gd` + `training_step_up.tscn` 에 노드 부착, 노드 빼면 basic 그대로 격리 테스트, `bb.move_wish` 필드). 설계 [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md)(Proposed). 이후 #90 구현 → #91 헤드리스 → #92 마감(ADR Accepted) ([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10))
+- **브랜치**: `blender main@564dba6` · `godot feat/phase-10-m1-step-up@536b174`(미push) · `wiki master` 미push 16건
 
 ---
 
@@ -206,3 +206,4 @@ _2026-09-10 21:40 기준_
 | 2026-09-10 20:45 | Phase 12 머지 마감 — 양 레포 main 동기화·로컬 브랜치 삭제, 이슈 9건 종료·보드 Done 확인, 마일스톤 godot 14 · blender 3 닫음. 다음 Phase 미정 | [PR #122](https://github.com/align-seongjun/motion-lab-godot/pull/122) · [blender PR #11](https://github.com/align-seongjun/motion-lab-blender/pull/11) |
 | 2026-09-10 21:10 | Phase 10 M1 착수 결정 — 후보 (a) 선택, 보드 #75 In Progress, godot 브랜치 생성 | [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) |
 | 2026-09-10 21:40 | #75 — ADR-018 초안(Proposed): 위치/메커니즘 두 축 분리, `StepUpModule` + 수직 속도 주입만(수평 Locomotion 불변), `bb.move_wish` 1필드, 클립 없음. ADR-012 번복 조건·Phase 10 seam 표 정정 | [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) · `wiki 2b53fb6` |
+| 2026-09-11 00:20 | #88 — `training_step_up.tscn` 별도 씬(basic 씬 불변, 사용자 결정): 연석 0.15→0.3·계단 0.5×3·턱 0.7·벽 1.2 + `test_training_step_up.gd`(레인 계약·모듈 없는 baseline) 게이트 등록, 8/8 green. ADR-018 결정 6·계획 정정 | [#88](https://github.com/align-seongjun/motion-lab-godot/issues/88) · `godot 536b174` · `wiki 93bdb6a` |
