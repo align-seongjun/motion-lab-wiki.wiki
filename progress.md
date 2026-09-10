@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 08:14 기준_
+_2026-09-11 08:23 기준_
 
 - **[Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md)** 완료 — [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md) Accepted. `StepUpModule`(수직 성분만 주입·상태 없음·선행 감지), `bb.move_wish`, `training_step_up.tscn` + 궤적 단언, FR-ML-036. [godot PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) 머지, 이슈 7건 종료, 마일스톤 10 닫음. Phase 10 M2~M4 는 그대로 대기
 - **다음**: **Phase 10 M2 — 점프** — godot [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) 마감: **육안 확인 대기**(`training_jump.tscn` 4레인 · 3인칭/1인칭 · Start 클립 1.67 s 가 체공보다 긴 체인 타이밍 · `air_accel` 6.0 감각) → 피드백 반영 → 문서(ADR-019 Accepted · 계획 M2 · FR-ML-037 · 애드온 README · progress) → PR
-- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@dba33be`(미push) · `wiki master` 미push
+- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@be9702b`(미push) · `wiki master` 미push
 
 ---
 
@@ -226,3 +226,4 @@ _2026-09-11 08:14 기준_
 | 2026-09-11 07:19 | #132 육안 피드백 2·3 — (2) 코요테 창 표시: `JumpModule.is_coyote` 관측 + 씬 스크립트가 마네킹에 노란 `material_overlay` + HUD 상태 줄(상태·airborne·코요테·클립). (3) "낮은 턱 오르내릴 때 Jump_air 순간 재생" → 걸어나감을 낙하로 보는 조건에 발밑 `fall_probe`(0.6 m, `test_move`) 추가 + 상승 중(StepUp)은 창 미계수 — 낙차 ≈ 0.8 m 이하는 낙하 상태 없음. `test_jump` 에 연석 0.3 오르내림(Airborne·클립 0) 추가, 프로브 0 이면 잡히는 것 확인. ADR-019 결정 3 에 반영 필요(마감 때) | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot 83121fa` |
 | 2026-09-11 08:05 | #132 육안 피드백 4·5 — (4) 모듈 검증 씬 = basic + 그 모듈만(사용자 결정) → `training_jump` 에서 StepUp·Interaction 제거, 덱 진입 계단→경사로 9.5°, 씬 계약 `[Locomotion, Jump]`. 가이드라인 신설([모듈 검증 씬](motion-lab-guide-module-scenes)) + 복합 검증 씬 백로그 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133). (5) 낙하 팔 벌림 — 렌더 캡처로 확인: Quaternius `Jump_Start` 후반·`Jump_air` 모두 양팔 벌린 포즈(클립 스타일). 코드로는 안 풀림 → 클립 교체(M2M jump-2/run-jump/land-three-point 구간 분할, 파이프라인 슬라이스 필요) 별건 제안, 사용자 판단 대기 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot 3a7c2b6` · `wiki 24ae1ea` |
 | 2026-09-11 08:14 | #132 육안 피드백 6 — "연속 점프 시 애니 안 나옴": 이동 착지 `stop()` 페이드아웃(0.15 s) 중 `play()` 가 `active`(페이드아웃 중에도 참)로 판단해 재발사 없이 슬롯만 바꿔 클립이 안 나오던 것 → `internal_active` 로 판단해 꺼져 가는 중이면 재발사. `test_action_anim` 페이드아웃 중 play 케이스 + `test_jump` 이동 착지 직후 재점프 3회(수정 전 3/3 실패 → 0/3). 게이트 11종 green | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot dba33be` |
+| 2026-09-11 08:23 | #132 육안 피드백 7 — 좌측 상단 HUD 를 공용 `scenes/hud/training_hud.tscn` 으로 통일(패널 + `조작/모듈/시점/상태/범례` 행, 모듈·시점·상태는 플레이어에서 자동, 씬은 제목·조작·범례만). basic·step_up·jump 세 씬 교체, 씬 스크립트는 `set_row()` 로 행 추가(basic 의 상호작용 횟수), 테스트는 `text_of()`. 연속 점프 fix 는 "괜찮다" 확인 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot be9702b` |
