@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 02:28 기준_
+_2026-09-11 06:59 기준_
 
 - **[Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md)** 완료 — [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md) Accepted. `StepUpModule`(수직 성분만 주입·상태 없음·선행 감지), `bb.move_wish`, `training_step_up.tscn` + 궤적 단언, FR-ML-036. [godot PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) 머지, 이슈 7건 종료, 마일스톤 10 닫음. Phase 10 M2~M4 는 그대로 대기
 - **다음**: **Phase 10 M2 — 점프** — godot [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) 마감: **육안 확인 대기**(`training_jump.tscn` 4레인 · 3인칭/1인칭 · Start 클립 1.67 s 가 체공보다 긴 체인 타이밍 · `air_accel` 6.0 감각) → 피드백 반영 → 문서(ADR-019 Accepted · 계획 M2 · FR-ML-037 · 애드온 README · progress) → PR
-- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@4a2d60e`(미push) · `wiki master` 미push
+- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@011aa5d`(미push) · `wiki master` 미push
 
 ---
 
@@ -222,3 +222,4 @@ _2026-09-11 02:28 기준_
 | 2026-09-11 02:17 | godot #129 — (1) `host._input_wish()` 리팩토링(이동 4액션 host 로, 동작 무변경 `3e71dee`) (2) 이륙(pre)·걸어나감/착지(post) 모듈 훅, `jump()`/`jumped`/`landed`, 착지 클립 중 이동 시 컷, `Airborne` 가속 조향(cap = max(이륙, walk)·놓으면 관성·facing 지상 규칙). 스크래치 드라이버: Space→같은 프레임 Airborne, 정점 1.12 m, 0.97 s 뒤 착지→`Jump_Land`, 달리기 점프 관성 3.5 유지, 역입력 6 m/s² 감속. ADR-019 결정 3 표 "이륙 프레임은 Airborne 이 돈다" 로 정정. 게이트 10종 green | [#129](https://github.com/align-seongjun/motion-lab-godot/issues/129) · `godot 6906b2c` |
 | 2026-09-11 02:23 | godot #130 — `training_jump.tscn` 4레인(계단→덱 1.0→낙하 / 단 0.8 / 단 1.5 / 덱→간격 1.5→덱) + StepUp·Interaction·Jump 순 부착 + HUD 범례. `test_training_jump`: authoring·레인 계약·baseline(0.8 막힘·낙하해도 Locomotion)·부착(0.8 오름·1.5 막힘·낙하→Airborne→착지·sprint 점프로 간격 통과). 게이트 11종 green | [#130](https://github.com/align-seongjun/motion-lab-godot/issues/130) · `godot aa7817c` |
 | 2026-09-11 02:28 | godot #131 — `test_jump` 골든패스 32건(이륙 프레임 vy 4.6·정점 1.12·정지 착지 Land/이동 착지 컷·sprint 관성·조향 walk 상한+역입력 Δv·2단 금지·공중 E/latch 무시·코요테 성립/만료·reset·빈 jump_action) + 반입 검증에 JumpModule(`jump.glb` 동반·Space→착지). 게이트 11종 + 반입 green. 남은 건 #132 육안 | [#131](https://github.com/align-seongjun/motion-lab-godot/issues/131) · `godot 4a2d60e` |
+| 2026-09-11 06:59 | #132 육안 피드백 1 — "x=-8 로는 못 알아본다" → 장애물마다 `Label3D` 빌보드 라벨(레인이 시험하는 것 + 누를 키), HUD 범례는 조작키·색 범례로 축약. 씬 계약 테스트에 라벨 4개 단언. 육안 계속 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot 011aa5d` |
