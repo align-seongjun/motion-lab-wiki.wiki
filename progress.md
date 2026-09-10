@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 01:05 기준_
+_2026-09-10 13:40 기준_
 
 - **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 완료 — task 11-1~11-12, [PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109) · [blender PR #6](https://github.com/align-seongjun/motion-lab-blender/pull/6) 머지, 마일스톤 둘 다 닫힘
-- **다음**: [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 번들 재편 진행 중 — [blender#8](https://github.com/align-seongjun/motion-lab-blender/issues/8) `build-bundle.py`(m2m 사전 베이크 병합 → `basic.glb`) → godot [#110](https://github.com/align-seongjun/motion-lab-godot/issues/110)·[#111](https://github.com/align-seongjun/motion-lab-godot/issues/111)·[#112](https://github.com/align-seongjun/motion-lab-godot/issues/112). 그 뒤 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 또는 ADR-017(퍼즐 장르 가정 → 상호작용 3동사 선행, 미작성)
-- **브랜치**: `blender chore/adr-016-tier-bundles@54241e7` · `godot main@1bd9217` (브랜치 미생성) · `wiki master` 미push 32건 — godot `project.godot` 빈 줄 1개 미커밋(에디터 노이즈)
+- **다음**: [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 번들 재편 진행 중 — blender 2건 완료, godot [#110](https://github.com/align-seongjun/motion-lab-godot/issues/110)·[#111](https://github.com/align-seongjun/motion-lab-godot/issues/111)·[#112](https://github.com/align-seongjun/motion-lab-godot/issues/112). 그 뒤 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 또는 ADR-017(퍼즐 장르 가정 → 상호작용 3동사 선행, 미작성)
+- **브랜치**: `blender chore/adr-016-tier-bundles@6efd45e` · `godot main@1bd9217` (브랜치 미생성) · `wiki master` 미push 33건 — godot `project.godot` 빈 줄 1개 미커밋(에디터 노이즈)
 
 ---
 
@@ -186,3 +186,4 @@ _2026-09-10 01:05 기준_
 | 2026-09-10 00:06 | Phase 11 마감 — 1인칭 몸 처리 2모드(`first_person_body`) + 문서 묶음(ADR-015 개정·FR-033~035·조합 가이드·README) + PR 2건 | [PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109) · `godot 3fecb8b` · `wiki 201593b` |
 | 2026-09-10 00:10 | Phase 11 머지 마감 — 양 레포 main 동기화·브랜치 삭제, 마일스톤 2건 닫음 | [PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109) · [blender PR #6](https://github.com/align-seongjun/motion-lab-blender/pull/6) |
 | 2026-09-10 01:05 | ADR-016 착수 — 마일스톤 양 레포 + 이슈 5건(blender#7·#8, godot#110~#112). B1 `scripts/clips.py` 클립 표·헬퍼 모듈화, 풀 출력 `assets/pool/`(바이트 동일 확인) | [blender#7](https://github.com/align-seongjun/motion-lab-blender/issues/7) · `blender 54241e7` |
+| 2026-09-10 13:40 | B2 `build-bundle.py` — `basic.glb` 7클립. ADR-016 전제 정정: 세 스켈레톤 rest 변환이 다름 → m2m 릭이 아니라 **팩 armature 위에서** `COPY_TRANSFORMS`+visual 베이크, `head_leaf` connected 해제. 풀 대비 <0.001mm·<0.05° | [blender#8](https://github.com/align-seongjun/motion-lab-blender/issues/8) · `blender 6efd45e` |
