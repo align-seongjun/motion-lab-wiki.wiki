@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 01:59 기준_
+_2026-09-11 02:06 기준_
 
 - **[Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md)** 완료 — [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md) Accepted. `StepUpModule`(수직 성분만 주입·상태 없음·선행 감지), `bb.move_wish`, `training_step_up.tscn` + 궤적 단언, FR-ML-036. [godot PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) 머지, 이슈 7건 종료, 마일스톤 10 닫음. Phase 10 M2~M4 는 그대로 대기
-- **다음**: **Phase 10 M2 — 점프** — godot [#127](https://github.com/align-seongjun/motion-lab-godot/issues/127) ActionAnim 확장(hold·next·ActionA/B ActionMix 크로스페이드, `ensure_action_slot` 2슬롯) → #128 스켈레톤 → #129 → #130 → #131 → #132. [ADR-019](adr/motion-lab-adr-019-jump-module-airborne-state.md) Proposed(확정)
-- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@e570ff3`(미push) · `wiki master` 미push
+- **다음**: **Phase 10 M2 — 점프** — godot [#128](https://github.com/align-seongjun/motion-lab-godot/issues/128) JumpModule 스켈레톤(노드 빼면 basic 그대로 · `jump` 액션 기본 등록 · `bb.airborne` · Airborne 상태 껍데기) → #129 이륙·낙하·착지 + 가속 조향 + host `_input_wish()` → #130 → #131 → #132
+- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@7f226af`(미push) · `wiki master` 미push
 
 ---
 
@@ -217,3 +217,4 @@ _2026-09-11 01:59 기준_
 | 2026-09-11 01:55 | ADR-019 결정 4 개정 — 초안 "공중 조향 없음" → 사용자 판단(착지 지점은 조절돼야) 으로 **가속형 조향**(누르는 동안 `air_accel` 6.0, 놓으면 관성, 상한 `max(이륙 속력, walk)`). 입력→wish 를 host `_input_wish()` 로 올리고 `bb.move_wish` writer 를 이동 소유 상태로 확장(ADR-018 결정 3 개정 표시). #129 본문 갱신 | [#125](https://github.com/align-seongjun/motion-lab-godot/issues/125) · `wiki de5809b` |
 | 2026-09-11 01:56 | blender #12 — `TIERS["jump"]` 3클립, `jump.glb` 빌드(237.8 KB, 66본; Start 1.67 s·air 2.50 s·Land 1.58 s — Start 가 체공 0.94 s 보다 길어 육안 #132 에서 체인 타이밍 볼 것). godot 쪽 `.glb` 는 #126 에서 커밋 | [blender #12](https://github.com/align-seongjun/motion-lab-blender/issues/12) · `blender 378996f` |
 | 2026-09-11 01:59 | godot #126 — `jump.glb` + `.import`(animation_library 손수정) 반입, 정합성 `jump: 3`(풀 대비 위치 0 mm·회전 ≤0.3°), 애드온 assets 1.23 MB. 게이트 8종 green | [#126](https://github.com/align-seongjun/motion-lab-godot/issues/126) · `godot e570ff3` |
+| 2026-09-11 02:06 | godot #127 — `ensure_action_slot` ActionA/B + `ActionMix`(xfade 0.14) 2슬롯, `ActionAnim.play(anim, hold, next)` hold 루프·CHAIN_LEAD 체인·재발사 없는 크로스페이드(6d7146e^ 원본에서 kind/lock/sticky 제외 포팅). `test_action_anim` 신설(체인 a→b→a·fade_in_remaining 0·hold 지속·stop) — 트리 애니 캐시가 라이브러리 추가 뒤 1프레임 늦는 함정 발견. 게이트 9종 green | [#127](https://github.com/align-seongjun/motion-lab-godot/issues/127) · `godot 7f226af` |
