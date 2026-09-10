@@ -8,10 +8,10 @@
 
 ## 현재 상태
 
-_2026-09-11 01:34 기준_
+_2026-09-11 01:55 기준_
 
 - **[Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md)** 완료 — [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md) Accepted. `StepUpModule`(수직 성분만 주입·상태 없음·선행 감지), `bb.move_wish`, `training_step_up.tscn` + 궤적 단언, FR-ML-036. [godot PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) 머지, 이슈 7건 종료, 마일스톤 10 닫음. Phase 10 M2~M4 는 그대로 대기
-- **다음**: **Phase 10 M2 — 점프** 착수 — [ADR-019](adr/motion-lab-adr-019-jump-module-airborne-state.md) Proposed(사용자 확인 대기: Airborne 상태·seam 축소·공중 조향 없음). 다음 task: blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12) `jump.glb` 번들 → godot [#126](https://github.com/align-seongjun/motion-lab-godot/issues/126) 반입. godot [마일스톤 15](https://github.com/align-seongjun/motion-lab-godot/milestone/15) #125~#132, 브랜치 미생성(첫 코드 커밋 전 `feat/phase-10-m2-jump`)
+- **다음**: **Phase 10 M2 — 점프** — [ADR-019](adr/motion-lab-adr-019-jump-module-airborne-state.md) Proposed(결정 4 가속 조향으로 개정, 사용자 확인 완료). 다음 task: blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12) `jump.glb` 번들 → godot [#126](https://github.com/align-seongjun/motion-lab-godot/issues/126) 반입. godot [마일스톤 15](https://github.com/align-seongjun/motion-lab-godot/milestone/15) #125~#132, 브랜치 미생성(첫 코드 커밋 전 `feat/phase-10-m2-jump`)
 - **브랜치**: `blender main@564dba6` · `godot main@a1ad451` · `wiki master` 미push (M1 24건 + M2 착수분)
 
 ---
@@ -214,3 +214,4 @@ _2026-09-11 01:34 기준_
 | 2026-09-11 03:00 | #92 — 육안 2차 통과, 마감 문서(ADR-018 Accepted · FR-ML-036 · 아키텍처 2 + 스냅샷 · 용어 5행 · setup · Phase 10 계획) + PR #124 오픈(Closes 7건). 머지는 사용자 | [#92](https://github.com/align-seongjun/motion-lab-godot/issues/92) · `wiki 2230a08` · [PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) |
 | 2026-09-11 03:15 | Phase 10 M1 머지 마감 — godot main 동기화·로컬 브랜치 삭제, 이슈 7건 종료·보드 Done 확인, 마일스톤 10 닫음. 다음 작업 미정 | [PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) |
 | 2026-09-11 01:34 | Phase 10 M2 착수 — godot 마일스톤 15(#125 설계·#126~#132) + blender 마일스톤 4(#12) 생성, ADR-019 Proposed(Airborne = 상태(경계)·seam 은 `bb.airborne` 1필드·라우터 없음·공중 조향 없음·ActionAnim hold/next/2슬롯 xfade 확장), Phase 10 계획 M2 절·seam 표 개정. 사용자 확인 후 #12 번들부터 | [#125](https://github.com/align-seongjun/motion-lab-godot/issues/125) · `wiki 4dc291a` |
+| 2026-09-11 01:55 | ADR-019 결정 4 개정 — 초안 "공중 조향 없음" → 사용자 판단(착지 지점은 조절돼야) 으로 **가속형 조향**(누르는 동안 `air_accel` 6.0, 놓으면 관성, 상한 `max(이륙 속력, walk)`). 입력→wish 를 host `_input_wish()` 로 올리고 `bb.move_wish` writer 를 이동 소유 상태로 확장(ADR-018 결정 3 개정 표시). #129 본문 갱신 | [#125](https://github.com/align-seongjun/motion-lab-godot/issues/125) · `wiki de5809b` |
