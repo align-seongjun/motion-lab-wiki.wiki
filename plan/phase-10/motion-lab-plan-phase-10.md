@@ -31,7 +31,7 @@ seam 2개를 함께 갚아야 한다).
 | seam | 현재 | 최초 부담자 | 비고 |
 |------|------|-------------|------|
 | `ActionAnim` + `AnimationTree` Action/OneShot 서브트리 | ~~#76으로 제거~~ → **[ADR-017] Phase 12 가 최소형으로 개방**(단일 슬롯, `ensure_action_slot`) | ~~점프~~ → **상호작용**(필요분만) — 점프는 hold 루프·크로스페이드를 **확장** | `jump-start/air/land`은 BlendSpace 밖 단발 클립 |
-| `LeaveGroundRouter` + `bb.airborne`/`air_time`/`jump_lock` | #76으로 제거 | **점프** | 파쿠르·수영이 뒤에 같은 라우터에 건다 |
+| ~~`LeaveGroundRouter` + `bb.airborne`/`air_time`/`jump_lock`~~ → **[ADR-019](motion-lab-adr-019-jump-module-airborne-state) `bb.airborne` 1필드 + `Airborne` 상태**(라우터 없음 — 훅 순서 = 우선권, `air_time`/`jump_lock` 은 모듈 사설) | #76으로 제거 → M2 에서 개방 | **점프** | 파쿠르·수영은 훅 순서로 앞에 서고, 그래도 안 풀리면 그때 라우터([ADR-019] 번복 조건) |
 | `PlayerInputRouter` (자유 입력 사다리) | #76으로 제거 | 크라우치/스탠스/감정표현 중 첫 모듈 | 프레임당 "한 동작" early-return 규약 |
 | `AnimSet.STANCES` 데이터 주도화 | `const` 고정 | **스탠스** | `const`라 모듈이 stance를 못 넣는다 |
 | 물 감지 `bb.in_water` | 레거시에선 `ZoneInteractor` 소유 | **수영** | 마이크로 water sensor 분리 선행([ADR-010] 트레이드오프에 별건으로 명시) |
@@ -45,7 +45,7 @@ seam 2개를 함께 갚아야 한다).
 | 능력 | 개념 복잡도 | 구현 난이도 | 되살릴 seam | 클립 | 포팅 원본 |
 |------|-------------|-------------|-------------|------|-----------|
 | 지형 오르기(step-up) | 중 | 중 — [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) `StepUpModule`, 상태 없이 수직 속도만 주입 | `bb.move_wish` 1필드(writer LocomotionState) | **없음** — Locomotion 블렌드 그대로(`climbup-1m` 은 파쿠르로) | `_try_step_up` 감지 5조건 재사용, 순간이동 한 줄만 교체 |
-| 점프 | 낮 | 높 — seam 2개 상환 | ActionAnim+트리, leave-ground, bb 3필드 | `jump-start`/`jump-air`/`jump-land` | `states/airborne_state.gd` 82줄 |
+| 점프 | 낮 | 중~높 — [ADR-019](motion-lab-adr-019-jump-module-airborne-state) `JumpModule` + `Airborne` 상태, seam 2개 상환(Action 은 확장분만) | ActionAnim 확장(hold·next·2슬롯 xfade), `bb.airborne`, `Airborne` 상태 | `Jump_Start`/`Jump_air`/`Jump_Land` (`jump.glb`) | `states/airborne_state.gd` 82줄 — 조향·물·닌자·구역 결합은 뗌 |
 | 가속·모멘텀(enhanced movement) | 낮 | 낮 — 신규, seam 0 | 없음 | 기존 BlendSpace | 없음(신규) |
 | 크라우치 | 낮 | 낮~중 | 입력 라우터 | `crouch-idle`/`crouch-walk` | `_free_input` 일부 |
 | 슬라이드 | 중 | 중 | 입력 라우터, Action | `slide-start`/`slide`/`slide-exit` | `states/slide_state.gd` 61줄 |
@@ -82,15 +82,28 @@ seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육
 
 ### M2 — 수직 이동 II: 점프
 
-`ActionAnim` + Action/OneShot 서브트리와 leave-ground 라우터를 **여기서 상환**한다.
+> **착수 2026-09-11** — [ADR-019](motion-lab-adr-019-jump-module-airborne-state) Proposed,
+> godot [마일스톤 15](https://github.com/align-seongjun/motion-lab-godot/milestone/15)
+> (#125 설계·#126~#132), blender [#12](https://github.com/align-seongjun/motion-lab-blender/issues/12) 번들.
+
+`ActionAnim` + Action/OneShot 서브트리와 leave-ground seam 을 **여기서 상환**한다.
 그래서 M1보다 비싸지만, 파쿠르·수영이 뒤에 같은 seam을 공짜로 쓴다.
 
-- Action 재생 seam 복원(`ActionAnim` + `AnimationTree` 서브트리)
-- leave-ground seam 복원 + `bb.airborne`/`air_time`/`jump_lock`
+- 설계 결정(ADR): ~~Airborne 상태 경계·leave-ground seam 범위·공중 조향~~ → [ADR-019](motion-lab-adr-019-jump-module-airborne-state)
+  `Airborne` 은 상태(지상 전용 동작의 경계), seam 은 `bb.airborne` 1필드(라우터 없음),
+  공중 조향 없음(관성 유지 — M3 가속 모델의 부분집합) — #125
+- ~~Action 재생 seam 복원~~ → [ADR-017] 이 최소형으로 열어 둠. 여기서는 **확장**만 —
+  hold 루프·`next` 체인·ActionA/B `ActionMix` 크로스페이드 (#127)
+- ~~leave-ground seam 복원 + `bb.airborne`/`air_time`/`jump_lock`~~ → `bb.airborne` 만
+  blackboard(writer `JumpModule`), 나머지 둘은 모듈 사설 (#128)
 - `JumpModule` + `Airborne` 상태 포팅 — 레거시의 `_free_input`/`ctx.zone`/`_in_water`/
-  `_ninja_air` 결합은 **떼어내고** 옮긴다(그 모듈들이 아직 없다)
-- 코요테 타임·점프 락아웃, [ADR-014](motion-lab-adr-014-one-transition-per-frame)(프레임당 전이 1회) 준수
-- 착지 클립·헤드리스 테스트·육안
+  `_ninja_air`/`ctx.ledge` 결합은 **떼어내고** 옮긴다(그 모듈들이 아직 없다). 이륙·낙하·
+  착지 판정은 모듈 훅(`pre`/`post`), 상태는 공중 물리만 (#129)
+- 코요테 타임 0.2·점프 락아웃 0.12, [ADR-014](motion-lab-adr-014-one-transition-per-frame)(프레임당 전이 1회) 준수
+- 클립: tier 번들 `jump.glb`(`Jump_Start`/`Jump_air`/`Jump_Land`, blender #12 → godot #126)
+- 검증 씬 `training_jump.tscn`(basic 씬 불변, 4레인 — 낙하 턱·오르는 단 0.8·못 오르는 단
+  1.5·간격 1.5 m) + `test_training_jump`(레인 계약 + 모듈 없는 baseline) (#130)
+- `test_jump` 격리 + 골든패스 헤드리스 (#131) · 육안 + 문서 마감 (#132)
 
 ### M3 — 지상 이동 확장
 
