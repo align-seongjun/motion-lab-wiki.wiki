@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 16:50 기준_
+_2026-09-10 17:20 기준_
 
 - **[ADR-016 — tier 번들 재편](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md)** 완료 — 애드온 `basic.glb` 하나(0.9 MB), 풀은 `assets/pool/`, 정합성 게이트. [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) 머지, 마일스톤 둘 다 닫힘. Phase 11은 그 전에 마감([PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109))
-- **다음**: **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 착수 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md)(Proposed) + 계획 9 task 작성 완료(범위 정정: 들기·밀기·대상 탐지 제외, E → `Interact` 클립 + `interacted` 시그널만). 다음 단계: godot 마일스톤 `Phase 12 — 상호작용 액션` + blender 마일스톤(12-1) 생성 → 이슈 9건 → `feat/phase-12-interaction` 브랜치 → 12-1(blender `clips.py` TIERS `interaction`). [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로
-- **브랜치**: `blender main@94029a6` · `godot main@b73c7a1` · `wiki master` 미push 40건
+- **다음**: **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 진행 중 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [godot 마일스톤 14](https://github.com/align-seongjun/motion-lab-godot/milestone/14)(#114~#121) · [blender 마일스톤 3](https://github.com/align-seongjun/motion-lab-blender/milestone/3)(#10). 12-1 완료 → **다음 12-2** [#114](https://github.com/align-seongjun/motion-lab-godot/issues/114)(`interaction.glb` 반입 + `.import` animation_library + `test_bundle_parity` 목록화). [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로
+- **브랜치**: `blender feat/phase-12-interaction@ccf854e`(main@94029a6) · `godot main@b73c7a1`(브랜치 12-2 에서 생성) · `wiki master` 미push 41건
 
 ---
 
@@ -194,3 +194,4 @@ _2026-09-10 16:50 기준_
 | 2026-09-10 15:10 | ADR-016 머지 마감 — 양 레포 main 동기화·브랜치 삭제, 이슈 5건 종료, 마일스톤 2건 닫음 | [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) |
 | 2026-09-10 16:20 | ADR-017 + Phase 12 계획(12 task) 작성, 인덱스·Phase 10 개정 표시 — 이슈 생성 전 사용자 검토 대기 | [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [Phase 12](plan/phase-12/motion-lab-plan-phase-12.md) |
 | 2026-09-10 16:50 | ADR-017·Phase 12 범위 정정 — 들기·밀기·대상 탐지 제외, 캐릭터 단발 액션 + 시그널만(9 task). 이슈 생성 전 | [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [Phase 12](plan/phase-12/motion-lab-plan-phase-12.md) |
+| 2026-09-10 17:20 | Phase 12 마일스톤·이슈 9건 생성(보드 등록) · 12-1 — `clips.py` TIERS `interaction`, `interaction.glb` 빌드(86.6 KB · 1클립 · 66본) | [blender #10](https://github.com/align-seongjun/motion-lab-blender/issues/10) · `blender ccf854e` |
