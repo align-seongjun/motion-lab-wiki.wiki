@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 02:10 기준_
+_2026-09-11 02:17 기준_
 
 - **[Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md)** 완료 — [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md) Accepted. `StepUpModule`(수직 성분만 주입·상태 없음·선행 감지), `bb.move_wish`, `training_step_up.tscn` + 궤적 단언, FR-ML-036. [godot PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) 머지, 이슈 7건 종료, 마일스톤 10 닫음. Phase 10 M2~M4 는 그대로 대기
-- **다음**: **Phase 10 M2 — 점프** — godot [#129](https://github.com/align-seongjun/motion-lab-godot/issues/129) 이륙·낙하·착지(모듈 훅) + Airborne 가속 조향 + host `_input_wish()` 리팩토링(선행, 동작 무변경) → #130 검증 씬 → #131 골든패스 → #132 마감
-- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@515324c`(미push) · `wiki master` 미push
+- **다음**: **Phase 10 M2 — 점프** — godot [#130](https://github.com/align-seongjun/motion-lab-godot/issues/130) 검증 씬 `training_jump.tscn`(4레인) + `test_training_jump`(레인 계약·baseline) → #131 `test_jump` 골든패스(이륙·정점·hold·착지·코요테·2단 금지·공중 E/latch·조향·reset) + 반입 검증 → #132 마감
+- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@6906b2c`(미push) · `wiki master` 미push
 
 ---
 
@@ -219,3 +219,4 @@ _2026-09-11 02:10 기준_
 | 2026-09-11 01:59 | godot #126 — `jump.glb` + `.import`(animation_library 손수정) 반입, 정합성 `jump: 3`(풀 대비 위치 0 mm·회전 ≤0.3°), 애드온 assets 1.23 MB. 게이트 8종 green | [#126](https://github.com/align-seongjun/motion-lab-godot/issues/126) · `godot e570ff3` |
 | 2026-09-11 02:06 | godot #127 — `ensure_action_slot` ActionA/B + `ActionMix`(xfade 0.14) 2슬롯, `ActionAnim.play(anim, hold, next)` hold 루프·CHAIN_LEAD 체인·재발사 없는 크로스페이드(6d7146e^ 원본에서 kind/lock/sticky 제외 포팅). `test_action_anim` 신설(체인 a→b→a·fade_in_remaining 0·hold 지속·stop) — 트리 애니 캐시가 라이브러리 추가 뒤 1프레임 늦는 함정 발견. 게이트 9종 green | [#127](https://github.com/align-seongjun/motion-lab-godot/issues/127) · `godot 7f226af` |
 | 2026-09-11 02:10 | godot #128 — `JumpModule` 스켈레톤(슬롯·`ctx.anim` 재사용·`jump` 라이브러리·`Airborne` 등록, export 4종) + `airborne_state.gd` 껍데기(중력·blend·move_and_slide, 전이는 모듈 몫) + `bb.airborne`(writer JumpModule) + host `_airborne` getter + 플러그인 기본 액션 `jump`=Space. `test_jump` 격리·부착·Interaction 공존 17건. 게이트 10종 green | [#128](https://github.com/align-seongjun/motion-lab-godot/issues/128) · `godot 515324c` |
+| 2026-09-11 02:17 | godot #129 — (1) `host._input_wish()` 리팩토링(이동 4액션 host 로, 동작 무변경 `3e71dee`) (2) 이륙(pre)·걸어나감/착지(post) 모듈 훅, `jump()`/`jumped`/`landed`, 착지 클립 중 이동 시 컷, `Airborne` 가속 조향(cap = max(이륙, walk)·놓으면 관성·facing 지상 규칙). 스크래치 드라이버: Space→같은 프레임 Airborne, 정점 1.12 m, 0.97 s 뒤 착지→`Jump_Land`, 달리기 점프 관성 3.5 유지, 역입력 6 m/s² 감속. ADR-019 결정 3 표 "이륙 프레임은 Airborne 이 돈다" 로 정정. 게이트 10종 green | [#129](https://github.com/align-seongjun/motion-lab-godot/issues/129) · `godot 6906b2c` |

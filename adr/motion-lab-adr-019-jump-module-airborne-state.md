@@ -85,15 +85,19 @@ enhanced movement 몫([ADR-012] 가 basic 에서 빼며 위임)이라 지금 즉
 | 훅 | `Locomotion` 중 | `Airborne` 중 |
 |----|----------------|--------------|
 | `physics_pre` | `jump` just_pressed + (접지 or 코요테 창 `_air_time <= coyote_time`) → `velocity.y = jump_velocity`, `_jump_lock = JUMP_LOCKOUT`, `bb.airborne = true`, `Jump_Start → Jump_air(hold)` 체인 재생, `transition_to(&"Airborne")` | (없음) |
-| 상태 `physics_process` | Locomotion 평소대로 — 이륙 프레임엔 아직 `is_on_floor()` 참이라 중력 없이 x/z 대입 + `move_and_slide` 가 상향 속도를 그대로 싣는다 | 중력 + 가속 조향(결정 4, `bb.move_wish` 갱신 + facing) + `blend_position` + `move_and_slide`. 점프 키 안 읽음 |
+| 상태 `physics_process` | Locomotion 평소대로. **이륙 프레임은 이미 Airborne 이 돈다**(pre 에서 전이 — [ADR-014]) — 아직 `is_on_floor()` 참이라 중력 없이, 직전 프레임의 x/z 그대로 `move_and_slide` 가 상향 속도를 싣는다 | 중력 + 가속 조향(결정 4, `bb.move_wish` 갱신 + facing) + `blend_position` + `move_and_slide`. 점프 키 안 읽음 |
 | `physics_post` | `_air_time` 갱신(접지면 0, 아니면 `+= delta`). `not on_floor and _air_time > coyote_time` → **걸어나감**: `bb.airborne = true`, `Jump_air` hold, `transition_to(&"Airborne")` | `_jump_lock -= delta`. `is_on_floor() and _jump_lock <= 0` → **착지**: 정지 중이면 `Jump_Land` 단발 / 이동 중이면 `stop()`(착지 클립이 이동 위에 얹혀 미끄러지는 것 방지 — 레거시 #44), `bb.airborne = false`, `transition_to(&"Locomotion")` |
 
 모듈 훅에서 전이하면 그 프레임 상태 `physics_process` 는 이미(post) 또는 곧(pre) 정확히
 1회 돈다 — [ADR-014](motion-lab-adr-014-one-transition-per-frame) 그대로. 이륙을 `pre` 에
 두는 건 같은 프레임 `move_and_slide` 가 상향 속도를 싣게 하려는 것이고(레거시
-`_try_leave_ground` 가 `_move` 앞에서 하던 것과 같은 타이밍), 착지·걸어나감을 `post` 에
+`_try_leave_ground` 가 `_move` 앞에서 하던 것과 같은 타이밍 — 다만 그 프레임을 도는 건
+Locomotion 이 아니라 Airborne 이다, Interaction 의 E 와 같은 꼴), 착지·걸어나감을 `post` 에
 두는 건 `move_and_slide` 직후의 신선한 `is_on_floor()` 를 쓰려는 것이다. 레거시가 "플래그를
-세운 다음 프레임 최상단 가드가 전이" 하던 것보다 한 프레임 이르다.
+세운 다음 프레임 최상단 가드가 전이" 하던 것보다 한 프레임 이르다. 게임 훅으로 `jumped`/
+`landed` 시그널과 키 대신 부르는 `jump()` 를 둔다(`InteractionModule` 의 `interacted`/
+`interact()` 와 같은 표면). 착지 클립 중 움직이기 시작하면 클립을 걷는다(이동 위에 얹혀
+미끄러지지 않게 — 레거시엔 없던 처리).
 
 - **코요테 타임** 0.2 s(레거시 `COYOTE_TIME`): 턱에서 막 벗어난 뒤에도 점프를 받는다(#41).
   같은 값이 "이보다 짧은 체공은 낙하가 아니다" 의 임계 — 경사에서 한 프레임 뜨는 경우가
