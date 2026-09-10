@@ -140,5 +140,7 @@ writer 1개" 규약([ADR-010])은 그대로다 — 다만 **필드 집합이 정
 
 - step-up 을 코어에 다시 넣기로 하면, 이번엔 climb-latch(콜라이더를 몇 프레임에 걸쳐
   올리는 짧은 상태)로 구현하고 `test_training_basic.gd` 에 부드러운 상승 궤적 단언을 건다.
+  → **2026-09-10 [ADR-018](motion-lab-adr-018-step-up-module-vertical-only)**: 코어 복귀 안 함 —
+  `StepUpModule` 로 결정(부드러운 상승 궤적 단언은 그쪽 #91 이 진다).
 - 다운스트림 다수가 basic 만으로 문턱 처리를 요구하면 `StepUpModule` 을 표준 배포에
   포함할지 재검토.

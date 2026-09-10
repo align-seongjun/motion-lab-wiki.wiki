@@ -44,13 +44,13 @@ seam 2개를 함께 갚아야 한다).
 
 | 능력 | 개념 복잡도 | 구현 난이도 | 되살릴 seam | 클립 | 포팅 원본 |
 |------|-------------|-------------|-------------|------|-----------|
-| 지형 오르기(step-up / climb-latch) | 중 | 중 — seam 0, **설계 미정이 리스크** | 없음 | `climbup-1m` | 폐기된 `_try_step_up`(반면교사) |
+| 지형 오르기(step-up) | 중 | 중 — [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) `StepUpModule`, 상태 없이 수직 속도만 주입 | `bb.move_wish` 1필드(writer LocomotionState) | **없음** — Locomotion 블렌드 그대로(`climbup-1m` 은 파쿠르로) | `_try_step_up` 감지 5조건 재사용, 순간이동 한 줄만 교체 |
 | 점프 | 낮 | 높 — seam 2개 상환 | ActionAnim+트리, leave-ground, bb 3필드 | `jump-start`/`jump-air`/`jump-land` | `states/airborne_state.gd` 82줄 |
 | 가속·모멘텀(enhanced movement) | 낮 | 낮 — 신규, seam 0 | 없음 | 기존 BlendSpace | 없음(신규) |
 | 크라우치 | 낮 | 낮~중 | 입력 라우터 | `crouch-idle`/`crouch-walk` | `_free_input` 일부 |
 | 슬라이드 | 중 | 중 | 입력 라우터, Action | `slide-start`/`slide`/`slide-exit` | `states/slide_state.gd` 61줄 |
 | 수영 | 중 | 중~높 | 물 감지 마이크로 모듈, 부력 | `swim-fwd`/`swim-idle` | 부력 분기(locomotion/airborne) |
-| 파쿠르(mantle/vault/hang) | 높 | 높 — 부채꼴 레이, 점프키 우선권 | leave-ground(점프 뒤) | `climbup-1m`, `ledge-hang`(m2m) | `ledge_sensor.gd` 121 + `climb_state` 80 + `hang_state` 58 |
+| 파쿠르(mantle/vault/hang) | 높 | 높 — 부채꼴 레이, 점프키 우선권 | leave-ground(점프 뒤) | `climbup-1m`(지형 오르기에서 이관, [ADR-018]), `ledge-hang`(m2m) | `ledge_sensor.gd` 121 + `climb_state` 80 + `hang_state` 58 |
 | 스탠스 전환 | 중 | 중~높 | `STANCES` 데이터화, Transition 노드, 입력 | 12스탠스 클립군 | `_set_stance` + 원본 `AnimSet` |
 | 감정표현 | 낮 | 낮 (Action seam 이후) | Action, 입력 | `dance-simple`/`yes`/`idle-talking` | `_emote_input` |
 | 전투 | 높 | 높 — 히트박스·더미 필요 | Action, 입력 | `sword-*`/`punch-jab`/`shield-*`/`spell-*` | `combat.gd` 165 + `combo_state` 101 |
@@ -67,10 +67,10 @@ M3 이후가 전부 싸진다.
 ### M1 — 수직 이동 I: 지형 오르기
 
 계단·연석·턱을 넘는다. [ADR-012]가 명시적으로 남긴 숙제이며 [#75]가 그 설계 이슈다.
-seam을 하나도 건드리지 않아 basic 위에 순수 가산이고, 육안 검증이 즉시 가능하다.
+seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육안 검증이 즉시 가능하다.
 
-- 설계 결정(ADR): climb-latch를 코어에 되돌릴지 `StepUpModule`로 뗄지 — [#75]
-- 검증 지형: `training_basic.tscn`에 단차 계단·연석·넘을 수 없는 벽 추가
+- 설계 결정(ADR): ~~climb-latch를 코어에 되돌릴지 `StepUpModule`로 뗄지~~ → [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) `StepUpModule`, FSM 상태 없이 `physics_pre` 에서 `velocity.y` 만 주입(수평은 Locomotion 불변), 클립 없음 — [#75]
+- 검증 지형: `training_basic.tscn`에 연석(0.15)·상한 초과 턱(0.7) 추가(계단 0.5×3·벽 1.2 는 이미 있음)
 - 모듈 스켈레톤: 노드를 빼면 basic 그대로(에러 0)임을 격리 테스트로 고정
 - 오르기 구현: 결정된 방식대로. **ADR-012가 폐기한 "한 프레임 순간이동"을 재현하지 않는다**
 - 헤드리스 테스트: 낮은 단차 오름 / 높은 턱 막힘 / y 튐 임계
