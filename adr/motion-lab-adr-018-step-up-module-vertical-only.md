@@ -1,9 +1,9 @@
 # ADR-018: 계단·연석은 `StepUpModule` — 수직 성분만 부드럽게 올리고, 수평 이동은 Locomotion 그대로
 
 > 최초 작성일: 2026-09-10
-> 상태: Proposed — [Phase 10 M1](motion-lab-plan-phase-10) 설계 이슈 godot [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75).
-> 구현은 [#88](https://github.com/align-seongjun/motion-lab-godot/issues/88)~[#92](https://github.com/align-seongjun/motion-lab-godot/issues/92),
-> Accepted 는 #92 마감(육안 확인) 때.
+> 상태: Accepted — 구현 완료 2026-09-11 ([Phase 10 M1](motion-lab-plan-phase-10), godot
+> [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75)·[#88](https://github.com/align-seongjun/motion-lab-godot/issues/88)~[#92](https://github.com/align-seongjun/motion-lab-godot/issues/92)·[#123](https://github.com/align-seongjun/motion-lab-godot/issues/123)).
+> 육안 2차(선행 감지 후) "확실히 부드러워졌다" 로 확인.
 > **2026-09-11 개정(결정 2 감지 시점, [#123](https://github.com/align-seongjun/motion-lab-godot/issues/123))**:
 > #92 육안 1차에서 riser 앞 멈칫(트레이드오프 1항)이 어색하다는 판정 → 감지를 "막힌 뒤"에서
 > "닿기 전"으로 옮겨 멈칫을 없앴다. 수직만 주입·상태 없음·`step_time` 단일 노브는 그대로.

@@ -66,6 +66,9 @@ M3 이후가 전부 싸진다.
 
 ### M1 — 수직 이동 I: 지형 오르기
 
+> **완료 2026-09-11** — [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) Accepted,
+> godot `feat/phase-10-m1-step-up`(#75·#88~#92·#123), FR-ML-036. 육안 2차 통과.
+
 계단·연석·턱을 넘는다. [ADR-012]가 명시적으로 남긴 숙제이며 [#75]가 그 설계 이슈다.
 seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육안 검증이 즉시 가능하다.
 

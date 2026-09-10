@@ -30,6 +30,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 - FR-ML-033(P1) 1인칭/3인칭 양용 — 카메라 시점과 몸 정면 정책이 독립 파라미터([ADR-015](motion-lab-adr-015-dual-pov-facing-policy))
 - FR-ML-034(P1) 방향별 이동 속력 상한 = 블렌드 껍질 반경(옆·뒤는 walk, 앞 대각은 3단 gait)
 - FR-ML-035(P1) 1인칭에서 자기 몸 처리 2모드(`HIDE_BODY`/`HIDE_HEAD`)
+- FR-ML-036(P1) 계단·연석 걸어 넘기 — opt-in `StepUpModule`: 수직만 부드럽게, 수평 Locomotion 불변, 상태 없음, 닿기 전 선행 감지([ADR-018](motion-lab-adr-018-step-up-module-vertical-only))
 
 자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
 

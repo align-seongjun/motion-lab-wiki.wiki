@@ -47,6 +47,7 @@ cd godot-test
 /Applications/Godot.app/Contents/MacOS/Godot --path . --editor
 ```
 - **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인.
+- **`scenes/training_step_up.tscn`**: `StepUpModule` 검증 씬([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)) — x=-8 연석 0.15→0.3·x=0 계단 0.5×3(파랑, 넘음) / x=8 턱 0.7·x=16 벽 1.2(빨강, 막힘). basic 씬은 불변.
 - **이전 세트장** — `scenes/_legacy/playground.tscn`(통합 순회), `scenes/_legacy/training/hub.tscn`(훈련장 허브 5종), `scenes/_legacy/inspector/clip_inspector.tscn`(클립 육안 검증)은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 아카이브. 능력 모듈 on-demand 포팅 시 참조([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds) · [motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
 
 ## 플레이어 코드 레이아웃
@@ -87,6 +88,8 @@ addons/motion_lab/
     camera_rig.gd        CamPivot 3인칭 카메라
   modules/
     locomotion_module.gd  LocomotionModule — basic tier 유일 능력
+    interaction_module.gd InteractionModule — opt-in, E → 단발 클립 + 이동 잠금 (ADR-017)
+    step_up_module.gd     StepUpModule — opt-in, 계단·연석 수직 성분만 주입, 상태 없음 (ADR-018)
   states/
     locomotion_state.gd   basic LocomotionState (class_name 없음)
   scenes/

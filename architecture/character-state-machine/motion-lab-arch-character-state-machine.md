@@ -33,7 +33,8 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig)
   └─ Modules (Node)
        ├─ LocomotionModule     (basic tier — player_basic.tscn 에 유일)
-       └─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
+       ├─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
+       └─ StepUpModule         (opt-in, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
 
    ParkourModule / JumpModule / SwimModule / StanceModule / CombatModule / EmoteModule
    는 ADR-011로 on-demand 포팅 대상(현재 미존재).
@@ -46,6 +47,15 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
 없을 때만 생성·생성자만 `tick`) + 상태 등록을 한다. 게임 훅은 `interacted` 시그널과 `interact() -> bool`
 뿐 — 대상 탐지·오브젝트 로직은 애드온 밖. 입력 라우터가 없어 `physics_pre` 에서 `Locomotion` 일 때만
 직접 전이한다(두 번째 자유 입력 모듈이 오면 라우터로 이관).
+
+**`StepUpModule`**([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)) — 계단·연석(`max_step_height`
+0.5 이하)을 걸어 넘는다. **상태가 없다**: 오르는 동안에도 `Locomotion` 이고 수평 경로(입력 → gait →
+`_move` → facing → blend → `move_and_slide`)는 불변, 모듈은 `physics_pre` 에서 `velocity.y` 만 주입한다
+(`global_position` 쓰기 없음). `physics_post` 가 이동 중 발 앞 전방 레이로 riser 면을 찾아, 면이
+`body_radius + hspeed × step_time` 안이면 latch — 닿기 전에 올리기 시작해 접촉 시점에 바닥이 모서리
+위라 수평이 안 멈춘다(#123). 진행 방향은 `bb.move_wish`(writer `LocomotionState`)로 읽는다 — 이 모듈이
+연 seam 은 그 필드 하나. 클립 없음(Locomotion 블렌드 그대로). 촘촘한 계단(디딤판 < 선행 거리)은
+레벨 쪽 램프 콜라이더 몫.
 
 - `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
   `physics_pre → machine.physics_process → physics_post` → `reset` 구동한다.
@@ -61,8 +71,10 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   WASD 이동 + 3인칭 카메라 + 진행방향 회전 + 중력/접지 + `move_and_slide` +
   `blend_position` + 걸을 수 있는 경사. **계단·연석·턱은 못 넘는다**(step-up 없음, `#43`
   되돌림). 점프·파쿠르·수영·상호작용·전투·스탠스·감정표현과 함께 수직 이동은 전부
-  opt-in 모듈. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
-  `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)).
+  opt-in 모듈 — 계단·연석은 `StepUpModule`([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)),
+  나머지 수직 이동은 미포팅. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
+  `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)) +
+  `scenes/training_step_up.tscn`(step-up 레인, basic 씬 불변).
 
 배포(ADR-011): Stage A가 basic tier를 애드온으로 세운 뒤, 모놀리식 `scenes/player/` +
 Phase 6/8 검증 레이어는 `scenes/_legacy/`로 통째 아카이브했다. `test_playground.gd`
