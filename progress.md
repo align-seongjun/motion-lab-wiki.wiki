@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 14:20 기준_
+_2026-09-10 14:50 기준_
 
 - **[Phase 11 — 1인칭/3인칭 양용 컨트롤러](plan/phase-11/motion-lab-plan-phase-11.md)** 완료 — task 11-1~11-12, [PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109) · [blender PR #6](https://github.com/align-seongjun/motion-lab-blender/pull/6) 머지, 마일스톤 둘 다 닫힘
-- **다음**: [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 번들 재편 진행 중 — blender 2건·godot #110·#111 완료, 마감 [#112](https://github.com/align-seongjun/motion-lab-godot/issues/112). 그 뒤 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10) 또는 ADR-017(퍼즐 장르 가정 → 상호작용 3동사 선행, 미작성)
-- **브랜치**: `blender chore/adr-016-tier-bundles@6efd45e` · `godot chore/adr-016-tier-bundles@d50600e` · `wiki master` 미push 35건 — godot `project.godot` 빈 줄 1개 미커밋(에디터 노이즈)
+- **다음**: [ADR-016](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md) 마감 대기 — **사용자 육안**(`training_basic.tscn` 4 gait + strafe 3 + 대각, 베이크된 옆·뒤 클립) → [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) 머지(사용자) → 로컬 동기화·마일스톤 닫기. 그 뒤 ADR-017(퍼즐 장르 가정 → 상호작용 3동사 선행, 미작성) 또는 [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md)
+- **브랜치**: `blender chore/adr-016-tier-bundles@6efd45e` (PR #9, push됨) · `godot chore/adr-016-tier-bundles@d50600e` (PR #113, push됨) · `wiki master` 미push 37건
 
 ---
 
@@ -189,3 +189,4 @@ _2026-09-10 14:20 기준_
 | 2026-09-10 13:40 | B2 `build-bundle.py` — `basic.glb` 7클립. ADR-016 전제 정정: 세 스켈레톤 rest 변환이 다름 → m2m 릭이 아니라 **팩 armature 위에서** `COPY_TRANSFORMS`+visual 베이크, `head_leaf` connected 해제. 풀 대비 <0.001mm·<0.05° | [blender#8](https://github.com/align-seongjun/motion-lab-blender/issues/8) · `blender 6efd45e` |
 | 2026-09-10 13:55 | G1 — 애드온 `basic.glb` 하나(`libraries/basic`, 참조 `basic/…` 11곳), 풀 glb `assets/pool/` 이동, 애드온 에셋 6.2→0.9 MB. 게이트 5/5 + 반입 검증 OK | [#110](https://github.com/align-seongjun/motion-lab-godot/issues/110) · `godot b5a58b5` |
 | 2026-09-10 14:20 | G2 — `test_bundle_parity.gd`: `GLTFDocument` 전 트랙으로 `basic.glb` 7클립 vs 풀 원본(위치 1mm·회전 1°, 실측 바닥 0.000mm·0.35°) + 애드온 용량 ≤1.5MB. 게이트 6/6 | [#111](https://github.com/align-seongjun/motion-lab-godot/issues/111) · `godot d50600e` |
+| 2026-09-10 14:50 | ADR-016 마감 문서 — 위키 14파일(setup·asset-lifecycle·requirements·glossary·ADR-016 전제 정정) + PR 2건 오픈. 육안·머지는 사용자 | [#112](https://github.com/align-seongjun/motion-lab-godot/issues/112) · `wiki 60cefdc` · [PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) · [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) |
