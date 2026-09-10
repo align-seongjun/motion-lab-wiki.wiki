@@ -22,3 +22,9 @@
 - 검증 씬 토글: **I** = 시점 · **O** = facing (검증 씬 전용 액션).
 
 자세히: [motion-lab-guide-dual-pov](motion-lab-guide-dual-pov)
+
+## 모듈 검증 씬
+- 모듈마다 검증 씬 하나(`scenes/training_<모듈>.tscn`), `Player/Modules` 는 **basic + 그 모듈만**. 지형은 basic 이 다닐 수 있게(덱 진입은 계단이 아니라 경사로) — baseline 비교가 성립하도록.
+- 모듈 조합은 이 씬들에서 보지 않는다 — 경계 조건은 헤드리스 단언이 고정하고, 눈으로 보는 조합은 별도 복합 검증 씬(백로그).
+
+자세히: [motion-lab-guide-module-scenes](motion-lab-guide-module-scenes)
