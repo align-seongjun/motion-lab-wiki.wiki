@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 00:50 기준_
+_2026-09-11 01:20 기준_
 
 - **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 완료 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) Accepted. `InteractionModule`(E → `interaction/Interact` 단발 클립 + 이동 잠금 + `interacted`/`interact()`), Action seam 최소형(`ActionAnim` + `ensure_action_slot`), `interaction.glb`, 게이트 7종 + 반입 검증. [godot PR #122](https://github.com/align-seongjun/motion-lab-godot/pull/122) · [blender PR #11](https://github.com/align-seongjun/motion-lab-blender/pull/11) 머지, 이슈 9건 종료, 마일스톤 godot 14 · blender 3 닫음(2026-09-10)
-- **다음**: [Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md) — [#90](https://github.com/align-seongjun/motion-lab-godot/issues/90) 오르기 구현(`step_up_module.gd` 훅 채우기: `physics_post` 감지 5조건 → latch, `physics_pre` 에서 `velocity.y` 만 주입, `global_position` 쓰기 금지). 설계 [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md)(Proposed). 이후 #91 헤드리스 → #92 마감(ADR Accepted) ([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10))
-- **브랜치**: `blender main@564dba6` · `godot feat/phase-10-m1-step-up@b5773c2`(미push) · `wiki master` 미push 17건
+- **다음**: [Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md) — [#91](https://github.com/align-seongjun/motion-lab-godot/issues/91) 헤드리스 단언(`test_training_step_up.gd` 부착 절에 얹기: 연석·계단 오름 + 상승 중 프레임당 Δy ≤ rise_speed·δ+ε·단조 / 턱 0.7·벽 1.2 latch 0 / `is_stepping` 관측). #90 실측: riser당 latch 11프레임, max|Δy| 상승 중 0.056(계단)·0.037(연석). 이후 #92 마감(육안 + ADR-018 Accepted) ([마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10))
+- **브랜치**: `blender main@564dba6` · `godot feat/phase-10-m1-step-up@229970c`(미push) · `wiki master` 미push 18건
 
 ---
 
@@ -208,3 +208,4 @@ _2026-09-11 00:50 기준_
 | 2026-09-10 21:40 | #75 — ADR-018 초안(Proposed): 위치/메커니즘 두 축 분리, `StepUpModule` + 수직 속도 주입만(수평 Locomotion 불변), `bb.move_wish` 1필드, 클립 없음. ADR-012 번복 조건·Phase 10 seam 표 정정 | [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75) · `wiki 2b53fb6` |
 | 2026-09-11 00:20 | #88 — `training_step_up.tscn` 별도 씬(basic 씬 불변, 사용자 결정): 연석 0.15→0.3·계단 0.5×3·턱 0.7·벽 1.2 + `test_training_step_up.gd`(레인 계약·모듈 없는 baseline) 게이트 등록, 8/8 green. ADR-018 결정 6·계획 정정 | [#88](https://github.com/align-seongjun/motion-lab-godot/issues/88) · `godot 536b174` · `wiki 93bdb6a` |
 | 2026-09-11 00:50 | #89 — `StepUpModule` 스켈레톤(export 5종·`is_stepping`, 훅 no-op) + `bb.move_wish` 필드(writer LocomotionState, `exit()` 에서 클리어) + 씬 노드 부착, 테스트 24건 green(authoring 계약·baseline·부착) | [#89](https://github.com/align-seongjun/motion-lab-godot/issues/89) · `godot b5773c2` |
+| 2026-09-11 01:20 | #90 — `StepUpModule` 훅 구현: 감지 5조건(원본 재사용) → `velocity.y` 만 주입, 위치 쓰기 없음. 드라이브 중 결함 2건 수정(해제 시 상향 속도 끊기 — 안 끊으면 +0.6 탄도 / 마지막 프레임 클램프 + ε 해제 — 안 하면 2cm 호버). 계단 0.5→1.0→1.5·연석 0.15/0.3 넘음, 턱 0.7·벽 1.2 막힘. 게이트 8종 green | [#90](https://github.com/align-seongjun/motion-lab-godot/issues/90) · `godot 229970c` |
