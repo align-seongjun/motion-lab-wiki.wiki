@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 18:05 기준_
+_2026-09-10 18:30 기준_
 
 - **[ADR-016 — tier 번들 재편](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md)** 완료 — 애드온 `basic.glb` 하나(0.9 MB), 풀은 `assets/pool/`, 정합성 게이트. [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) 머지, 마일스톤 둘 다 닫힘. Phase 11은 그 전에 마감([PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109))
-- **다음**: **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 진행 중 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [godot 마일스톤 14](https://github.com/align-seongjun/motion-lab-godot/milestone/14)(#114~#121) · [blender 마일스톤 3](https://github.com/align-seongjun/motion-lab-blender/milestone/3)(#10). M1(12-1~12-3) 완료 → **다음 12-4** [#116](https://github.com/align-seongjun/motion-lab-godot/issues/116)(`modules/interaction_module.gd` — setup 순서 a~d, `interacted`/`interact()`, `motion_lab.gd` interact:E). [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로
-- **브랜치**: `blender feat/phase-12-interaction@ccf854e`(main@94029a6) · `godot feat/phase-12-interaction@17469f4`(main@b73c7a1) · `wiki master` 미push 43건
+- **다음**: **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 진행 중 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [godot 마일스톤 14](https://github.com/align-seongjun/motion-lab-godot/milestone/14)(#114~#121) · [blender 마일스톤 3](https://github.com/align-seongjun/motion-lab-blender/milestone/3)(#10). 12-1~12-5 완료 → **다음 12-6** [#118](https://github.com/align-seongjun/motion-lab-godot/issues/118)(`tests/test_interaction.gd` 격리 + 골든패스, `run.sh` 등록 — 스크래치 스모크 `module_smoke.gd` 를 정식화). [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로
+- **브랜치**: `blender feat/phase-12-interaction@ccf854e`(main@94029a6) · `godot feat/phase-12-interaction@fb5c444`(main@b73c7a1) · `wiki master` 미push 44건
 
 ---
 
@@ -197,3 +197,4 @@ _2026-09-10 18:05 기준_
 | 2026-09-10 17:20 | Phase 12 마일스톤·이슈 9건 생성(보드 등록) · 12-1 — `clips.py` TIERS `interaction`, `interaction.glb` 빌드(86.6 KB · 1클립 · 66본) | [blender #10](https://github.com/align-seongjun/motion-lab-blender/issues/10) · `blender ccf854e` |
 | 2026-09-10 17:40 | 12-2 — `interaction.glb` 반입(`.import` animation_library), `test_bundle_parity` 번들 목록화(basic 7 + interaction 1, 애드온 998 KB). 게이트 6/6 | [#114](https://github.com/align-seongjun/motion-lab-godot/issues/114) · `godot 9d99b9f` |
 | 2026-09-10 18:05 | 12-3 — 최소형 `ActionAnim` + `AnimSet.ensure_action_slot()`(멱등, `build()` 무변경), 격리 ALLOWED. 헤드리스 스모크: OneShot 활성·포즈 변화·2.5 s 후 종료. 게이트 6/6 | [#115](https://github.com/align-seongjun/motion-lab-godot/issues/115) · `godot 17469f4` |
+| 2026-09-10 18:30 | 12-4·12-5 — `InteractionModule`(setup: 슬롯·번들·`ctx.anim`·상태 / E → `interacted` + 전이 / `interact()`) + `InteractionState`(이동 잠금, 클립 끝나면 복귀), `motion_lab.gd` interact:E. 스모크: 3.5→0.0 m/s, 연타 무시, 복귀 후 재이동. 게이트 6/6 | [#116](https://github.com/align-seongjun/motion-lab-godot/issues/116) [#117](https://github.com/align-seongjun/motion-lab-godot/issues/117) · `godot fb5c444` |
