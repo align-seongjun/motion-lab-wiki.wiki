@@ -7,7 +7,7 @@
 
 ### FR-ML-090: 출처 라이선스 파일 동봉
 - **우선순위**: P0
-- **설명**: 외부 에셋을 들여올 때는 해당 에셋 폴더에 `LICENSE-{제작자}.txt` 형식으로 원본 라이선스를 함께 보관한다(예: `godot-test/assets/animations/LICENSE-mesh2motion.txt`). 벤더링한 원본 트리는 `blender/vendor/mesh2motion/SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을 명기한다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
+- **설명**: 외부 에셋을 들여올 때는 해당 에셋 폴더에 `LICENSE-{제작자}.txt` 형식으로 원본 라이선스를 함께 보관한다(예: `godot-test/addons/motion_lab/assets/LICENSE-mesh2motion.txt`). 벤더링한 원본 트리는 `blender/vendor/mesh2motion/SOURCES.md`에 upstream URL·커밋 SHA·파일별 라이선스·제외 항목을 명기한다([motion-lab-adr-003-mesh2motion-animation-source](motion-lab-adr-003-mesh2motion-animation-source)).
 - **수용 기준**: 3rd-party 에셋 폴더마다 라이선스 파일이 존재하고, 벤더 디렉토리에 `SOURCES.md`가 존재한다.
 
 ### FR-ML-091: 현재 사용 중인 외부 에셋

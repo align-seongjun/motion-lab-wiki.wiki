@@ -1,7 +1,13 @@
 # ADR-016: 애드온 에셋을 tier별 번들 1개로 재편한다 (출처는 빌드 안쪽으로)
 
 > 최초 작성일: 2026-09-09
-> 상태: Accepted — 구현은 Phase 11 완료 후 · Phase 10 착수 **전**
+> 상태: Accepted — 구현 완료 2026-09-10 (blender [#7](https://github.com/align-seongjun/motion-lab-blender/issues/7)·[#8](https://github.com/align-seongjun/motion-lab-blender/issues/8), godot [#110](https://github.com/align-seongjun/motion-lab-godot/issues/110)~[#112](https://github.com/align-seongjun/motion-lab-godot/issues/112))
+> **2026-09-10 전제 정정**: "세 파일의 deform 66본이 완전히 동일" 은 이름·순서·계층까지만
+> 참이다 — **rest 변환은 다르다**(translation 59본·rotation 62본). glTF 트랙이 절대 로컬
+> 변환이라 재생에는 문제가 없었지만, Blender 베이크는 rest 기준 델타를 기록하므로 M2M 릭
+> 위에서 구운 것을 팩 armature 로 옮기면 어긋난다(spine_01 34 mm). 구현은 팩 armature 를
+> M2M 릭에 `COPY_TRANSFORMS` 로 붙여 **팩 armature 위에서** 굽는 방식이다 — 아래 "두 출처를
+> 한 번들에 합치는 방법" 의 `clear_constraints` 서술은 이 정정으로 읽는다.
 > 개정 대상: [ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)의
 > 런타임 패키징 하위 결정(애드온이 출처별 라이브러리 2개를 싣고 코드가
 > `quaternius/{클립}`·`m2m/{클립}`으로 참조). 빌드 측 출처 분리는 유지된다.

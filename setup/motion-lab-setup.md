@@ -8,31 +8,35 @@
 - `blender/`·`godot-test/`는 각각 독립 git 저장소다([motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)).
 
 ## 에셋 빌드(Blender → Godot)
-`blender/`의 `.blend`를 `.glb`로 내보내 `godot-test/assets/`에 반영한다. 자동 동기화는 없고 스크립트 3개를 수동 실행한다([motion-lab-guide-asset-lifecycle](motion-lab-guide-asset-lifecycle), `blender/PIPELINE.md`):
+`blender/`의 `.blend`를 `.glb`로 내보내 `godot-test/`에 직접 쓴다. 자동 동기화는 없고 스크립트 4개를 수동 실행한다([motion-lab-guide-asset-lifecycle](motion-lab-guide-asset-lifecycle), `blender/PIPELINE.md`). 출력은 두 층이다([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)) — **애드온이 싣는 것**(`addons/motion_lab/assets/`)과 **풀**(`assets/pool/`, 참고·정합성 비교용):
 
 ```
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 cd blender
-$BLENDER -b --python scripts/build-quaternius.py                       # → godot-test/assets/animations/quaternius.glb (82 클립)
-$BLENDER -b --python scripts/build-m2m.py                              # → godot-test/assets/animations/m2m.glb (4 클립)
-$BLENDER -b characters/mannequin.blend --python scripts/build-character.py  # → godot-test/assets/characters/mannequin.glb
+$BLENDER -b --python scripts/build-bundle.py -- basic                  # → godot-test/addons/motion_lab/assets/basic.glb (7 클립, 애드온)
+$BLENDER -b characters/mannequin.blend --python scripts/build-character.py  # → godot-test/addons/motion_lab/assets/mannequin.glb (메시)
+$BLENDER -b --python scripts/build-quaternius.py                       # → godot-test/assets/pool/quaternius.glb (82 클립, 풀)
+$BLENDER -b --python scripts/build-m2m.py                              # → godot-test/assets/pool/m2m.glb (7 클립, 풀)
 ```
-클립을 추가/수정하면 해당 `.glb`만 재빌드하고, 이후 헤드리스 게이트로 회귀를 확인한다.
+클립을 손질하면 그 클립이 속한 **풀과 번들 둘 다** 재빌드하고(정합성 테스트가 둘을 비교한다), 이후 헤드리스 게이트로 회귀를 확인한다. 어떤 클립이 어느 번들에 들어가는지는 `blender/scripts/clips.py`의 `TIERS`가 단일 소스다.
 
 ## 헤드리스 검증 게이트
 ```
 cd godot-test
-bash tests/run.sh                 # --import + 테스트 4종 + 경고 게이트, 종료 코드 0 = 통과
+bash tests/run.sh                 # --import + 테스트 6종 + 경고 게이트, 종료 코드 0 = 통과
 GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 ```
 - 통과: 마지막 줄 `run.sh: 전부 통과 (실패 0 / 경고 0)`, 종료 코드 0.
-- 게이트 4종(ADR-011로 basic tier 전용으로 축소):
+- 게이트 6종(ADR-011로 basic tier 전용으로 축소; `tests/run.sh`의 `TESTS` 배열이 정본):
   ```
-  $GODOT --headless --path . --script tests/test_motion_lab_assets.gd  # 벤더 glb ↔ res://assets 바이트 동일성
-  $GODOT --headless --path . --script tests/test_basic_player.gd       # basic tier 조립·opt-out 스모크
+  $GODOT --headless --path . --script tests/test_state_machine.gd      # FSM 전이 시맨틱
+  $GODOT --headless --path . --script tests/test_basic_player.gd       # basic tier 조립·opt-out 스모크 + 옆·뒤 클립 반입
   $GODOT --headless --path . --script tests/test_module_isolation.gd   # 모듈/상태 class_name 결합 차단
   $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·경사·수직장애물 막힘
+  $GODOT --headless --path . --script tests/test_camera_rig.gd         # 카메라 리그 캡처 opt-out·시점 모드
+  $GODOT --headless --path . --script tests/test_bundle_parity.gd      # basic.glb ↔ assets/pool 원본 본 트랙 수치 일치 + 애드온 용량 상한 (ADR-016)
   ```
+- 반입 검증: `bash tests/verify_addon_import.sh` — 빈 프로젝트에 `addons/motion_lab/` 폴더만 복사해 걷기·2D 블렌드까지 확인(#96).
 - 이전 검증 레이어의 테스트(`test_playground`/`test_stage`/`test_training_grounds`/`test_clips`/`test_clip_probe_smoke`/`test_clip_inspector`)와 `tests/golden/clip_metrics.json`은 `tests/_legacy/`로 아카이브됐다([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)). 게이트에서 제외이며 유지보수 대상이 아니다.
 - 리그·애니메이션·구역을 바꾼 뒤에는 반드시 재실행한다([motion-lab-req-validation](motion-lab-req-validation)).
 - **주의**: Godot 에디터를 열어둔 채 `run.sh`/`--import`를 돌리면 락 경합으로 멈출 수 있다 — 게이트용으로는 에디터를 닫는다. `class_name`을 새로 추가한 직후엔 `--import` 1회가 필요하다.
@@ -88,7 +92,7 @@ addons/motion_lab/
   scenes/
     player_basic.tscn     Player(player_host) + Modules/LocomotionModule
   assets/
-    mannequin.glb / quaternius.glb / m2m.glb   res://assets/** 의 바이트 동일 사본
+    mannequin.glb / basic.glb   blender 빌드 산출물 (풀 quaternius.glb·m2m.glb 는 애드온 밖 res://assets/pool/)
     LICENSE-quaternius.txt / LICENSE-mesh2motion.txt
 ```
 

@@ -3,7 +3,7 @@
 > **통합 스냅샷**: 전체 아키텍처를 한 파일에서 보는 스냅샷입니다. 세분화 원본은 [architecture-index](architecture-index)를 참조하세요.
 
 ## 기술 스택
-Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Mesh2Motion `mesh2motion-assets`(CC0 리그·메시·애니 소스, `rig-human.blend` 수제 컨트롤 릭). 애니는 출처별 2개 `.glb`로 빌드 — `quaternius.glb` + `m2m.glb`, 둘 다 `blender/animations/<출처>/` 클립별 `.blend`에서([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
+Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷) + Git LFS(바이너리 관리) + Mesh2Motion `mesh2motion-assets`(CC0 리그·메시·애니 소스, `rig-human.blend` 수제 컨트롤 릭). 애니 소스는 출처별 `blender/animations/<출처>/` 클립별 `.blend`([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files))이고, 애드온이 싣는 것은 tier별 번들 `.glb` 하나(`basic.glb`, 참조 `basic/{클립}`) — 출처는 빌드 안쪽에서 끝나고 풀 `.glb`는 애드온 밖 `assets/pool/`에 남는다([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)). 자세히: [motion-lab-arch-tech-stack](motion-lab-arch-tech-stack)
 
 ## 멀티 레포 구조
 `blender/`·`godot-test/`는 private, 위키는 별도 public carrier repo(`motion-lab-wiki`)의 Wiki로 공개한다. 컨테이너 디렉토리(`02-motion-lab/`)는 git 저장소가 아니며 네 개 remote를 나란히 두는 역할만 한다. Mesh2Motion 원본은 `blender/vendor/mesh2motion/`에 human 카테고리 CC0 파일만 벤더링(+`SOURCES.md`). 자세히: [motion-lab-arch-repo-structure](motion-lab-arch-repo-structure)
@@ -35,7 +35,7 @@ Blender(에셋 제작) + Godot 4.7 GL Compatibility(검증) + glTF(교환 포맷
 | 001 | [단발/유지 동작을 상태 노드 나열 대신 단일 OneShot으로 처리](motion-lab-adr-001-single-oneshot-action-node) | Accepted |
 | 002 | [커스텀 동작도 Blender에서 저작한다 (Godot `.tres` 직접 저작 폐지)](motion-lab-adr-002-blender-authored-custom-motions) | Superseded by ADR-003 |
 | 003 | [애니메이션·리그 소스를 mesh2motion CC0 라이브러리로 일원화](motion-lab-adr-003-mesh2motion-animation-source) | Accepted (패키징은 ADR-004로 개정) |
-| 004 | [애니메이션 라이브러리를 출처별 2개로 분리 (단일 `m2m.glb` 병합 폐기)](motion-lab-adr-004-provenance-split-animation-libraries) | Accepted (`quaternius` 빌드 소스는 ADR-005로 개정) |
+| 004 | [애니메이션 라이브러리를 출처별 2개로 분리 (단일 `m2m.glb` 병합 폐기)](motion-lab-adr-004-provenance-split-animation-libraries) | Accepted (`quaternius` 빌드 소스는 ADR-005로, 런타임 패키징은 ADR-016으로 개정) |
 | 005 | [애니메이션 클립을 `animations/<출처>/` 클립별 `.blend`로 관리](motion-lab-adr-005-quaternius-per-clip-blend-files) | Accepted |
 | 006 | [구역 배치를 데이터 주도 `ZoneManifest`로 추출](motion-lab-adr-006-data-driven-zone-manifest) | Dormant (ADR-011, `_legacy/`) |
 | 007 | [전용 클립 인스펙터 씬 + 공유 `ClipProbe`](motion-lab-adr-007-clip-inspector-and-clipprobe) | Dormant (ADR-011, `_legacy/`) |

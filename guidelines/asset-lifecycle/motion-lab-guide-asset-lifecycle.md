@@ -16,16 +16,18 @@
 
 ## 커버리지: `quaternius` / `m2m` 라이브러리
 출처별 2개 라이브러리다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)):
-- **`quaternius`** — Quaternius 팩에서 `extract-quaternius.py`로 1회 추출한 `blender/animations/quaternius/*.blend` 82개. Quaternius에 있는 동작을 더 쓰려면 DROP 조정 후 재추출 + `build-quaternius.py` `CLIPS` + 커버리지 감사 매핑 + 코드에 `quaternius/{클립}` 등록.
-- **`m2m`** — Quaternius에 없어 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에서 가져온 것. 해당 `.blend`를 `blender/animations/m2m/`에 복사·relink 후 `m2m.glb` 빌드 대상에 추가 + 코드에 `m2m/{클립}` 등록.
+- **`quaternius`** — Quaternius 팩에서 `extract-quaternius.py`로 1회 추출한 `blender/animations/quaternius/*.blend` 82개. Quaternius에 있는 동작을 더 쓰려면 DROP 조정 후 재추출 + `clips.py` `QUATERNIUS` + 커버리지 감사 매핑.
+- **`m2m`** — Quaternius에 없어 M2M 자체 클립(`rigs/human/animation-human-*.blend`)에서 가져온 것. 해당 `.blend`를 `blender/animations/m2m/`에 복사·relink 후 `clips.py` `M2M`에 추가.
+- 출처 구분은 **빌드까지만**이다([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)). 애드온은 tier별 번들(`basic.glb` …)을 싣고 코드는 `basic/{클립}`으로 참조한다 — 클립을 코드에서 쓰려면 `clips.py` `TIERS`의 해당 tier에 이름을 넣고 번들을 재빌드한다. 출처별 풀 `.glb`는 `godot-test/assets/pool/`에 참고·시험용으로만 있다.
 - 두 소스 어디에도 없는 동작만 `rig-human.blend` 컨트롤 릭으로 직접 저작한다(`blender/animations/m2m/`, 현재 0개). Godot `.tres`에 직접 키를 찍지 않는다.
 - 저작 위치 판단 기준은 [motion-lab-req-animation-library](motion-lab-req-animation-library)의 "동작 저작 분기" 참고.
 
 ## 빌드·재익스포트 시점
-- **`quaternius.glb`** — `build-quaternius.py`가 `blender/animations/quaternius/*.blend` 82개를 순회 append → `export_def_bones` export. 프루닝·`_RM` 베이크아웃은 `extract-quaternius.py`(run-once)가 이미 반영. 클립을 추가/수정하면 해당 파일 + `build-quaternius.py` 재실행. 팩 재추출은 upstream 재동기화 시에만([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)의 절차).
-- **`m2m.glb`** — `blender/animations/m2m/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합. 클립을 추가/수정하면 이것만 다시 돌려 `godot-test/assets/animations/m2m.glb`를 갱신한다.
-- `blender/characters/`의 캐릭터 `.blend`를 수정했다면 대응 `.glb`를 `godot-test/assets/characters/`로 수동 재익스포트한다.
-- **애드온 벤더 사본 재동기화** — `mannequin`/`quaternius`/`m2m` `.glb` 3개는 `godot-test/assets/**`와 `godot-test/addons/motion_lab/assets/`에 **바이트 동일한 사본**으로 이중 존재한다([ADR-010](motion-lab-adr-010-opt-in-capability-modules) — 애드온이 자족적이어야 다른 프로젝트가 그대로 가져간다). 위 빌드로 `res://assets/**` 쪽을 갱신했으면 애드온 쪽 사본도 함께 덮어쓰고, `.import`은 `source_file`을 애드온 경로로 재지정 + `uid` 줄 제거 후 `--import`이 재생성하게 한다. `tests/test_motion_lab_assets.gd`가 5쌍(3 `.glb` + `LICENSE-*` 2개)의 바이트 동일성을 매 게이트에서 검사하므로, 한쪽만 갱신하면 `run.sh`가 실패한다.
+- **풀 `assets/pool/quaternius.glb`** — `build-quaternius.py`가 `blender/animations/quaternius/*.blend` 82개를 순회 append → `export_def_bones` export. 프루닝·`_RM` 베이크아웃은 `extract-quaternius.py`(run-once)가 이미 반영. 팩 재추출은 upstream 재동기화 시에만([ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)의 절차).
+- **풀 `assets/pool/m2m.glb`** — `blender/animations/m2m/`의 M2M 클립별 `.blend`를 벤더 `python-scripts/combine-and-export.py` 패턴으로 병합.
+- **번들 `addons/motion_lab/assets/<tier>.glb`** — `build-bundle.py -- <tier>`가 `TIERS`의 클립을 두 소스에서 골라 한 파일로 합친다. M2M 출신은 컨트롤 릭이라 **팩 armature 위에서 사전 베이크**(`COPY_TRANSFORMS` + visual keying)한다 — 세 스켈레톤은 본 이름·순서·계층이 같지만 rest 변환이 달라, M2M 릭 위에서 구운 델타를 그대로 옮기면 어긋난다(`blender/PIPELINE.md` "tier 번들"). 클립 하나를 손질하면 **그 클립이 속한 풀과 번들 둘 다** 재빌드한다 — 풀은 `test_bundle_parity.gd`가 번들을 대조하는 기준이다.
+- `blender/characters/`의 캐릭터 `.blend`를 수정했다면 `build-character.py`로 `addons/motion_lab/assets/mannequin.glb`를 재익스포트한다.
+- 빌드 스크립트는 `godot-test/`의 최종 위치에 **직접 쓴다**(#82) — 중간 사본·수동 복사 단계는 없다. 새 `.glb`가 생기면 에디터 또는 `--import`가 `.import`를 만드는데, 애니 라이브러리로 쓸 파일은 `importer="animation_library"`인지 확인한다(기본 생성값은 `scene`).
 - 자동 동기화는 없다([motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)). 재익스포트/재병합 후에는 반드시 [motion-lab-req-validation](motion-lab-req-validation)의 헤드리스 테스트를 돌려 리그·애니메이션 배선과 커버리지가 깨지지 않았는지 확인한다.
 
 ## 커밋 단위
