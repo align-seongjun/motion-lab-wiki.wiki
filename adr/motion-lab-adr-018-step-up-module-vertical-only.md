@@ -4,6 +4,9 @@
 > 상태: Proposed — [Phase 10 M1](motion-lab-plan-phase-10) 설계 이슈 godot [#75](https://github.com/align-seongjun/motion-lab-godot/issues/75).
 > 구현은 [#88](https://github.com/align-seongjun/motion-lab-godot/issues/88)~[#92](https://github.com/align-seongjun/motion-lab-godot/issues/92),
 > Accepted 는 #92 마감(육안 확인) 때.
+> **2026-09-11 개정(결정 2 감지 시점, [#123](https://github.com/align-seongjun/motion-lab-godot/issues/123))**:
+> #92 육안 1차에서 riser 앞 멈칫(트레이드오프 1항)이 어색하다는 판정 → 감지를 "막힌 뒤"에서
+> "닿기 전"으로 옮겨 멈칫을 없앴다. 수직만 주입·상태 없음·`step_time` 단일 노브는 그대로.
 > 개정 대상: [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) 번복 조건 첫 항
 > ("코어에 다시 넣기로 하면 climb-latch 로") — **코어에 넣지 않는 것으로 닫는다**(ADR-012
 > 본문·휠체어 정의는 그대로). [Phase 10 계획](motion-lab-plan-phase-10) M1 절과 seam 표
@@ -56,9 +59,15 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
 
 모듈은 두 훅으로 수직 성분만 거든다:
 
-- **`physics_post(delta)`** — `move_and_slide()` 직후라 `is_on_wall()`·`get_wall_normal()`
-  이 유효한 시점. 원본의 다섯 조건을 그대로 검사한다(진행 방향은 `bb.move_wish`, 결정 3).
-  통과하면 목표 높이 `target_y` 와 마감 시각을 걸어 둔다(latch).
+- **`physics_post(delta)`** — `move_and_slide()` 직후. ~~`is_on_wall()` 로 막힌 뒤 감지~~ →
+  **닿기 전에 감지한다(2026-09-11 개정)**: 접지 상태로 이동 중이면 발 위 4 cm 에서 진행
+  방향(`bb.move_wish`, 결정 3)으로 전방 레이를 쏜다. 길이는 `body_radius + hspeed ×
+  (step_time + δ)` — riser 면이 그 안에 있으면 지금 올리기 시작해야 접촉 시점에 바닥이
+  모서리 위에 있다. 면(법선 y ≤ 0.5, 진행 방향을 마주봄)을 찾으면 면 바로 너머에서 아래로
+  쏴 윗면 높이 `[min, max]`·평평함·머리 공간을 원본 조건 그대로 검사하고, 통과하면 목표
+  높이 `target_y`·마감·latch 방향을 걸어 둔다(latch). 이미 붙어 있으면(거리 ≈ 반지름,
+  hspeed ≈ 0) 같은 조건이 즉시 참이라 접촉 후 상승으로 자연 폴백한다. latch 중에는 재검증만
+  — 입력이 끊기거나 방향이 latch 방향과 어긋나면(내적 < 0.5) 놓는다.
 - **`physics_pre(delta)`** — latch 중이면 `host.velocity.y = rise_speed`. x/z 는 건드리지
   않는다. 이어서 `LocomotionState` 가 평소대로 x/z 를 넣고 `move_and_slide()` 를 부른다 —
   캡슐 하단(반구)이 턱 모서리를 타고 올라가고, 바닥이 모서리를 넘는 순간 수평 성분이
@@ -66,9 +75,10 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
   스스로 생략하므로(`velocity·up > 0`) `floor_snap_length` 토글은 없다.
   `LocomotionState` 가 비접지 시 더하는 중력은 `rise_speed` 에 `-gravity.y·delta` 를
   얹어 상쇄한다(#90 에서 정하되, 상쇄 없이도 60Hz 에서 0.16 m/s 차이라 육안 무관).
-- **해제** — `is_on_floor()` 이고 `global_position.y ≥ target_y − ε` 이면 latch 를 푼다.
-  마감 시각(`step_time × 2`)이 지나도 못 올랐으면 그냥 푼다(중력이 되돌린다). 원본처럼
-  `is_on_wall()` 을 매 프레임 재검사하지 않는다 — 오르는 중에는 당연히 벽에 붙어 있다.
+- **해제** — 목표 + 2 cm 에 닿으면(마지막 프레임은 거기 정확히 닿게 주입량을 깎는다) 또는
+  접지된 채 목표에 닿으면 latch 를 풀고 **남은 상향 속도를 끊는다** — 안 끊으면
+  `move_and_slide` 가 그걸 탄도로 이어 0.5 계단에서 +0.6 튀어 다음 단에 착지한다(#90 실측).
+  마감(`step_time × 2`)이 지나도 못 올랐으면 그냥 푼다(중력이 되돌린다).
 
 **`global_position` 을 쓰는 코드는 이 모듈에 없다.** 콜라이더 궤적 자체가 부드럽다.
 [#91] 헤드리스 테스트는 렌더 오프셋이 아니라 콜라이더 y 에 단언을 건다 — 프레임당
@@ -101,8 +111,8 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
 |------|--------|------|
 | `max_step_height` | 0.5 | `training_basic.tscn` 계단 riser 0.5. 원본 0.65 는 옛 세트장 "0.6 걸어오름" 블록 기준이라 근거가 사라졌고, 클립 없이 걷기 자세로 오르는 상한은 무릎 높이 근처가 자연스럽다 |
 | `min_step_height` | 0.03 | 이하는 `CharacterBody3D` 가 알아서 넘는다(원본 그대로) |
-| `probe_forward` | 0.35 | 캡슐 반지름 0.3 + 여유(원본 그대로) |
-| `step_time` | 0.15 s | `rise_speed = rise / step_time`. 0.5 m 턱 → 3.3 m/s. jog 3.5 m/s 가 이 시간에 0.5 m 전진 — 리듬이 맞는 자리에서 시작 |
+| `body_radius` | 0.3 | 호스트 캡슐 반지름(`player_basic.tscn`). 전방 레이 길이와 접촉 거리의 기준(2026-09-11, `probe_forward` 0.35 를 대체) |
+| `step_time` | 0.15 s | `rise_speed = rise / step_time`. 0.5 m 턱 → 3.3 m/s. 선행 감지 거리도 `hspeed × step_time` 이라 이 하나가 "얼마나 앞에서 얼마나 빨리" 를 다 정한다 — jog 에서 0.5 m 턱은 0.89 m 앞에서 시작해 45° 가상 램프, 연석 0.15 는 16° |
 | `headroom` | 1.7 | 올라설 자리 위 빈 공간(원본 그대로) |
 
 ### 6. 검증 지형·테스트 ([#88]·[#91]) — basic 씬과 분리
@@ -135,10 +145,17 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
 
 ## 트레이드오프
 
-- **riser 마다 수평 정지 ≈ `step_time`** — 캡슐 바닥이 모서리를 넘을 때까지 수평 성분은
-  벽에 막혀 0 이다. 다단 계단에서 짧게 멈칫하는 리듬이 생긴다. 이건 "수평 로직 불변" 의
-  직접 비용이고, 보이면 `step_time` 을 줄여(상승을 빠르게) 잡지 수평을 건드려 잡지 않는다.
-- **감지 → 상승 사이 1 프레임** — post 에서 걸고 다음 pre 에서 올린다(16 ms). 육안 무관.
+- ~~**riser 마다 수평 정지 ≈ `step_time`**~~ → **2026-09-11 해소([#123])**: 닿기 전에 올리기
+  시작해 오르는 내내 수평 속도가 gait 그대로다(헤드리스 단언 min 3.50/3.5). 남는 경우는
+  **붙은 채 출발**뿐 — 선행 거리가 0 이라 접촉 후 상승(≈ `step_time` 멈칫)으로 폴백한다.
+- **턱 앞에서 미리 뜬다** — 선행 감지의 직접 비용. jog 에서 0.5 m 턱은 0.89 m 앞부터 45°
+  가상 램프를 타는 궤적이고, 도중에 돌아서면 latch 를 놓아 되돌아온다(그 순간의 높이만큼
+  낙하). 이동 중 매 프레임 레이 1발(+ 후보일 때 2발) 비용은 무시할 수준.
+- **촘촘한 계단은 못 본다** — 디딤판이 선행 거리(≈ `hspeed × step_time`, jog 0.5 m)보다
+  짧으면 윗면 프로브가 다음 riser 를 재서 상한 초과로 본다. 그런 계단은 레벨 쪽 램프
+  콜라이더로 푼다(관례) — 검증 씬 계단은 디딤판 2 m.
+- **감지 → 상승 사이 1 프레임** — post 에서 걸고 다음 pre 에서 올린다(16 ms). 선행 거리에
+  δ 한 프레임을 더해 상쇄.
 - **다운스트림이 노드를 붙여야 한다** — [ADR-012] 트레이드오프 (a)가 이미 수용한 비용.
 - **`move_wish` 는 basic 이 안 읽는 필드** — #76 원칙의 유일한 예외. 근거는 결정 3.
 - **상승 중 캡슐·모서리 마찰** — 반구가 모서리를 타고 오르는 궤적은 물리 엔진 depenetration
@@ -163,6 +180,7 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
 - [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) — 직전 모듈, 같은 "필요분만" 결
 - [ADR-014](motion-lab-adr-014-one-transition-per-frame) — 상태 전이가 없으므로 해당 없음(기록용)
 - 원본: `git show 39cd69f:scenes/_legacy/player/player.gd` 285–323행 · [#72] · [PR #73]
+- [#123](https://github.com/align-seongjun/motion-lab-godot/issues/123) — 선행 감지 개정(2026-09-11)
 
 [#72]: https://github.com/align-seongjun/motion-lab-godot/issues/72
 [#75]: https://github.com/align-seongjun/motion-lab-godot/issues/75
