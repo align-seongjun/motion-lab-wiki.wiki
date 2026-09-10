@@ -91,7 +91,8 @@ seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육
 
 - 설계 결정(ADR): ~~Airborne 상태 경계·leave-ground seam 범위·공중 조향~~ → [ADR-019](motion-lab-adr-019-jump-module-airborne-state)
   `Airborne` 은 상태(지상 전용 동작의 경계), seam 은 `bb.airborne` 1필드(라우터 없음),
-  공중 조향 없음(관성 유지 — M3 가속 모델의 부분집합) — #125
+  공중 조향은 가속만(`air_accel`, 상한 `max(이륙 속력, walk)`, 놓으면 관성 — M3 가속 모델의
+  부분집합. 입력→wish 는 host 프리미티브로) — #125
 - ~~Action 재생 seam 복원~~ → [ADR-017] 이 최소형으로 열어 둠. 여기서는 **확장**만 —
   hold 루프·`next` 체인·ActionA/B `ActionMix` 크로스페이드 (#127)
 - ~~leave-ground seam 복원 + `bb.airborne`/`air_time`/`jump_lock`~~ → `bb.airborne` 만

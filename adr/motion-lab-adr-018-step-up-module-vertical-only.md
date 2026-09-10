@@ -91,7 +91,10 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
 `move_and_slide()` 뒤의 `velocity` 는 벽에 미끄러진 값이라 의도가 사라져 있고, 입력을
 모듈이 다시 읽으면 InputMap 매핑을 두 곳이 갖게 된다. `PlayerBlackboard` 에
 `move_wish: Vector3`(카메라 기준 월드 방향, 정지 시 `Vector3.ZERO`)를 두고 **writer 는
-`LocomotionState`**, reader 는 이 모듈이다(필드당 writer 1개 — [ADR-010]).
+`LocomotionState`**, reader 는 이 모듈이다(필드당 writer 1개 — [ADR-010]). *2026-09-11
+[ADR-019](motion-lab-adr-019-jump-module-airborne-state) 결정 4 로 writer 가 "이동을 소유한
+상태"(Locomotion·Airborne, 상호 배타)로 넓어졌다 — 이 모듈은 `is_on_floor()` 도 보므로 공중
+wish 를 읽어도 latch 하지 않는다.*
 
 [ADR-012] #76 은 "basic 이 안 읽는 필드는 두지 않는다" 였다. `move_wish` 는 basic 이
 어차피 매 프레임 계산하는 값을 한 줄 노출하는 것이라 비용이 0 이고, 뒤에 오는 점프
@@ -169,8 +172,9 @@ basic tier 정의를 세 번째로 고치지 않는다. [ADR-012]가 "휠체어�
   한 프레임, 렌더만 스무딩)을 **모듈 안에서** 재검토한다 — 새 ADR. 코어 복귀 사유는 아니다.
 - 다운스트림 다수가 basic 만으로 문턱 처리를 요구하면 [ADR-012] 번복 조건 둘째 항대로
   `StepUpModule` 을 표준 배포에 포함할지 본다 — 역시 코어 복귀가 아니라 배포 묶음 문제다.
-- 점프(M2)가 `bb.move_wish` 외에 "진행 의도" 표현을 하나 더 필요로 하게 되면 이 필드
-  정의를 그때 넓힌다(writer 는 계속 `LocomotionState`).
+- ~~점프(M2)가 `bb.move_wish` 외에 "진행 의도" 표현을 하나 더 필요로 하게 되면 이 필드
+  정의를 그때 넓힌다(writer 는 계속 `LocomotionState`).~~ → [ADR-019] 결정 4: 필드는 그대로,
+  writer 를 Airborne 까지 넓혔다(2026-09-11).
 
 ## 관련
 

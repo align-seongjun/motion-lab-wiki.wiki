@@ -1,4 +1,4 @@
-# ADR-019: 점프는 `JumpModule` + `Airborne` 상태 — 상태는 지상 전용 동작의 경계, leave-ground seam 은 `bb.airborne` 하나, 공중 조향 없음
+# ADR-019: 점프는 `JumpModule` + `Airborne` 상태 — 상태는 지상 전용 동작의 경계, leave-ground seam 은 `bb.airborne` 하나, 공중 조향은 가속만
 
 > 최초 작성일: 2026-09-11
 > 상태: Proposed ([Phase 10 M2](motion-lab-plan-phase-10), godot
@@ -7,7 +7,12 @@
 > 개정 대상: [Phase 10 계획](motion-lab-plan-phase-10) M2 절과 seam 표 leave-ground 행
 > (`LeaveGroundRouter` + `bb.airborne/air_time/jump_lock` → `bb.airborne` 하나 + `Airborne` 상태),
 > [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) 결정 3 의 `ActionAnim` 최소형
-> (점프 필요분 — hold 루프·`next` 체인·2슬롯 크로스페이드 — 만큼 확장).
+> (점프 필요분 — hold 루프·`next` 체인·2슬롯 크로스페이드 — 만큼 확장),
+> [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) 결정 3 의 `bb.move_wish` writer
+> (`LocomotionState` 하나 → 이동을 소유한 상태 Locomotion·Airborne, 상호 배타 — 결정 4).
+> **2026-09-11 개정(결정 4, 초안 검토)**: 초안은 "공중 조향 없음(관성만)" 이었다 — 착지 지점을
+> 어느 정도는 조절할 수 있어야 한다는 사용자 판단으로 **가속형 조향**으로 바꿨다. 초안이 든
+> 근거 중 "gait 속력을 읽을 경로가 없다" 는 틀렸다(`AnimSet.gait_speed()` 는 core static).
 
 ## 배경
 
@@ -32,10 +37,12 @@ leave-ground(접지 이탈)와 Action 확장(유지 루프·크로스페이드).
 
 **3. 공중 조향.** 레거시 `AirborneState`(`git show 39cd69f:scenes/_legacy/player/states/airborne_state.gd`)
 는 공중에서도 `host._move()` 로 즉시 대입 조향을 했다 — 방향을 바꾸면 그 프레임에 수평
-속도가 새 방향으로 스냅한다. 그때는 gait 속력이 host 에 있었다. 지금은 gait 선택(walk/jog/
-run 래치, 스탠스, [ADR-015](motion-lab-adr-015-dual-pov-facing-policy) 껍질 상한)이 전부
-`LocomotionState` 안에 있고, 형제 상태가 그 인스턴스를 참조할 경로가 없다([ADR-008](motion-lab-adr-008-player-state-machine)
-상태 인스턴스 직접 참조 금지).
+속도가 새 방향으로 스냅해 지상과 똑같이 자유롭다. 조작감으로는 "땅만큼 자유롭진 않지만
+착지 지점은 어느 정도 조절되는" 쪽이 원하는 감각이고, 가속·모멘텀 모델 자체는 M3
+enhanced movement 몫([ADR-012] 가 basic 에서 빼며 위임)이라 지금 즉시 대입을 옮기면 M3 가
+지상·공중 두 곳을 갈아엎게 된다. 또 "입력 → 카메라 기준 wish" 경로가 지금 `LocomotionState`
+안에 있어 형제 상태가 못 쓴다([ADR-008](motion-lab-adr-008-player-state-machine) 상태
+인스턴스 직접 참조 금지).
 
 ## 결정
 
@@ -43,8 +50,8 @@ run 래치, 스탠스, [ADR-015](motion-lab-adr-015-dual-pov-facing-policy) 껍�
 
 `JumpModule` 이 `setup()` 에서 `Airborne` 상태(`states/airborne_state.gd`, `class_name`
 없음)를 등록한다. 상태 안의 물리는 `LocomotionState` 와 같은 재료 — 중력, `blend_position`,
-`move_and_slide` — 이고 다른 점은 **입력을 읽지 않는다**(2단 점프 없음, 수평 조향 없음 —
-결정 4)는 것뿐이다.
+`move_and_slide` — 이고 다른 점은 **점프 키를 읽지 않고**(2단 점프 없음) 이동 입력은
+결정 4 의 가속 조향으로만 쓴다는 것이다.
 
 상태를 두는 이유는 하나다: **지상 전용 동작이 점프를 몰라도 걸러지게.** `InteractionModule`
 은 이미 `current_name == &"Locomotion"` 일 때만 E 를 읽고, `StepUpModule` 은
@@ -78,7 +85,7 @@ run 래치, 스탠스, [ADR-015](motion-lab-adr-015-dual-pov-facing-policy) 껍�
 | 훅 | `Locomotion` 중 | `Airborne` 중 |
 |----|----------------|--------------|
 | `physics_pre` | `jump` just_pressed + (접지 or 코요테 창 `_air_time <= coyote_time`) → `velocity.y = jump_velocity`, `_jump_lock = JUMP_LOCKOUT`, `bb.airborne = true`, `Jump_Start → Jump_air(hold)` 체인 재생, `transition_to(&"Airborne")` | (없음) |
-| 상태 `physics_process` | Locomotion 평소대로 — 이륙 프레임엔 아직 `is_on_floor()` 참이라 중력 없이 x/z 대입 + `move_and_slide` 가 상향 속도를 그대로 싣는다 | 중력 + `blend_position`(수평 속도 그대로) + `move_and_slide`. 입력 안 읽음 |
+| 상태 `physics_process` | Locomotion 평소대로 — 이륙 프레임엔 아직 `is_on_floor()` 참이라 중력 없이 x/z 대입 + `move_and_slide` 가 상향 속도를 그대로 싣는다 | 중력 + 가속 조향(결정 4, `bb.move_wish` 갱신 + facing) + `blend_position` + `move_and_slide`. 점프 키 안 읽음 |
 | `physics_post` | `_air_time` 갱신(접지면 0, 아니면 `+= delta`). `not on_floor and _air_time > coyote_time` → **걸어나감**: `bb.airborne = true`, `Jump_air` hold, `transition_to(&"Airborne")` | `_jump_lock -= delta`. `is_on_floor() and _jump_lock <= 0` → **착지**: 정지 중이면 `Jump_Land` 단발 / 이동 중이면 `stop()`(착지 클립이 이동 위에 얹혀 미끄러지는 것 방지 — 레거시 #44), `bb.airborne = false`, `transition_to(&"Locomotion")` |
 
 모듈 훅에서 전이하면 그 프레임 상태 `physics_process` 는 이미(post) 또는 곧(pre) 정확히
@@ -96,25 +103,43 @@ run 래치, 스탠스, [ADR-015](motion-lab-adr-015-dual-pov-facing-policy) 껍�
   동안 착지를 보지 않는다.
 - **상향 속도가 있으면 `CharacterBody3D` 가 floor snap 을 스스로 생략한다**(`velocity·up > 0`,
   [ADR-018] 결정 2 에서 확인) — `floor_snap_length` 토글 없음.
-- 이륙 판정에 `bb.move_wish` 는 안 쓴다(결정 4 — 방향이 필요 없다). [ADR-018] 번복 조건
-  셋째 항("점프가 진행 의도 표현을 하나 더 필요로 하면") 은 발동하지 않는다.
+- 이륙 판정에 `bb.move_wish` 는 안 쓴다(방향이 필요 없다). 공중 조향이 쓰는 건 결정 4 —
+  필드를 하나 더 여는 게 아니라 writer 를 넓힌다([ADR-018] 번복 조건 셋째 항의 변형).
 
-### 4. 공중 조향 없음 — 이륙 시 수평 속도를 관성으로 유지
+### 4. 공중 조향은 가속만 — 누르는 동안 그 방향으로 `air_accel`, 놓으면 관성
 
-`AirborneState` 는 `velocity.x/z` 를 건드리지 않는다. 달리다 뛰면 그 속도로 포물선, 제자리에서
-뛰면 수직으로, 걸어나가면 그 속도로 낙하. 메시 facing 도 그대로(이륙 방향을 본다).
+`AirborneState` 는 매 프레임 이동 입력을 읽어(아래 `host._input_wish()`) 입력이 있으면 수평
+속도를 `wish × cap` 을 향해 `air_accel × delta` 만큼 `move_toward` 하고, 없으면 그대로
+둔다(공중 마찰 없음 — 스틱을 놓아도 날아가던 대로). 상한 `cap = max(이륙 시 수평 속력,
+walk 속력)`:
 
-레거시의 즉시 대입 조향은 안 옮긴다. 이유 둘:
+- 달리다 뛰면 그 속력을 **유지한 채 방향만** 바꿀 수 있다 — 공중에서 속력을 더 얻지는
+  않는다(sprint 6.0 이륙 후 W 유지 → 6.0 그대로, 감속도 없다).
+- 제자리 점프는 walk 속력(`AnimSet.gait_speed(stance, "walk")`, 1.6)까지 드리프트 — 착지
+  지점을 반 발짝 고치는 정도. 0 으로 두면 제자리 점프가 수직으로만 가서 "착지 조절" 이
+  안 된다.
+- `air_accel` 6.0 m/s² 는 jog 점프(체공 ≈ 0.94 s)에서 90° 꺾기는 되고 완전 반전은 안 되는
+  정도 — 땅의 즉시 대입과 분명히 다르다. 육안([#132]) 조정 대상.
 
-- **gait 속력의 소유자가 `LocomotionState` 다.** 공중에서 "이 방향으로 얼마나" 를 정하려면
-  walk/jog/run 래치·스탠스·껍질 상한을 다시 읽어야 하는데, 그 경로를 상태 밖으로 내려면
-  blackboard 에 `gait_speed` 같은 필드를 하나 더 열어야 한다 — 점프 하나 때문에 열기엔
-  비싸고, 열면 [ADR-018] 이 세운 `move_wish` 와 역할이 겹친다.
-- **가속·모멘텀 모델은 M3 enhanced movement 의 몫이다**([ADR-012] 가 basic 에서 빼며 명시적
-  위임). 공중 조향은 그 모델의 "공중 가속" 파라미터 하나로 자연스럽게 들어온다. 지금
-  즉시 대입 조향을 넣으면 M3 가 지상·공중 두 곳을 갈아엎어야 한다.
+facing 은 지상과 같은 규칙 — `MOVEMENT` 면 조향 방향으로 `turn_speed` 회전, `CAMERA` 면
+카메라(`host._face`/`_face_yaw` 재사용). 이 상태가 `move_and_slide` 를 부르므로
+`blend_position` 도 여기서 쓴다(Interaction 과 같은 소유 규칙).
 
-관성 유지는 M3 가 얹을 가속 모델의 "공중 가속 = 0" 특수 경우라 M3 가 되돌릴 게 없다.
+**입력 → wish 는 host 프리미티브로 올린다.** `LocomotionState` 안의 `Input.get_vector(4
+액션) → host._camera_dir()` + 미등록 액션 가드([#93])를 `player_host._input_wish()` 로 옮기고,
+`LocomotionModule.setup()` 이 이동 4액션 이름을 host 에 밀어 넣는다(`facing_policy` 를 이미
+그렇게 넘긴다). walk/sprint 액션과 gait 래치는 `LocomotionState` 에 남는다 — 공중엔 gait
+가 없다. basic 동작은 무변경(`test_basic_player`·`test_training_basic` 으로 고정).
+
+**`bb.move_wish` writer 는 "이동을 소유한 상태"** — Locomotion 과 Airborne 은 상호
+배타라 한 프레임에 writer 는 여전히 하나다([ADR-010] 규칙의 취지 = 충돌 방지). Interaction
+중엔 여전히 `Vector3.ZERO`(`LocomotionState.exit()` 가 비우는 것 그대로) 라 [ADR-018] 이
+막은 "액션 중 낡은 방향" 은 그대로 막힌다. 공중엔 wish 가 살아 있지만 `StepUpModule` 은
+`is_on_floor()` 도 보므로 공중 latch 는 없다.
+
+M3 enhanced movement 가 지상 가속 모델을 얹을 때 `air_accel` 은 그 모델의 "공중 가속"
+파라미터로 흡수된다 — 지금 구조(입력 → wish → `move_toward`)가 그대로 그 모델의 형태라
+되돌릴 게 없다. 레거시 즉시 대입을 옮겼다면 M3 가 지상·공중 둘 다 갈아엎어야 했다.
 
 ### 5. Action seam 확장 — hold 루프 + `next` 체인 + 2슬롯 크로스페이드
 
@@ -153,18 +178,19 @@ ActionB 두 슬롯 + `ActionMix`(Transition, xfade 0.14) 크로스페이드로 �
 |------|--------|------|
 | `jump_velocity` (`@export`) | 4.6 m/s | 레거시 `player.gd` 그대로. 정점 ≈ v²/2g = 1.08 m — StepUp 상한(0.5) 위, 파쿠르 mantle(1 m 턱) 아래 |
 | `coyote_time` (`@export`) | 0.2 s | 레거시 `COYOTE_TIME` |
+| `air_accel` (`@export`) | 6.0 m/s² | 결정 4 — 90° 꺾기는 되고 반전은 안 되는 정도. 상한은 노브가 아니라 규칙(`max(이륙 속력, walk)`) |
 | `JUMP_LOCKOUT` (const) | 0.12 s | 레거시. 조정할 이유가 생기기 전엔 노브로 안 낸다 |
 | `CHAIN_LEAD` (const, `ActionAnim`) | 0.16 s | 원본 — `ActionMix` xfade 0.14 보다 커야 시작 클립이 한 바퀴 돌기 전에 크로스페이드가 끝난다 |
 
 ### 8. 검증 지형·테스트 ([#130]·[#131]) — basic 씬과 분리
 
 [ADR-018] 결정 6 과 같은 방식. `scenes/training_jump.tscn` 4레인 — 낙하 턱 1.0(코요테),
-오르는 단 0.8(점프로만 — StepUp 상한 초과), 못 오르는 단 1.5(파쿠르 몫), 간격 1.5 m(관성을
-눈으로 보는 레인). `test_training_jump.gd` 가 레인 기하 계약 + 모듈 없는 baseline(basic 은
+오르는 단 0.8(점프로만 — StepUp 상한 초과), 못 오르는 단 1.5(파쿠르 몫), 간격 1.5 m(조향으로
+착지 지점을 고치는 레인). `test_training_jump.gd` 가 레인 기하 계약 + 모듈 없는 baseline(basic 은
 0.8 단을 못 오르고 턱에서 그냥 떨어지되 `Locomotion` 유지)을 걸고, `test_jump.gd` 가 격리
 (모듈 없으면 상태·라이브러리·`ctx.anim` 없음, Space 무반응) + 골든패스(이륙 → 정점 ≈ 1.08 →
-hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료, 2단 금지, 공중 E·latch 무시)를
-건다.
+hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료, 2단 금지, 공중 E·latch 무시, 조향:
+제자리 점프 + W 로 착지점 이동·sprint 점프 속력 유지·입력 없으면 관성)를 건다.
 
 ## 근거
 
@@ -178,18 +204,23 @@ hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료,
 - **writer 1개 규칙을 지킨다** — 레거시는 `_airborne` 을 Locomotion(세움)과 Airborne(내림)
   둘이 썼다. 이륙·착지를 모두 모듈 훅으로 모으면 `bb.airborne` writer 가 `JumpModule`
   하나가 되고, 상태는 blackboard 를 아예 안 만진다.
-- **관성 유지는 M3 의 부분집합** — 지금 즉시 대입 조향을 넣으면 M3 가 되돌려야 하고, 안
-  넣으면 M3 가 "공중 가속" 하나를 더할 뿐이다. 소유권(gait = Locomotion)도 안 깨진다.
+- **가속 조향은 M3 모델의 부분집합** — 즉시 대입을 옮기면 M3 가 되돌려야 하고, 가속형이면
+  M3 가 지상 쪽을 같은 형태로 채울 뿐이다. gait 래치는 `LocomotionState` 에 남아 소유권도
+  안 깨진다 — 공중이 필요로 하는 건 속력 숫자(`AnimSet`)와 입력 방향(host)뿐이다.
 - **레거시 결합은 떼고 옮긴다** — `_free_input`/`ctx.zone`/`_in_water`/`_ninja_air`/
   `ctx.ledge` 는 그 모듈들이 없으므로 한 줄도 안 옮긴다(Phase 10 계획 M2 절 그대로).
 
 ## 트레이드오프
 
-- **제자리 점프는 수직으로만** — 결정 4 의 직접 비용. 앞으로 뛰려면 먼저 움직여야 한다.
-  간격 레인(1.5 m)은 jog 3.5 m/s × 체공 0.94 s ≈ 3.3 m 라 달리면 넘고 걸으면(1.6 × 0.94 ≈
-  1.5 m) 아슬아슬하다 — 육안 [#132] 에서 이 감각이 "기초 에셋" 으로 수용 가능한지 본다.
+- **땅만큼 자유롭진 않다** — 의도한 비용. jog 점프에서 반전은 안 되고, 제자리 점프는 walk
+  속력까지만 드리프트한다. 간격 레인(1.5 m)은 jog 3.5 m/s × 체공 0.94 s ≈ 3.3 m 라 달리면
+  넘고 제자리에선 못 넘는다(최대 1.6 × 0.94 ≈ 1.5 m, 가속 시간 빼면 그 아래) — 육안 [#132]
+  에서 `air_accel` 을 맞춘다.
 - **공중에서 벽에 닿으면 미끄러진다** — `move_and_slide` 가 수평 속도를 벽을 따라 흘린다.
-  관성이라 되돌릴 입력도 없다. 파쿠르가 붙으면 그 벽이 mantle 대상이 된다.
+  조향으로 벽에서 떼는 건 된다. 파쿠르가 붙으면 그 벽이 mantle 대상이 된다.
+- **basic 의 입력 경로가 한 단계 위로 간다** — `_input_wish()` 를 host 로 올리는 리팩토링이
+  M2 에 끼어든다(동작 무변경, 기존 테스트로 고정). 안 올리면 Airborne 이 액션 이름을 따로
+  들거나 형제 상태를 참조해야 한다.
 - **StepUp latch 중 점프** — 두 모듈이 같은 프레임 `physics_pre` 에서 `velocity.y` 를 쓴다.
   `JumpModule` 을 자식 순서에서 **뒤**에 두면 점프가 이기고, 다음 프레임 `Locomotion.exit()`
   가 `move_wish` 를 비워 latch 가 풀린다. 순서를 바꾸면 그 프레임 latch 가 이기고 점프는
@@ -207,10 +238,9 @@ hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료,
 - 파쿠르·수영이 붙을 때 훅 순서 + `current_name` 가드로 우선순위가 안 풀리면
   `LeaveGroundRouter` 를 그 모듈이 세우고 점프 핸들러를 그리로 옮긴다(최초 부담자 이관 —
   [ADR-017] 번복 조건 셋째 항과 같은 꼴).
-- 육안([#132])에서 "제자리에서 앞으로 못 뛰는" 것이 기초 에셋으로 수용 불가면 M3 를
-  기다리지 않고 **공중 가속 하나만** 이 모듈에 먼저 넣는다(`@export air_accel`, 방향은
-  `bb.move_wish` 를 `Airborne` 중에도 쓰게 writer 규약 확장 — [ADR-018] 번복 조건 셋째 항
-  발동). 즉시 대입 조향으로는 돌아가지 않는다.
+- 육안([#132])에서 `air_accel` 조정만으로 착지 조절이 부족하면 상한 규칙(`max(이륙 속력,
+  walk)`)의 바닥을 jog 로 올리거나 상한 자체를 `@export` 로 낸다. **즉시 대입 조향으로는
+  돌아가지 않는다** — 그건 M3 가 지상·공중을 한 모델로 다시 정할 때의 결정이다.
 - 형제 모듈이 `bb.airborne` 외에 `air_time` 을 읽어야 하는 경우가 생기면 그때 blackboard
   로 올린다(writer 는 계속 `JumpModule`).
 
@@ -218,7 +248,8 @@ hold 루프 → 착지 클립/이동 착지 → 복귀, 코요테 성립/만료,
 
 - [Phase 10 계획](motion-lab-plan-phase-10) M2 — 이 ADR 의 구현. seam 표 leave-ground 행 개정
 - [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) — 같은 Phase 의 앞 결정. 상태
-  없음 vs 상태 있음의 기준이 "수평 소유권" 이었음을 여기서 대비
+  없음 vs 상태 있음의 기준이 "수평 소유권" 이었음을 여기서 대비. 결정 3 의 `move_wish`
+  writer 를 여기 결정 4 가 넓힌다
 - [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) — 결정 3(최소형 `ActionAnim`,
   여기서 확장)·결정 4(라우터 안 세움, 같은 잣대)
 - [ADR-010](motion-lab-adr-010-opt-in-capability-modules) — 모듈 계약·blackboard writer 1개·
