@@ -22,6 +22,7 @@ opt-in 능력 모듈([ADR-010](motion-lab-adr-010-opt-in-capability-modules))마
 
 | 씬 | 모듈 | 스모크 |
 |----|------|--------|
-| `training_basic.tscn` | basic (+ `InteractionModule`, Phase 12 — 원칙 이전 authoring) | `test_training_basic` |
+| `training_basic.tscn` | basic 만 (상호작용은 [#135](https://github.com/align-seongjun/motion-lab-godot/issues/135) 로 분리) | `test_training_basic` |
+| `training_interaction.tscn` | basic + `InteractionModule` | `test_training_interaction` |
 | `training_step_up.tscn` | basic + `StepUpModule` | `test_training_step_up` |
 | `training_jump.tscn` | basic + `JumpModule` | `test_training_jump` |

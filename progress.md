@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 08:50 기준_
+_2026-09-11 09:20 기준_
 
-- **[Phase 10 M2 — 수직 이동 II: 점프](plan/phase-10/motion-lab-plan-phase-10.md)** 머지 완료 — `godot main@d1dcf32`([PR #134](https://github.com/align-seongjun/motion-lab-godot/pull/134)) · `blender main@1dfd0cd`([PR #14](https://github.com/align-seongjun/motion-lab-blender/pull/14)), 이슈 #125~#132 + blender #12 종료, 마일스톤 godot 15 · blender 4 닫힘. [ADR-019](adr/motion-lab-adr-019-jump-module-airborne-state.md) Accepted, FR-ML-037. 보류: 낙하 팔 벌림 → blender #13, 복합 검증 씬 → godot #133
-- **다음**: 미정 — 후보: Phase 10 M3(지상 이동 확장 — enhanced movement·입력 라우터·크라우치·슬라이드), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13), `training_basic` 의 Interaction 분리(모듈 검증 씬 원칙). 사용자가 고르면 착수. 세션 경계 — 새 세션은 여기서 시작
-- **브랜치**: `godot main@d1dcf32` · `blender main@1dfd0cd` (작업 브랜치 삭제) · `wiki master` push 됨
+- **[#135 `training_basic` 의 Interaction 분리](https://github.com/align-seongjun/motion-lab-godot/issues/135)** 구현·육안·문서 완료 — 새 `training_interaction.tscn`(basic + Interaction 만), basic 씬 원복(I/O 토글 유지), `test_training_basic` 격리 단언 + 새 `test_training_interaction`, 게이트 12종 green. **PR 대기: [godot #136](https://github.com/align-seongjun/motion-lab-godot/pull/136)(Closes #135) — 머지는 사용자.** Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd` 머지 완료(마일스톤 닫힘)
+- **다음**: PR #136 머지 확인 → 로컬 동기화 · #135 종료 확인 · progress 갱신. 그 뒤 미정 — 후보: Phase 10 M3(지상 이동 확장 — enhanced movement·입력 라우터·크라우치·슬라이드), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 세션 경계 — 새 세션은 여기서 시작
+- **브랜치**: `godot refactor/training-interaction-scene@56e64a7`(push 됨, PR #136) · `blender main@1dfd0cd` · `wiki master` push 됨
 
 ---
 
@@ -229,3 +229,4 @@ _2026-09-11 08:50 기준_
 | 2026-09-11 08:23 | #132 육안 피드백 7 — 좌측 상단 HUD 를 공용 `scenes/hud/training_hud.tscn` 으로 통일(패널 + `조작/모듈/시점/상태/범례` 행, 모듈·시점·상태는 플레이어에서 자동, 씬은 제목·조작·범례만). basic·step_up·jump 세 씬 교체, 씬 스크립트는 `set_row()` 로 행 추가(basic 의 상호작용 횟수), 테스트는 `text_of()`. 연속 점프 fix 는 "괜찮다" 확인 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot be9702b` |
 | 2026-09-11 08:35 | #132 마감 — 낙하 팔 벌림 보류(blender #13 백로그). ADR-019 Accepted + 구현 중 개정 4건 헤더, FR-ML-037, 아키텍처(트리·JumpModule 절·스냅샷)·용어 4행·setup·계획 M2 완료·애드온 README. `godot 661f018` push + [PR #134](https://github.com/align-seongjun/motion-lab-godot/pull/134)(Closes #125~#132), blender [PR #14](https://github.com/align-seongjun/motion-lab-blender/pull/14)(Closes #12). 머지는 사용자 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `wiki c36ae04` |
 | 2026-09-11 08:50 | Phase 10 M2 마감 — PR #134(godot)·#14(blender) 머지 확인, 로컬 main 동기화·작업 브랜치 삭제, 이슈 8+1건 종료 확인, 마일스톤 godot 15 · blender 4 닫음 | [PR #134](https://github.com/align-seongjun/motion-lab-godot/pull/134) · [PR #14](https://github.com/align-seongjun/motion-lab-blender/pull/14) |
+| 2026-09-11 09:20 | #135 — `training_basic` 의 `InteractionModule` 을 새 `training_interaction.tscn` 으로 분리(모듈 검증 씬 원칙). basic 씬 원복 + 격리 단언, 새 씬 스모크, 게이트 12종 green, 스크린샷 육안 확인. setup 씬 목록·module-scenes 가이드 표 갱신. `godot 56e64a7` push + [PR #136](https://github.com/align-seongjun/motion-lab-godot/pull/136)(Closes #135) | [#135](https://github.com/align-seongjun/motion-lab-godot/issues/135) |

@@ -32,7 +32,7 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
   $GODOT --headless --path . --script tests/test_state_machine.gd      # FSM 전이 시맨틱
   $GODOT --headless --path . --script tests/test_basic_player.gd       # basic tier 조립·opt-out 스모크 + 옆·뒤 클립 반입
   $GODOT --headless --path . --script tests/test_module_isolation.gd   # 모듈/상태 class_name 결합 차단
-  $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·경사·수직장애물 막힘
+  $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·경사·수직장애물 막힘 + 격리(모듈 없음)
   $GODOT --headless --path . --script tests/test_camera_rig.gd         # 카메라 리그 캡처 opt-out·시점 모드
   $GODOT --headless --path . --script tests/test_bundle_parity.gd      # basic.glb ↔ assets/pool 원본 본 트랙 수치 일치 + 애드온 용량 상한 (ADR-016)
   ```
@@ -46,7 +46,8 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 cd godot-test
 /Applications/Godot.app/Contents/MacOS/Godot --path . --editor
 ```
-- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인.
+- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인. 모듈은 basic 뿐(I/O 시점·정면 토글은 [ADR-015](motion-lab-adr-015-dual-pov-facing-policy) basic 몫).
+- **`scenes/training_interaction.tscn`**: `InteractionModule` 검증 씬([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical), basic + Interaction 만 — #135 로 basic 씬에서 분리) — 평지 + 파란 패드·`Label3D`(대상 탐지 없음, 어디서든 E). 공용 HUD 에 `상호작용` 행(`interacted` 횟수 · `is_interacting`).
 - **`scenes/training_step_up.tscn`**: `StepUpModule` 검증 씬([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)) — x=-8 연석 0.15→0.3·x=0 계단 0.5×3(파랑, 넘음) / x=8 턱 0.7·x=16 벽 1.2(빨강, 막힘). basic 씬은 불변.
 - **`scenes/training_jump.tscn`**: `JumpModule` 검증 씬([ADR-019](motion-lab-adr-019-jump-module-airborne-state), basic + Jump 만) — x=-8 경사로→덱 1.0→낙하(코요테, 마네킹 노란 오버레이) · x=0 단 0.8(점프로 오름) · x=8 단 1.5(막힘) · x=16 경사로→덱→간격 1.5 m→덱(Shift 달리기 점프). 장애물 위 `Label3D` 라벨 + 공용 HUD(`scenes/hud/training_hud.tscn` — 조작·모듈·시점·상태·범례).
 - **이전 세트장** — `scenes/_legacy/playground.tscn`(통합 순회), `scenes/_legacy/training/hub.tscn`(훈련장 허브 5종), `scenes/_legacy/inspector/clip_inspector.tscn`(클립 육안 검증)은 [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 아카이브. 능력 모듈 on-demand 포팅 시 참조([motion-lab-arch-training-grounds](motion-lab-arch-training-grounds) · [motion-lab-arch-clip-inspector](motion-lab-arch-clip-inspector)).
