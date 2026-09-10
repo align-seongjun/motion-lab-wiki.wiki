@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-10 19:05 기준_
+_2026-09-10 19:25 기준_
 
 - **[ADR-016 — tier 번들 재편](adr/motion-lab-adr-016-tier-scoped-animation-bundles.md)** 완료 — 애드온 `basic.glb` 하나(0.9 MB), 풀은 `assets/pool/`, 정합성 게이트. [blender PR #9](https://github.com/align-seongjun/motion-lab-blender/pull/9) · [godot PR #113](https://github.com/align-seongjun/motion-lab-godot/pull/113) 머지, 마일스톤 둘 다 닫힘. Phase 11은 그 전에 마감([PR #109](https://github.com/align-seongjun/motion-lab-godot/pull/109))
-- **다음**: **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 진행 중 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [godot 마일스톤 14](https://github.com/align-seongjun/motion-lab-godot/milestone/14)(#114~#121) · [blender 마일스톤 3](https://github.com/align-seongjun/motion-lab-blender/milestone/3)(#10). 12-1~12-7 완료 → **다음 12-8** [#120](https://github.com/align-seongjun/motion-lab-godot/issues/120)(`verify_addon_walk.gd` 에 모듈 부착 + E → `Interaction`, `verify_addon_import.sh` 에 `input/interact` 확인, README 설치·모듈 절). [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로
-- **브랜치**: `blender feat/phase-12-interaction@ccf854e`(main@94029a6) · `godot feat/phase-12-interaction@356f9ff`(main@b73c7a1) · `wiki master` 미push 46건
+- **다음**: **[Phase 12 — 상호작용 액션](plan/phase-12/motion-lab-plan-phase-12.md)** 진행 중 — [ADR-017](adr/motion-lab-adr-017-interaction-verbs-before-vertical.md) · [godot 마일스톤 14](https://github.com/align-seongjun/motion-lab-godot/milestone/14)(#114~#121) · [blender 마일스톤 3](https://github.com/align-seongjun/motion-lab-blender/milestone/3)(#10). 12-1~12-8 완료 → **다음 12-9** [#121](https://github.com/align-seongjun/motion-lab-godot/issues/121)(마감 — **육안 2조합은 사용자**(TP+MOVEMENT / FP+CAMERA, `training_basic.tscn` E) → 위키: ADR-017 Accepted · FR-ML-063 + 060~062 개정 표시 · 아키텍처 스냅샷 · Phase 10 seam 표 · README 반영 → PR 2건(godot #114~#121, blender #10)). [Phase 10 M1](plan/phase-10/motion-lab-plan-phase-10.md) [마일스톤 10](https://github.com/align-seongjun/motion-lab-godot/milestone/10)은 열어둔 채 뒤로
+- **브랜치**: `blender feat/phase-12-interaction@ccf854e`(main@94029a6) · `godot feat/phase-12-interaction@2d8b1ec`(main@b73c7a1) · `wiki master` 미push 47건
 
 ---
 
@@ -200,3 +200,4 @@ _2026-09-10 19:05 기준_
 | 2026-09-10 18:30 | 12-4·12-5 — `InteractionModule`(setup: 슬롯·번들·`ctx.anim`·상태 / E → `interacted` + 전이 / `interact()`) + `InteractionState`(이동 잠금, 클립 끝나면 복귀), `motion_lab.gd` interact:E. 스모크: 3.5→0.0 m/s, 연타 무시, 복귀 후 재이동. 게이트 6/6 | [#116](https://github.com/align-seongjun/motion-lab-godot/issues/116) [#117](https://github.com/align-seongjun/motion-lab-godot/issues/117) · `godot fb5c444` |
 | 2026-09-10 18:50 | 12-6 — `test_interaction.gd` 35 check(격리 4 · 부착 7 · 골든패스 · `interact()` · `reset_state` · 빈 액션) + `run.sh` 7번째 게이트. 7/7 green | [#118](https://github.com/align-seongjun/motion-lab-godot/issues/118) · `godot bb8e22c` |
 | 2026-09-10 19:05 | 12-7 — `training_basic.tscn` 에 `InteractionModule` 인스턴스 자식(`player_basic.tscn` 무변경) + HUD `[E] 상호작용 — N회 · 대기/재생 중` + 스모크 7 check. 게이트 7/7 | [#119](https://github.com/align-seongjun/motion-lab-godot/issues/119) · `godot 356f9ff` |
+| 2026-09-10 19:25 | 12-8 — 반입 검증에 `InteractionModule` 부착 + `interact` 자동 등록 + E 골든패스(30 check), README `interact` 행 + 모듈 절. 반입 검증 green · 게이트 7/7 | [#120](https://github.com/align-seongjun/motion-lab-godot/issues/120) · `godot 2d8b1ec` |
