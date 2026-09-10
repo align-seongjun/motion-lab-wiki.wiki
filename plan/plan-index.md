@@ -24,7 +24,7 @@
 | 9 | 플레이어 컨트롤러 opt-in 능력 모듈화 + `motion_lab` 애드온 추출 | [motion-lab-plan-phase-9](motion-lab-plan-phase-9) |
 | 10 | basic 이후 능력 모듈 로드맵 (수직 이동부터) | [motion-lab-plan-phase-10](motion-lab-plan-phase-10) |
 | 11 | 1인칭/3인칭 양용 컨트롤러 (facing policy + 2D 이동 블렌드) | [motion-lab-plan-phase-11](motion-lab-plan-phase-11) |
-| 12 | 상호작용 3동사 (들기·밀기·사용) | [motion-lab-plan-phase-12](motion-lab-plan-phase-12) |
+| 12 | 상호작용 액션 (레버·버튼 단발 클립 — Action seam 최소형) | [motion-lab-plan-phase-12](motion-lab-plan-phase-12) |
 
 > Phase 5는 번호상 4 뒤지만 **Phase 4보다 먼저** 진행한다 — 장르/플랫폼과 무관한 소스 정비이기 때문이다([ADR-003](motion-lab-adr-003-mesh2motion-animation-source)).
 >
@@ -36,4 +36,4 @@
 >
 > Phase 11은 Phase 10보다 **먼저** 진행한다 — facing policy와 2D 이동 블렌드는 수직 이동이 올라탈 기반이라, 순서를 뒤집으면 `climbup-1m` 통합과 오르기 중 facing 처리를 1D/turn-to-move 전제로 만들었다가 다시 손대게 된다([ADR-015](motion-lab-adr-015-dual-pov-facing-policy)).
 >
-> Phase 12는 Phase 10 M1보다 **먼저** 진행한다 — 퍼즐 장르 가정에서 먼저 필요한 동사이고, 구역 시스템(`ZoneManifest`·세트장)을 가져오지 않으면 수직 이동보다 싸다([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)). 마일스톤 10은 열린 채 대기한다.
+> Phase 12는 Phase 10 M1보다 **먼저** 진행한다 — 퍼즐 장르 가정에서 먼저 필요한 동작이고, 구역 시스템(`ZoneManifest`·세트장)과 대상 탐지를 가져오지 않으면(캐릭터 액션 + 시그널만) 수직 이동보다 싸다([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)). 마일스톤 10은 열린 채 대기한다.

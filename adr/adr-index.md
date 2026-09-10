@@ -20,4 +20,4 @@
 | 014 | [FSM 전이는 프레임당 1회 — 전이 프레임엔 `enter()` 까지만](motion-lab-adr-014-one-transition-per-frame) | Accepted | 2026-09-08 |
 | 015 | [1인칭/3인칭 양용 — facing policy + 2D 이동 블렌드](motion-lab-adr-015-dual-pov-facing-policy) | Accepted ([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)의 "3인칭 카메라·진행방향 회전" 항목 개정) | 2026-09-09 |
 | 016 | [애드온 에셋을 tier별 번들 1개로 재편 (출처는 빌드 안쪽으로)](motion-lab-adr-016-tier-scoped-animation-bundles) | Accepted — 구현 완료 2026-09-10 ([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)의 런타임 패키징 항목 개정; 스켈레톤 rest 전제는 정정됨) | 2026-09-09 |
-| 017 | [상호작용 3동사(들기·밀기·사용)를 수직 이동보다 먼저 — 구역 시스템 없이 전방 센서 모듈로](motion-lab-adr-017-interaction-verbs-before-vertical) | Proposed — 구현은 [Phase 12](motion-lab-plan-phase-12) ([Phase 10 계획](motion-lab-plan-phase-10)의 착수 순서·seam 표 개정) | 2026-09-10 |
+| 017 | [상호작용 액션(레버·버튼 단발 클립)을 수직 이동보다 먼저 — Action seam 을 최소형으로 연다](motion-lab-adr-017-interaction-verbs-before-vertical) | Proposed — 구현은 [Phase 12](motion-lab-plan-phase-12) ([Phase 10 계획](motion-lab-plan-phase-10)의 착수 순서·seam 표 개정) | 2026-09-10 |

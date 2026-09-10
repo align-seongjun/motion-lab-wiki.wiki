@@ -58,7 +58,7 @@ seam 2개를 함께 갚아야 한다).
 
 ## 착수 단계 (마일스톤)
 
-> **2026-09-10 개정([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical))**: 퍼즐 장르 가정으로 [Phase 12(상호작용 3동사)](motion-lab-plan-phase-12)가 M1 앞으로 갔다. 아래 seam 표의 `ActionAnim` 최초 부담자는 점프가 아니라 Phase 12 의 `InteractionModule`(최소형 — 단일 슬롯, hold/sticky/next 없음)이고, `ZoneManifest` + 세트장 행은 "포팅 안 함" 으로 닫혔다. M1~M4 자체는 그대로다.
+> **2026-09-10 개정([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical))**: 퍼즐 장르 가정으로 [Phase 12(상호작용 액션 — 레버·버튼 단발 클립)](motion-lab-plan-phase-12)가 M1 앞으로 갔다. 아래 seam 표의 `ActionAnim` 최초 부담자는 점프가 아니라 Phase 12 의 `InteractionModule`(최소형 — 단일 슬롯, hold/sticky/next 없음)이고, `ZoneManifest` + 세트장 행은 "포팅 안 함" 으로 닫혔다. M1~M4 자체는 그대로다.
 
 y축(수직 이동)이 다음 과제다. **단 y축 안에서도 둘로 갈린다** — 지형 오르기는 seam 부채가
 0이고 점프는 2개다. 싼 쪽으로 수직 이동 설계를 먼저 확정한 뒤 점프에서 seam을 갚으면
