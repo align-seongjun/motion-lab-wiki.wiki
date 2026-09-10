@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 07:19 기준_
+_2026-09-11 08:05 기준_
 
 - **[Phase 10 M1 — 수직 이동 I: 지형 오르기](plan/phase-10/motion-lab-plan-phase-10.md)** 완료 — [ADR-018](adr/motion-lab-adr-018-step-up-module-vertical-only.md) Accepted. `StepUpModule`(수직 성분만 주입·상태 없음·선행 감지), `bb.move_wish`, `training_step_up.tscn` + 궤적 단언, FR-ML-036. [godot PR #124](https://github.com/align-seongjun/motion-lab-godot/pull/124) 머지, 이슈 7건 종료, 마일스톤 10 닫음. Phase 10 M2~M4 는 그대로 대기
 - **다음**: **Phase 10 M2 — 점프** — godot [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) 마감: **육안 확인 대기**(`training_jump.tscn` 4레인 · 3인칭/1인칭 · Start 클립 1.67 s 가 체공보다 긴 체인 타이밍 · `air_accel` 6.0 감각) → 피드백 반영 → 문서(ADR-019 Accepted · 계획 M2 · FR-ML-037 · 애드온 README · progress) → PR
-- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@83121fa`(미push) · `wiki master` 미push
+- **브랜치**: `blender feat/phase-10-m2-jump@378996f`(미push) · `godot feat/phase-10-m2-jump@3a7c2b6`(미push) · `wiki master` 미push
 
 ---
 
@@ -224,3 +224,4 @@ _2026-09-11 07:19 기준_
 | 2026-09-11 02:28 | godot #131 — `test_jump` 골든패스 32건(이륙 프레임 vy 4.6·정점 1.12·정지 착지 Land/이동 착지 컷·sprint 관성·조향 walk 상한+역입력 Δv·2단 금지·공중 E/latch 무시·코요테 성립/만료·reset·빈 jump_action) + 반입 검증에 JumpModule(`jump.glb` 동반·Space→착지). 게이트 11종 + 반입 green. 남은 건 #132 육안 | [#131](https://github.com/align-seongjun/motion-lab-godot/issues/131) · `godot 4a2d60e` |
 | 2026-09-11 06:59 | #132 육안 피드백 1 — "x=-8 로는 못 알아본다" → 장애물마다 `Label3D` 빌보드 라벨(레인이 시험하는 것 + 누를 키), HUD 범례는 조작키·색 범례로 축약. 씬 계약 테스트에 라벨 4개 단언. 육안 계속 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot 011aa5d` |
 | 2026-09-11 07:19 | #132 육안 피드백 2·3 — (2) 코요테 창 표시: `JumpModule.is_coyote` 관측 + 씬 스크립트가 마네킹에 노란 `material_overlay` + HUD 상태 줄(상태·airborne·코요테·클립). (3) "낮은 턱 오르내릴 때 Jump_air 순간 재생" → 걸어나감을 낙하로 보는 조건에 발밑 `fall_probe`(0.6 m, `test_move`) 추가 + 상승 중(StepUp)은 창 미계수 — 낙차 ≈ 0.8 m 이하는 낙하 상태 없음. `test_jump` 에 연석 0.3 오르내림(Airborne·클립 0) 추가, 프로브 0 이면 잡히는 것 확인. ADR-019 결정 3 에 반영 필요(마감 때) | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot 83121fa` |
+| 2026-09-11 08:05 | #132 육안 피드백 4·5 — (4) 모듈 검증 씬 = basic + 그 모듈만(사용자 결정) → `training_jump` 에서 StepUp·Interaction 제거, 덱 진입 계단→경사로 9.5°, 씬 계약 `[Locomotion, Jump]`. 가이드라인 신설([모듈 검증 씬](motion-lab-guide-module-scenes)) + 복합 검증 씬 백로그 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133). (5) 낙하 팔 벌림 — 렌더 캡처로 확인: Quaternius `Jump_Start` 후반·`Jump_air` 모두 양팔 벌린 포즈(클립 스타일). 코드로는 안 풀림 → 클립 교체(M2M jump-2/run-jump/land-three-point 구간 분할, 파이프라인 슬라이스 필요) 별건 제안, 사용자 판단 대기 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `godot 3a7c2b6` · `wiki 24ae1ea` |
