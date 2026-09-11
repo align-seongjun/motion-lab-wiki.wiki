@@ -23,6 +23,12 @@
   아니라 축마다 키를 둔 건 두 축이 독립이라는 성질을 육안이 보게 하려는 것이다. 두 액션은
   검증 씬 전용이라 EditorPlugin 자동 등록 목록에 없다(애드온 계약을 검증 편의로 늘리지
   않는다).
+- basic 내장 카메라 조작 2종(FR-ML-038, [#141](https://github.com/align-seongjun/motion-lab-godot/issues/141)) — 이쪽은 검증 편의가 아니라
+  **게임이 그대로 쓰는 동작**이라 애드온에 있고 EditorPlugin 이 마우스 버튼으로 자동 등록한다.
+  **MMB** `camera_align` = 카메라를 몸 뒤로 글라이드(`CameraRig.align_yaw`, host 가 몸 yaw − π 를
+  넘김) · **RMB** `camera_steer` = 홀드 중 몸이 카메라를 따라 회전. 조향은 authoring 값
+  `facing_policy` 를 안 건드리고 `host.is_facing_camera()`(유효 정책)만 덮는다 — 몸 회전과
+  옆·뒤 속력 상한(결정 4) 모두 유효 정책을 읽는다. `CAMERA` 정책에선 둘 다 사실상 no-op.
 
 ## 1인칭 자기 몸 — 어느 모드를 쓸까
 

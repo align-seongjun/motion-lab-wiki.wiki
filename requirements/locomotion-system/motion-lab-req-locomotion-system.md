@@ -45,5 +45,10 @@
 - **설명**: `Player/Modules` 밑에 `JumpModule` 노드를 두면 Space(`jump`)로 이륙(`jump_velocity` 4.6 → 정점 ≈ 1.08 m), 발판에서 걸어나가면 낙하, 접지하면 착지한다. 공중은 FSM `Airborne` 상태 — 지상 전용 동작(상호작용 E·step-up latch)이 점프를 몰라도 `Locomotion` 가드 하나로 꺼진다. 코요테 창 0.2 s(막 벗어난 뒤에도 점프 성립, `is_coyote` 관측), 락아웃 0.12 s, 발밑 `fall_probe`(0.6 m) 안에 바닥이 있으면 낙하 상태로 안 간다(연석·계단 내려서기). 공중 조향은 가속만(`air_accel` 6.0, 상한 `max(이륙 시 수평 속력, walk)`, 놓으면 관성). 클립 `Jump_Start → Jump_air(hold) → Jump_Land`(tier 번들 `jump.glb`), 정지 착지만 착지 클립·이동 착지는 곧장 걷기. 게임 훅 `jumped`/`landed` 시그널 + `jump() -> bool`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)).
 - **수용 기준**: `training_jump.tscn`(basic + JumpModule 만)에서 0.8 단은 점프로 오르고 1.5 단은 막히며, 덱 끝에서 걸어나가면 `Airborne` 을 거쳐 착지하고, sprint 점프로 1.5 m 간격을 넘는다. 모듈 없는 basic 은 Space 무반응·0.8 단 막힘·낙하해도 `Locomotion`. 2단 점프 없음, 공중 E 무시, 연석 0.3 오르내림에 낙하 상태·클립 없음, 이동 착지 직후 재점프에도 클립이 보인다.
 
+### FR-ML-038: basic 카메라 조작 2종 — 카메라 정렬 · 홀드 조향
+- **우선순위**: P1
+- **설명**: 3인칭 탐험(TP+MOVEMENT)에서 쓰는 두 조작이 basic 에 내장된다([ADR-015](motion-lab-adr-015-dual-pov-facing-policy) 결정 2 의 독립 파라미터 위에 얹는 런타임 모듈레이션, 새 ADR 없음 — [#141](https://github.com/align-seongjun/motion-lab-godot/issues/141)). **카메라 정렬**(`camera_align`, 기본 MMB): 카메라 yaw 를 몸 yaw 로 `align_speed`(10 rad/s)로 글라이드, 마우스룩이 들어오면 그 자리서 멈춘다. **홀드 조향**(`camera_steer`, 기본 RMB): 누르는 동안 몸이 카메라 yaw 를 따라 돈다(정지 중에도) — **유효** facing 만 `CAMERA` 로 덮고 authoring 값 `facing_policy` 는 불변, 놓으면 원래 정책이되 몸은 그 자리. 둘 다 host 의 `*_action` export 를 비우면 꺼진다.
+- **수용 기준**: `MOVEMENT` 에서 카메라만 돌리면 정지한 몸은 안 돌고, RMB 를 누르면 따라 돌며, 놓고 카메라를 다시 돌려도 몸은 남는다. 조향 중 옆 이동은 FR-ML-034 의 walk 상한. MMB 후 카메라 yaw 가 몸 yaw − π(몸 뒤)에 글라이드로 도달하고 한 프레임에 스냅하지 않는다. 폴더 복사 + 플러그인 활성화만으로 두 액션이 마우스 버튼으로 등록된다.
+
 ## 제약사항
 - 스탠스 전환 중에는 이동 애니메이션이 0프레임부터 다시 시작하지 않는다(발이 튀는 문제 방지, `reset=false`).

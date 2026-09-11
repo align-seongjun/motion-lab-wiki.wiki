@@ -32,6 +32,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 - FR-ML-035(P1) 1인칭에서 자기 몸 처리 2모드(`HIDE_BODY`/`HIDE_HEAD`)
 - FR-ML-036(P1) 계단·연석 걸어 넘기 — opt-in `StepUpModule`: 수직만 부드럽게, 수평 Locomotion 불변, 상태 없음, 닿기 전 선행 감지([ADR-018](motion-lab-adr-018-step-up-module-vertical-only))
 - FR-ML-037(P1) 점프·낙하·착지 — opt-in `JumpModule` + `Airborne` 상태: Space 이륙(코요테 0.2 s·락아웃), 걸어나감 낙하(발밑 `fall_probe` 안 바닥이면 낙하 아님), 가속 조향(`air_accel`, 상한 `max(이륙 속력, walk)`), 정지 착지 클립/이동 착지 즉시 복귀([ADR-019](motion-lab-adr-019-jump-module-airborne-state))
+- FR-ML-038(P1) basic 카메라 조작 2종 — 카메라 정렬(MMB, 글라이드) · 홀드 조향(RMB, 유효 facing 만 `CAMERA`, authoring 값 불변). [ADR-015] 결정 2 위의 런타임 모듈레이션, 액션 비우면 끔 ([#141](https://github.com/align-seongjun/motion-lab-godot/issues/141))
 
 자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
 
