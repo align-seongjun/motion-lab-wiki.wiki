@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 09:20 기준_
+_2026-09-11 09:40 기준_
 
-- **[#135 `training_basic` 의 Interaction 분리](https://github.com/align-seongjun/motion-lab-godot/issues/135)** 구현·육안·문서 완료 — 새 `training_interaction.tscn`(basic + Interaction 만), basic 씬 원복(I/O 토글 유지), `test_training_basic` 격리 단언 + 새 `test_training_interaction`, 게이트 12종 green. **PR 대기: [godot #136](https://github.com/align-seongjun/motion-lab-godot/pull/136)(Closes #135) — 머지는 사용자.** Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd` 머지 완료(마일스톤 닫힘)
-- **다음**: PR #136 머지 확인 → 로컬 동기화 · #135 종료 확인 · progress 갱신. 그 뒤 미정 — 후보: Phase 10 M3(지상 이동 확장 — enhanced movement·입력 라우터·크라우치·슬라이드), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 세션 경계 — 새 세션은 여기서 시작
-- **브랜치**: `godot refactor/training-interaction-scene@56e64a7`(push 됨, PR #136) · `blender main@1dfd0cd` · `wiki master` push 됨
+- **[#135 `training_basic` 의 Interaction 분리](https://github.com/align-seongjun/motion-lab-godot/issues/135)** 머지 완료 — `godot main@96fc060`([PR #136](https://github.com/align-seongjun/motion-lab-godot/pull/136)). 이어서 **[#137 레버 → 문 상호작용 예시](https://github.com/align-seongjun/motion-lab-godot/issues/137)** 착수 — 허공 E 대신 범위 안 특정 오브젝트, 씬 로컬(ADR-017 결정 2). Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd` 머지 완료(마일스톤 닫힘)
+- **다음**: #137 — 레버·문 props 씬 + `training_interaction` 교체 + 테스트 + 문서 → PR. 그 뒤 미정 — 후보: Phase 10 M3(지상 이동 확장), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13)
+- **브랜치**: `godot feat/interaction-lever-door`(main@96fc060 에서 분기, 미커밋) · `blender main@1dfd0cd` · `wiki master` push 됨
 
 ---
 
@@ -230,3 +230,4 @@ _2026-09-11 09:20 기준_
 | 2026-09-11 08:35 | #132 마감 — 낙하 팔 벌림 보류(blender #13 백로그). ADR-019 Accepted + 구현 중 개정 4건 헤더, FR-ML-037, 아키텍처(트리·JumpModule 절·스냅샷)·용어 4행·setup·계획 M2 완료·애드온 README. `godot 661f018` push + [PR #134](https://github.com/align-seongjun/motion-lab-godot/pull/134)(Closes #125~#132), blender [PR #14](https://github.com/align-seongjun/motion-lab-blender/pull/14)(Closes #12). 머지는 사용자 | [#132](https://github.com/align-seongjun/motion-lab-godot/issues/132) · `wiki c36ae04` |
 | 2026-09-11 08:50 | Phase 10 M2 마감 — PR #134(godot)·#14(blender) 머지 확인, 로컬 main 동기화·작업 브랜치 삭제, 이슈 8+1건 종료 확인, 마일스톤 godot 15 · blender 4 닫음 | [PR #134](https://github.com/align-seongjun/motion-lab-godot/pull/134) · [PR #14](https://github.com/align-seongjun/motion-lab-blender/pull/14) |
 | 2026-09-11 09:20 | #135 — `training_basic` 의 `InteractionModule` 을 새 `training_interaction.tscn` 으로 분리(모듈 검증 씬 원칙). basic 씬 원복 + 격리 단언, 새 씬 스모크, 게이트 12종 green, 스크린샷 육안 확인. setup 씬 목록·module-scenes 가이드 표 갱신. `godot 56e64a7` push + [PR #136](https://github.com/align-seongjun/motion-lab-godot/pull/136)(Closes #135) | [#135](https://github.com/align-seongjun/motion-lab-godot/issues/135) |
+| 2026-09-11 09:40 | #135 머지 확인(`godot main@96fc060`), 로컬 동기화. #137 이슈 생성 + 브랜치 `feat/interaction-lever-door` | [#137](https://github.com/align-seongjun/motion-lab-godot/issues/137) |
