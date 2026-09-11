@@ -17,12 +17,18 @@ opt-in 능력 모듈([ADR-010](motion-lab-adr-010-opt-in-capability-modules))마
 - **모듈 조합**(StepUp 위에서 점프, 공중에서 E, 순서 규약 등)은 이 씬들에서 보지 않는다 —
   헤드리스 단언(`test_<모듈>.gd`)이 경계 조건을 고정하고, 눈으로 보는 것은 별도
   **복합 검증 씬**의 몫이다(백로그 — godot 이슈, 마일스톤 미정).
+- **씬 로컬 오브젝트는 모듈이 아니다.** 모듈이 "게임 쪽 몫"으로 남긴 것(대상 탐지·오브젝트
+  로직 — [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) 결정 2)을 눈으로
+  보려면 씬이 소비자 코드로 갖는다: `scenes/props/` 아래 레버·문처럼 **애드온 밖**에, 애드온
+  표면(`interact()`·시그널·관측 프로퍼티)만 쓰고, 오브젝트 규약(`use()`)은 덕 타입 한 줄 —
+  `Interactable` 인터페이스·베이스 클래스·탐지기를 애드온에 두지 않는다(그 트리거는 ADR-017
+  후속 절). 씬 스모크는 이 게이팅(범위 밖 입력 무시)까지 단언한다.
 
 ## 현재 씬
 
 | 씬 | 모듈 | 스모크 |
 |----|------|--------|
 | `training_basic.tscn` | basic 만 (상호작용은 [#135](https://github.com/align-seongjun/motion-lab-godot/issues/135) 로 분리) | `test_training_basic` |
-| `training_interaction.tscn` | basic + `InteractionModule` | `test_training_interaction` |
+| `training_interaction.tscn` | basic + `InteractionModule` (+ 씬 로컬 레버·문 `scenes/props/` — 모듈이 아니라 게임 레이어 예시, [#137](https://github.com/align-seongjun/motion-lab-godot/issues/137)) | `test_training_interaction` |
 | `training_step_up.tscn` | basic + `StepUpModule` | `test_training_step_up` |
 | `training_jump.tscn` | basic + `JumpModule` | `test_training_jump` |
