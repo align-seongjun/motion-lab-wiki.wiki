@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 10:10 기준_
+_2026-09-11 10:25 기준_
 
-- **[#137 레버 → 문 상호작용 예시](https://github.com/align-seongjun/motion-lab-godot/issues/137)** 구현·육안·문서 완료 — `scenes/props/` 레버·문(씬 로컬, ADR-017 결정 2), 모듈 `interact_action = ""` + 씬 게이팅, `use_delay` 0.6 s, HUD `대상` 행, 게이트 12종 green. **PR 대기: [godot #138](https://github.com/align-seongjun/motion-lab-godot/pull/138)(Closes #137) — 머지는 사용자.** #135 는 `godot main@96fc060` 머지 완료. Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd`
-- **다음**: PR #138 머지 확인 → 로컬 동기화 · #137 종료 확인 · progress 갱신. 그 뒤 미정 — 후보: Phase 10 M3(지상 이동 확장 — enhanced movement·입력 라우터·크라우치·슬라이드), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 세션 경계 — 새 세션은 여기서 시작
-- **브랜치**: `godot feat/interaction-lever-door@e0dc599`(push 됨, PR #138) · `blender main@1dfd0cd` · `wiki master` push 됨
+- **[#137 레버 → 문 상호작용 예시](https://github.com/align-seongjun/motion-lab-godot/issues/137)** 머지 완료 — `godot main@4ceced0`([PR #138](https://github.com/align-seongjun/motion-lab-godot/pull/138)). 이어서 **[#139 시점/정면 토글 공용 노드 추출](https://github.com/align-seongjun/motion-lab-godot/issues/139)** 착수 — basic 씬에만 있던 I/O 토글을 4개 검증 씬 전부에. Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd`
+- **다음**: #139 — `scenes/hud/training_pov_toggles` 공용 노드 + 4개 씬 부착 + basic.gd 삭제 + 테스트 + 문서 → PR. 그 뒤 미정 — 후보: Phase 10 M3(지상 이동 확장), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13)
+- **브랜치**: `godot refactor/shared-pov-toggles`(main@4ceced0 에서 분기, 미커밋) · `blender main@1dfd0cd` · `wiki master` push 됨
 
 ---
 
@@ -232,3 +232,4 @@ _2026-09-11 10:10 기준_
 | 2026-09-11 09:20 | #135 — `training_basic` 의 `InteractionModule` 을 새 `training_interaction.tscn` 으로 분리(모듈 검증 씬 원칙). basic 씬 원복 + 격리 단언, 새 씬 스모크, 게이트 12종 green, 스크린샷 육안 확인. setup 씬 목록·module-scenes 가이드 표 갱신. `godot 56e64a7` push + [PR #136](https://github.com/align-seongjun/motion-lab-godot/pull/136)(Closes #135) | [#135](https://github.com/align-seongjun/motion-lab-godot/issues/135) |
 | 2026-09-11 09:40 | #135 머지 확인(`godot main@96fc060`), 로컬 동기화. #137 이슈 생성 + 브랜치 `feat/interaction-lever-door` | [#137](https://github.com/align-seongjun/motion-lab-godot/issues/137) |
 | 2026-09-11 10:10 | #137 — `training_interaction` 을 허공 E 에서 레버 A/B → 문 A/B 로. `scenes/props/lever·door`(씬 로컬), 모듈 키 끄고 씬이 범위 안에서만 `interact()`, 시그널 뒤 `use_delay` 에 `use()`. 스모크에 게이팅·B 불변·복귀 단언, 게이트 12종 green, 스크린샷 확인. setup·module-scenes 가이드("씬 로컬 오브젝트는 모듈이 아니다")·README. `godot e0dc599` push + [PR #138](https://github.com/align-seongjun/motion-lab-godot/pull/138)(Closes #137) | [#137](https://github.com/align-seongjun/motion-lab-godot/issues/137) |
+| 2026-09-11 10:25 | #137 머지 확인(`godot main@4ceced0`), 로컬 동기화. #139 이슈 생성 + 브랜치 `refactor/shared-pov-toggles` | [#139](https://github.com/align-seongjun/motion-lab-godot/issues/139) |
