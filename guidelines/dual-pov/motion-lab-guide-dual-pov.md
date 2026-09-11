@@ -19,7 +19,7 @@
 
 - 코드: `camera.set_camera_mode()` / `host.set_facing_policy()`. export 를 직접 대입해도
   같지만, 두 파라미터를 같은 방식으로 다루도록 호출 표면을 맞춰 뒀다.
-- 검증 씬(`training_basic.tscn`): **I** = 시점 토글 · **O** = facing 토글. 한 키 순환이
+- 검증 씬 4종 공용(`scenes/hud/training_pov_toggles.tscn`, [#139](https://github.com/align-seongjun/motion-lab-godot/issues/139) — Phase 11 엔 basic 씬에만 있었다): **I** = 시점 토글 · **O** = facing 토글. 한 키 순환이
   아니라 축마다 키를 둔 건 두 축이 독립이라는 성질을 육안이 보게 하려는 것이다. 두 액션은
   검증 씬 전용이라 EditorPlugin 자동 등록 목록에 없다(애드온 계약을 검증 편의로 늘리지
   않는다).

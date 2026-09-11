@@ -23,6 +23,10 @@ opt-in 능력 모듈([ADR-010](motion-lab-adr-010-opt-in-capability-modules))마
   표면(`interact()`·시그널·관측 프로퍼티)만 쓰고, 오브젝트 규약(`use()`)은 덕 타입 한 줄 —
   `Interactable` 인터페이스·베이스 클래스·탐지기를 애드온에 두지 않는다(그 트리거는 ADR-017
   후속 절). 씬 스모크는 이 게이팅(범위 밖 입력 무시)까지 단언한다.
+- **검증 편의는 씬 쪽 공용 노드로 나눈다.** HUD(`scenes/hud/training_hud.tscn`)와 시점/정면
+  토글(`training_pov_toggles.tscn`, [#139](https://github.com/align-seongjun/motion-lab-godot/issues/139))처럼
+  모든 검증 씬이 같이 쓰는 것은 애드온에 넣지 않고 씬마다 인스턴스로 얹는다 — 새 검증 씬은 이 둘을
+  기본으로 붙이고, 씬 스모크가 부착을 단언한다.
 
 ## 현재 씬
 
