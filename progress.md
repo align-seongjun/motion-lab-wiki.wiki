@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-11 11:30 기준_
+_2026-09-11 11:45 기준_
 
-- **[#141 basic 카메라 조작 2종](https://github.com/align-seongjun/motion-lab-godot/issues/141)** 구현·육안·문서 완료 — FR-ML-038: MMB 카메라 정렬(`CameraRig.align_yaw` 글라이드) · RMB 홀드 조향(유효 facing 만 `CAMERA`, authoring 값 불변), 플러그인 마우스 버튼 자동 등록, 게이트 12종 + 반입 검증 green. **PR 대기 2건(스택): [godot #140](https://github.com/align-seongjun/motion-lab-godot/pull/140)(#139 PovToggles, base main) → [godot #142](https://github.com/align-seongjun/motion-lab-godot/pull/142)(#141, base = #140 브랜치, 머지 시 자동 재타깃) — #140 먼저 머지. 머지는 사용자.** #137 은 `godot main@4ceced0`. Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd`
-- **다음**: PR #140 → #142 순서로 머지 확인 → 로컬 동기화 · #139·#141 종료 확인 · progress 갱신. 그 뒤 미정 — 후보: Phase 10 M3(지상 이동 확장 — enhanced movement·입력 라우터·크라우치·슬라이드), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 세션 경계 — 새 세션은 여기서 시작
-- **브랜치**: `godot refactor/shared-pov-toggles@b7def02`(PR #140) · `godot feat/camera-align-steer@424eab3`(PR #142, #140 위에 스택) · `blender main@1dfd0cd` · `wiki master` push 됨
+- **[#139 PovToggles 공용 노드](https://github.com/align-seongjun/motion-lab-godot/issues/139) + [#141 basic 카메라 조작 2종](https://github.com/align-seongjun/motion-lab-godot/issues/141)(FR-ML-038)** 머지 완료 — `godot main@87a69cf`([PR #140](https://github.com/align-seongjun/motion-lab-godot/pull/140) · [PR #142](https://github.com/align-seongjun/motion-lab-godot/pull/142)). 오늘 정리 4건(#135 분리 · #137 레버→문 · #139 · #141) 전부 main. Phase 10 M2 는 `godot main@d1dcf32` · `blender main@1dfd0cd`
+- **다음**: 미정 — 후보: Phase 10 M3(지상 이동 확장 — enhanced movement·입력 라우터·크라우치·슬라이드), 복합 검증 씬 [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133), 점프 클립 교체 [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 사용자가 고르면 착수. 세션 경계 — 새 세션은 여기서 시작
+- **브랜치**: `godot main@87a69cf` · `blender main@1dfd0cd` (작업 브랜치 없음) · `wiki master` push 됨
 
 ---
 
@@ -235,3 +235,4 @@ _2026-09-11 11:30 기준_
 | 2026-09-11 10:25 | #137 머지 확인(`godot main@4ceced0`), 로컬 동기화. #139 이슈 생성 + 브랜치 `refactor/shared-pov-toggles` | [#139](https://github.com/align-seongjun/motion-lab-godot/issues/139) |
 | 2026-09-11 10:50 | #139 — I/O 시점·정면 토글을 `scenes/hud/training_pov_toggles` 공용 노드로 뽑아 basic·step_up·jump·interaction 4개 씬에 부착(HUD 방식), `training_basic.gd` 삭제. 세 씬 스모크에 부착·I 토글 단언, 게이트 12종 green, 점프 씬 1인칭 스크린샷 확인. dual-pov 가이드·setup·module-scenes("검증 편의는 씬 쪽 공용 노드로"). `godot b7def02` push + [PR #140](https://github.com/align-seongjun/motion-lab-godot/pull/140)(Closes #139) | [#139](https://github.com/align-seongjun/motion-lab-godot/issues/139) |
 | 2026-09-11 11:30 | #141 — basic 카메라 조작 2종(FR-ML-038): `camera_rig.align_yaw` 글라이드 + host `camera_align_action`/`camera_steer_action` + `is_facing_camera()` 유효 정책(상태 상한도), 플러그인 기본 액션 표 마우스 버튼 지원, project.godot 액션 2개, 4개 씬 HUD 조작 행, README. rig·basic_player 테스트 + 반입 검증 마우스 등록 단언, 게이트 12종 green, 스크린샷 확인. FR-ML-038·dual-pov 가이드. `godot 424eab3` push + [PR #142](https://github.com/align-seongjun/motion-lab-godot/pull/142)(Closes #141, #140 위 스택) | [#141](https://github.com/align-seongjun/motion-lab-godot/issues/141) |
+| 2026-09-11 11:45 | #139·#141 머지 확인(`godot main@87a69cf`, PR #140·#142), 로컬 동기화·브랜치 삭제. 다음 미정 | [PR #142](https://github.com/align-seongjun/motion-lab-godot/pull/142) |
