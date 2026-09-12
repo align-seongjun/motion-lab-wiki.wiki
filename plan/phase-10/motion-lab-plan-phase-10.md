@@ -32,8 +32,8 @@ seam 2개를 함께 갚아야 한다).
 |------|------|-------------|------|
 | `ActionAnim` + `AnimationTree` Action/OneShot 서브트리 | ~~#76으로 제거~~ → **[ADR-017] Phase 12 가 최소형으로 개방**(단일 슬롯, `ensure_action_slot`) | ~~점프~~ → **상호작용**(필요분만) — 점프는 hold 루프·크로스페이드를 **확장** | `jump-start/air/land`은 BlendSpace 밖 단발 클립 |
 | ~~`LeaveGroundRouter` + `bb.airborne`/`air_time`/`jump_lock`~~ → **[ADR-019](motion-lab-adr-019-jump-module-airborne-state) `bb.airborne` 1필드 + `Airborne` 상태**(라우터 없음 — 훅 순서 = 우선권, `air_time`/`jump_lock` 은 모듈 사설) | #76으로 제거 → M2 에서 개방 | **점프** | 파쿠르·수영은 훅 순서로 앞에 서고, 그래도 안 풀리면 그때 라우터([ADR-019] 번복 조건) |
-| `PlayerInputRouter` (자유 입력 사다리) | #76으로 제거 | 크라우치/스탠스/감정표현 중 첫 모듈 | 프레임당 "한 동작" early-return 규약 |
-| `AnimSet.STANCES` 데이터 주도화 | `const` 고정 | **스탠스** | `const`라 모듈이 stance를 못 넣는다 |
+| `PlayerInputRouter` (자유 입력 사다리) | #76으로 제거 — **[ADR-020](motion-lab-adr-020-crouch-stance-override) 결정 3: 크라우치도 안 세움**(자식 순서 + `current_name` 게이트) | ~~크라우치~~ → **슬라이드**(sprint 중 `C` 충돌이 생기는 첫 모듈) | 프레임당 "한 동작" early-return 규약 |
+| `AnimSet.STANCES` 데이터 주도화 | ~~`const` 고정~~ → **[ADR-020] 결정 2 로 등록형**(`ensure_stance()` 멱등 + 첫 등록이 `Stance` Transition 생성) | ~~스탠스~~ → **크라우치**(두 번째 stance 가 먼저 왔다) | 스탠스 모듈은 같은 함수를 12번 부른다 |
 | 물 감지 `bb.in_water` | 레거시에선 `ZoneInteractor` 소유 | **수영** | 마이크로 water sensor 분리 선행([ADR-010] 트레이드오프에 별건으로 명시) |
 | `ZoneManifest` + 세트장 | [ADR-013](motion-lab-adr-013-retire-legacy-archive)로 트리에서 제거 — **[ADR-017]로 포팅 안 함 확정** | ~~구역 상호작용~~ (상호작용은 구역 없이 Phase 12 로 감) | 되살리려면 새 ADR |
 
@@ -47,7 +47,7 @@ seam 2개를 함께 갚아야 한다).
 | 지형 오르기(step-up) | 중 | 중 — [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) `StepUpModule`, 상태 없이 수직 속도만 주입 | `bb.move_wish` 1필드(writer LocomotionState) | **없음** — Locomotion 블렌드 그대로(`climbup-1m` 은 파쿠르로) | `_try_step_up` 감지 5조건 재사용, 순간이동 한 줄만 교체 |
 | 점프 | 낮 | 중~높 — [ADR-019](motion-lab-adr-019-jump-module-airborne-state) `JumpModule` + `Airborne` 상태, seam 2개 상환(Action 은 확장분만) | ActionAnim 확장(hold·next·2슬롯 xfade), `bb.airborne`, `Airborne` 상태 | `Jump_Start`/`Jump_air`/`Jump_Land` (`jump.glb`) | `states/airborne_state.gd` 82줄 — 조향·물·닌자·구역 결합은 뗌 |
 | 가속·모멘텀(enhanced movement) | 낮 | 낮 — 신규, seam 0 | 없음 | 기존 BlendSpace | 없음(신규) |
-| 크라우치 | 낮 | 낮~중 | 입력 라우터 | `crouch-idle`/`crouch-walk` | `_free_input` 일부 |
+| 크라우치 | 낮 | 낮~중 — [ADR-020](motion-lab-adr-020-crouch-stance-override) `CrouchModule`, 상태 없이 스탠스 오버라이드 + 콜라이더 수축/천장 검사 | ~~입력 라우터~~ → `bb.applied_stance` writer + `STANCES` 등록형 | `crouch-idle`/`crouch-walk` (`crouch.glb`) | `_free_input` 의 `C` 분기 + `_apply_stance` 규약 |
 | 슬라이드 | 중 | 중 | 입력 라우터, Action | `slide-start`/`slide`/`slide-exit` | `states/slide_state.gd` 61줄 |
 | 수영 | 중 | 중~높 | 물 감지 마이크로 모듈, 부력 | `swim-fwd`/`swim-idle` | 부력 분기(locomotion/airborne) |
 | 파쿠르(mantle/vault/hang) | 높 | 높 — 부채꼴 레이, 점프키 우선권 | leave-ground(점프 뒤) | `climbup-1m`(지형 오르기에서 이관, [ADR-018]), `ledge-hang`(m2m) | `ledge_sensor.gd` 121 + `climb_state` 80 + `hang_state` 58 |
@@ -111,11 +111,39 @@ seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육
 
 ### M3 — 지상 이동 확장
 
-입력 라우터를 상환하고, basic이 의도적으로 지지 않은 것들을 얹는다.
+> **2026-09-12 개정([ADR-020](motion-lab-adr-020-crouch-stance-override))**: 세 항목을 한 마일스톤에
+> 묶기엔 커서 항목별로 나눈다. 사용자 선택으로 **크라우치가 먼저**(M3-I). 라우터는 크라우치에서
+> 안 세우고([ADR-019] 결정 2 와 같은 잣대) 슬라이드 때 재판단 — "라우터 상환" 은 M3 의 전제가
+> 아니라 슬라이드의 조건부 부채가 됐다.
 
-- enhanced movement(가속·모멘텀) — [ADR-012]가 basic에서 빼며 명시적으로 위임한 몫
-- `PlayerInputRouter` 복원 + 크라우치
-- 슬라이드
+basic이 의도적으로 지지 않은 것들을 얹는다.
+
+#### M3-I — 크라우치 (착수 2026-09-12)
+
+> [ADR-020](motion-lab-adr-020-crouch-stance-override) Proposed, godot
+> [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16)(#144 설계·#145~#151),
+> blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15) 번들.
+
+- 설계 결정(ADR): 스탠스 오버라이드(상태 없음, `CrouchModule` 이 `bb.applied_stance` 첫 writer) ·
+  `STANCES` 등록형(`ensure_stance` + `Stance` Transition, `gait_speed` 클램프) · 라우터 없음 ·
+  콜라이더 1.8 → 1.2 + 천장 검사(못 서면 유지) + 리그 `eye_offset` · 토글 기본/HOLD 옵션, 지상에서만,
+  공중에서도 스탠스 유지(크라우치 점프) — #144
+- `crouch.glb`(`Crouch_Idle`·`Crouch_Walk`, blender #15 → godot #145) + `crouch` 액션 기본 등록
+- `AnimSet` 등록형 + `ensure_action_slot` 순서 독립 (#146) → `CrouchModule` 스켈레톤 (#147) →
+  콜라이더·천장·눈높이 (#148)
+- 검증 씬 `training_crouch.tscn`(낮은 통로 1.4 · 통로 안 기립 거부 · 높은 통로 2.2, basic 씬 불변) +
+  스모크 (#149) · `test_crouch` 격리 + 골든패스 (#150) · 육안 + 문서 마감 (#151)
+
+#### M3-II — enhanced movement(가속·모멘텀)
+
+[ADR-012]가 basic에서 빼며 명시적으로 위임한 몫. `_move` 프리미티브의 즉시 대입을 가속 모델로
+— basic 은 그 모델의 퇴화 케이스(가속 ∞)라 노드를 빼면 그대로. `air_accel`([ADR-019] 결정 4)이
+이미 그 모델의 공중 파라미터다. 포팅 원본 없음(레거시도 즉시 대입).
+
+#### M3-III — 슬라이드
+
+크라우치의 `C` 와 충돌하는 첫 모듈 — 자식 순서로 앞에 서서 sprint + 이동 중 `C` 를 잡는다.
+그걸로 안 풀리면 여기서 `PlayerInputRouter` 를 세운다([ADR-020] 번복 조건).
 
 ### M4 이후 — 수요 확정 시
 
@@ -127,7 +155,7 @@ seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육
 
 이미 식별돼 있고 이 로드맵의 특정 단계가 트리거인 것들:
 
-- `AnimSet.STANCES` 데이터 주도화 — **스탠스 착수 직전**(두 번째 stance가 생길 때)
+- ~~`AnimSet.STANCES` 데이터 주도화 — **스탠스 착수 직전**(두 번째 stance가 생길 때)~~ → **[ADR-020] 로 갚음**(두 번째 stance = 크라우치, M3-I #146)
 - 애드온 InputMap 액션 선언 — 애드온을 외부 프로젝트로 낼 때
 - 에셋 범위 → [ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)으로 결정됨(tier별 번들 1개, 참조 `{tier}/{클립}`, 풀은 애드온 밖 `assets/pool/`). 트리거를 "M3 이후"에서 **이 Phase 착수 전**으로 앞당긴다 — 모듈이 첫날부터 그 규칙 아래 만들어지도록
 - Dormant 아키텍처 문서 6종의 `_legacy/` 경로 repoint([ADR-013] 결정 3)
