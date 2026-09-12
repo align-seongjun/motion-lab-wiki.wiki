@@ -74,7 +74,7 @@ stance, def)` 를 둔다:
   이미 있으면 그대로(멱등).
 - `Loco_<stance>` BlendSpace2D 를 `build()` 와 같은 절차(루프 플래그·min/max·blend point·
   `SYNC_MODE_INDEPENDENT`)로 조립.
-- **첫 호출에** `Stance`(AnimationNodeTransition, xfade 0.15 s, `allow_transition_to_self` off,
+- **첫 호출에** `Stance`(AnimationNodeTransition, xfade 0.25 s, `allow_transition_to_self` off,
   입력 이름 = 스탠스 이름)를 만들어, 지금 `Loco_unarmed` 가 먹이던 곳(`output` 또는
   `Action.in`)에 대신 물린다. 이후 호출은 `Stance` 에 입력만 하나 더 단다.
 - `ensure_action_slot()`([ADR-017] 결정 3)은 `loco_node("unarmed")` 하드코딩 대신 **"지금
@@ -89,7 +89,10 @@ Loco_crouch ──┘                              ↑ shot
                                   ActionA/B → ActionMix
 ```
 
-모듈이 없으면 `build()` 결과 그대로(`Stance` 노드 없음)라 basic 트리는 불변이다.
+모듈이 없으면 `build()` 결과 그대로(`Stance` 노드 없음)라 basic 트리는 불변이다. 구현 메모(#146):
+엔진(4.7)이 BlendTree 연결 조회 API 를 스크립트에 안 내주므로 토폴로지는 `AnimSet._trunk()` 가
+결정적으로 관리하고, 한 노드의 출력은 한 입력에만 물리므로 `Stance` 를 끼울 때 소비자 연결을
+**먼저 끊는다**(순서를 바꾸면 엔진이 거부해 입력 0 이 비고 unarmed 복귀 시 포즈가 굳는다).
 `AnimSet.request_stance()` 는 `parameters/Stance/transition_request` 한 줄이고 `Stance` 가
 없으면 no-op — 트리 경로를 아는 곳은 `AnimSet` 하나다.
 
@@ -165,7 +168,7 @@ M2M 벤더의 `walk-stealth`/`run-stealth` 는 크라우치 달리기가 필요�
 | `crouch_action` (`@export`) | `&"crouch"` (C) | [#93] 패턴 — `motion_lab.gd` 가 없을 때 채워 주는 이름 |
 | `crouch_input_mode` (`@export`) | TOGGLE | 레거시. HOLD 는 walk/sprint 와 같은 런타임 전환 표면 |
 | `crouch_height` (`@export`) | 1.2 m | `Crouch_Idle` 포즈 높이 근사. 서 있는 값(1.8)은 씬 캡슐에서 읽는다 |
-| `Stance` xfade | 0.15 s | 레거시 `Stance` 노드 값. 이동 중 전환에 스냅이 안 보이는 하한 |
+| `Stance` xfade | 0.25 s | 레거시 `Stance` 노드 값(`6d7146e^` anim_set.gd). 입력별 `reset` 은 끈다 — 켜면 스탠스를 바꿀 때마다 이동 클립이 0프레임부터 다시 시작해 발이 튄다 |
 | `eye_offset` (리그) | 0 → 숙이면 -(1.8 - `crouch_height`) | 캡슐이 줄어든 만큼 눈도 내려간다 |
 | crouch walk 속력 | 1.6 m/s | `unarmed` walk 와 같은 값 — 클립 케이던스가 걷기 |
 

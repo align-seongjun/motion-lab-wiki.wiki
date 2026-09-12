@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-12 12:06 기준_
+_2026-09-12 12:13 기준_
 
 - **Phase 10 M3-I 크라우치 착수** — [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Proposed(스탠스 오버라이드·`STANCES` 등록형·라우터 없음·콜라이더 1.2 + 천장 검사·토글 기본), godot [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16) [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144) 설계 ✓ · [#145](https://github.com/align-seongjun/motion-lab-godot/issues/145)~[#151](https://github.com/align-seongjun/motion-lab-godot/issues/151), blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15). 계획 M3 를 I 크라우치 / II enhanced movement / III 슬라이드로 분리
-- **다음**: godot [#146 M3-3](https://github.com/align-seongjun/motion-lab-godot/issues/146) `AnimSet` 등록형 — `ensure_stance()` 멱등 + `Stance` Transition + `request_stance()` + `gait_speed()` 클램프 + `ensure_action_slot()` 순서 독립 + `test_anim_set.gd`. 그다음 [#147 M3-4](https://github.com/align-seongjun/motion-lab-godot/issues/147) `CrouchModule` 스켈레톤
-- **브랜치**: `godot feat/phase-10-m3-crouch@ac5becc`(미push) · `blender feat/phase-10-m3-crouch@927e9ab`(미push — 마일스톤 PR 때) · `wiki master` push 됨
+- **다음**: godot [#147 M3-4](https://github.com/align-seongjun/motion-lab-godot/issues/147) `CrouchModule` 스켈레톤 — `crouch` 라이브러리 + `ensure_stance` + C 토글/홀드(`InputMode`) + `bb.applied_stance` writer + `request_stance` + 관측 표면/시그널/`set_crouching` + 격리. 그다음 [#148 M3-5](https://github.com/align-seongjun/motion-lab-godot/issues/148) 콜라이더·천장·눈높이
+- **브랜치**: `godot feat/phase-10-m3-crouch@daa5f21`(미push) · `blender feat/phase-10-m3-crouch@927e9ab`(미push — 마일스톤 PR 때) · `wiki master` push 됨
 
 ---
 
@@ -239,3 +239,4 @@ _2026-09-12 12:06 기준_
 | 2026-09-12 11:59 | Phase 10 M3-I 크라우치 착수 — 마일스톤 16 + 이슈 #144~#151·blender #15, 보드 등록, `feat/phase-10-m3-crouch`. #144 ADR-020 Proposed + adr-index + 계획 M3 절/seam 표 개정(`wiki 5a70bad`) | [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144) |
 | 2026-09-12 12:00 | blender #15 — `clips.TIERS` 에 `crouch`(Crouch_Idle·Crouch_Walk) + `build-bundle.py -- crouch` → `crouch.glb` 172 KB·66본·2클립(경고는 jump 빌드와 동일, jump 재빌드 byte-identical). `blender 927e9ab` | [blender #15](https://github.com/align-seongjun/motion-lab-blender/issues/15) |
 | 2026-09-12 12:06 | #145 — `crouch.glb` + `.import`(animation_library) 반입, parity 행(2클립, assets 1409/1500 KB), `motion_lab.gd` `crouch: KEY_C`, 반입 검증 액션 목록. 게이트 11종 green. `godot ac5becc` | [#145](https://github.com/align-seongjun/motion-lab-godot/issues/145) |
+| 2026-09-12 12:13 | #146 — `AnimSet` 등록형: `static var STANCES` + `ensure_stance()`(멱등, 첫 등록이 `Stance` Transition 삽입·소비자 재배선) + `_trunk()` 로 `ensure_action_slot` 순서 독립 + `request_stance()` + `gait_speed()` 클램프. `test_anim_set` 21단언(포즈로 배선 증명: 머리 1.53→0.82 m). 게이트 13종 green. ADR-020 xfade 0.15→0.25 정정 + 연결 순서 메모. `godot daa5f21` | [#146](https://github.com/align-seongjun/motion-lab-godot/issues/146) |
