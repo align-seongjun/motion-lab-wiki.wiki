@@ -8,10 +8,10 @@
 
 ## 현재 상태
 
-_2026-09-12 20:42 기준_
+_2026-09-12 20:45 기준_
 
 - **Phase 10 M3-I 크라우치 — 완료(양 레포 머지)** `godot main@0faabdb`([PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152), 마일스톤 16 닫힘) · `blender main@11f1b01`([PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16), #15 닫힘, 마일스톤 blender 5 닫힘). [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Accepted, FR-ML-039
-- **다음**: **애드온 배포 채널(subtree split)** — [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) 작성 완료, godot [마일스톤 17](https://github.com/align-seongjun/motion-lab-godot/milestone/17) ~~#153 릴리스 스크립트~~(`14ff69e`) → ~~#154 README 개정~~(`a5a141f`) → **PR 생성** → 머지 후 [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) 레포 생성·v0.1.0. 그다음 Phase 10 후보(M3-II · M3-III · #133 · blender #13)는 [Phase 10 계획](plan/phase-10/motion-lab-plan-phase-10.md)에서 선택
+- **다음**: **애드온 배포 채널(subtree split)** — [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) 작성 완료, godot [마일스톤 17](https://github.com/align-seongjun/motion-lab-godot/milestone/17) ~~#153 릴리스 스크립트~~(`14ff69e`) → ~~#154 README 개정~~(`a5a141f`) → [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) **머지 대기(사용자)** → 머지 후 [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) `main` 에서 `scripts/release-addon.sh v0.1.0` + `patch-notes.md` 신설(레포 `motion-lab-addon` 은 생성됨, 빈 상태). 그다음 Phase 10 후보(M3-II · M3-III · #133 · blender #13)는 [Phase 10 계획](plan/phase-10/motion-lab-plan-phase-10.md)에서 선택
 - **브랜치**: `godot chore/addon-subtree-channel@a5a141f`(main@0faabdb 기반) · `blender main@11f1b01`(로컬 브랜치 삭제, 원격 `feat/phase-10-m3-crouch@337d8e0` 남아 있음) · `wiki master`
 
 ---
@@ -254,3 +254,4 @@ _2026-09-12 20:42 기준_
 | 2026-09-12 20:38 | ADR-021 애드온 배포 채널 — subtree split(정본 불변, tier ≠ 브랜치) + 인덱스·멀티 레포 문서 행. scratchpad 시연(bare 레포 → 소비자 add/pull → basic 15/15) 근거. godot 마일스톤 17 #153~#155 생성·보드 추가 | [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) |
 | 2026-09-12 20:40 | #153 `scripts/release-addon.sh` — 가드 4종 + split(-q) + push + 태그(로컬 잔존 0), 로컬 bare 드라이런 v0.0.0-test 통과 | [#153](https://github.com/align-seongjun/motion-lab-godot/issues/153) `14ff69e` |
 | 2026-09-12 20:42 | #154 애드온 README 재사용 절 → subtree 채널(소비자 add/pull/push, clean tree, tier ≠ 브랜치, 릴리스 한 줄). `verify_addon_import.sh` 통과 | [#154](https://github.com/align-seongjun/motion-lab-godot/issues/154) `a5a141f` |
+| 2026-09-12 20:45 | [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) 생성(#153·#154, 마일스톤 17, 게이트 전부 통과). `motion-lab-addon` private 레포 생성(빈 상태, 이슈·위키 off) + CLAUDE.md 레포 구조 표·SETUP_STATUS 에 파생 레포 행 | [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) |
