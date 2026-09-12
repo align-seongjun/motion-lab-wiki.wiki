@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-12 17:50 기준_
+_2026-09-12 18:00 기준_
 
 - **Phase 10 M3-I 크라우치 착수** — [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Proposed(스탠스 오버라이드·`STANCES` 등록형·라우터 없음·콜라이더 1.2 + 천장 검사·토글 기본), godot [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16) [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144) 설계 ✓ · [#145](https://github.com/align-seongjun/motion-lab-godot/issues/145)~[#151](https://github.com/align-seongjun/motion-lab-godot/issues/151), blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15). 계획 M3 를 I 크라우치 / II enhanced movement / III 슬라이드로 분리
-- **다음**: godot [#151 M3-8](https://github.com/align-seongjun/motion-lab-godot/issues/151) — **육안 확인 계속(사용자)**: 피드백 1(자동 기립 제거) 반영 `godot 4997c39`. 남은 항목 (a) 낮은 통로 통과감 (c) 높은 통로 · 1인칭 눈높이 · 숙임/기립 전환 · `crouch_height` 1.2 vs 포즈. 그 뒤 문서 마감(ADR-020 Accepted · 계획 M3-I · FR-ML-039 · 모듈 검증 씬 가이드 행 · progress Phase 표) → PR(godot·blender)
-- **브랜치**: `godot feat/phase-10-m3-crouch@4997c39`(미push, main 대비 8커밋) · `blender feat/phase-10-m3-crouch@927e9ab`(미push) · `wiki master` push 됨
+- **다음**: godot [#151 M3-8](https://github.com/align-seongjun/motion-lab-godot/issues/151) — **육안 확인 계속(사용자)**: 피드백 1(자동 기립 제거 `4997c39`)·2(가장자리 빠져나오며 기립 `3b04974`) 반영. 남은 항목 (a) 낮은 통로 통과감 (c) 높은 통로 · 1인칭 눈높이 · 숙임/기립 전환 · `crouch_height` 1.2 vs 포즈. 그 뒤 문서 마감(ADR-020 Accepted · 계획 M3-I · FR-ML-039 · 모듈 검증 씬 가이드 행 · progress Phase 표) → PR(godot·blender)
+- **브랜치**: `godot feat/phase-10-m3-crouch@3b04974`(미push, main 대비 9커밋) · `blender feat/phase-10-m3-crouch@927e9ab`(미push) · `wiki master` push 됨
 
 ---
 
@@ -245,3 +245,4 @@ _2026-09-12 17:50 기준_
 | 2026-09-12 12:33 | #149 — `training_crouch.tscn`(낮은 1.4×4 · 긴 1.4×12 빨강 · 높은 2.2, 벽 없이 슬래브만) + `training_crouch.gd` 기립 거부 빨간 오버레이 + HUD 상태 '숙임 (천장에 막힘)' + `test_training_crouch` 29단언(계약·기하·baseline·부착 골든패스). 스크린샷 6장 확인(라벨 y 3.4 로 조정). 게이트 15종 green. `godot 1548556` | [#149](https://github.com/align-seongjun/motion-lab-godot/issues/149) |
 | 2026-09-12 12:37 | #150 — `test_crouch` 41단언(격리 캡슐/eye_offset 무변경 · Ctrl 클램프 추가), `verify_addon_walk` 에 CrouchModule(crouch.glb 동반 반입 · C 스탠스/캡슐). 게이트 15종 + 반입 검증 green. `godot d4805bf`. #145~#150 구현 완료 — #151 육안 대기 | [#150](https://github.com/align-seongjun/motion-lab-godot/issues/150) |
 | 2026-09-12 17:50 | #151 육안 1 — 자동 기립 제거: 기립은 키 이벤트 프레임에만, 거부 시 의사 소멸 + `stand_refused` 시그널, `is_stand_blocked` 는 의사 무관(통로 안 내내 오버레이/HUD '기립 불가'). HOLD 도 동일. test_crouch 44 · training 31 단언, 게이트 15 + 반입 green. ADR-020 결정 4·5·트레이드오프·§8 개정. `godot 4997c39` | [#151](https://github.com/align-seongjun/motion-lab-godot/issues/151) |
+| 2026-09-12 18:00 | #151 육안 2 — 가장자리 빠져나오며 기립: `_stand_solution()` 이 접촉 법선 수평 성분으로 반경까지 밀어 프로브·`test_move` 가 비면 이동 후 기립, 경계 = 축이 슬래브 끝(절반 벗어남, 실측). test_crouch 49단언, 게이트 15 + 반입 green. ADR-020 결정 4 개정. `godot 3b04974` | [#151](https://github.com/align-seongjun/motion-lab-godot/issues/151) |
