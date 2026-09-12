@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-12 18:59 기준_
+_2026-09-12 19:05 기준_
 
-- **Phase 10 M3-I 크라우치 — godot 머지 완료** `godot main@958d186`([PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152), #144~#151 닫힘, 마일스톤 16 닫힘). [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Accepted, FR-ML-039. blender [PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16)(`927e9ab`, Closes #15)은 **아직 열림**
-- **다음**: blender [PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16) 머지(사용자) → blender main 동기화 · #15 닫힘 확인 · 마일스톤 blender 5 닫기. 커밋 규칙 위반(Co-Authored-By 포함 · `refs #N` 앞머리) 은 godot 이 이미 main 이라 앞으로만 적용; blender 는 머지 전 reword 여부 사용자 결정. 그 뒤 후보: M3-II enhanced movement · M3-III 슬라이드 · [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133) · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 세션 경계 — 새 세션은 여기서 시작
-- **브랜치**: `godot main@958d186`(로컬 브랜치 삭제, 원격 `feat/phase-10-m3-crouch` 남아 있음) · `blender feat/phase-10-m3-crouch@927e9ab`(PR #16 열림) · `wiki master` push 됨
+- **Phase 10 M3-I 크라우치 — godot 머지 완료** `godot main@958d186`([PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152), #144~#151 닫힘, 마일스톤 16 닫힘). [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Accepted, FR-ML-039. blender [PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16)(`337d8e0` — 메시지 reword 후 force-push, Closes #15)은 **아직 열림**
+- **다음**: (1) godot main 커밋 메시지 reword — 분류기가 `filter-branch` 를 막아 **사용자 직접 실행 또는 권한 승인 필요**(스크립트 `scratchpad/fix_msg.py`, 범위 `87a69cf..main`, `--force-with-lease=main:958d186`, 원격 브랜치도 `main^2` 로 갱신) → 새 해시를 여기 반영. (2) blender [PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16) 머지(사용자) → 동기화·#15 닫힘·마일스톤 blender 5 닫기. 그 뒤 후보: M3-II enhanced movement · M3-III 슬라이드 · [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133) · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 세션 경계
+- **브랜치**: `godot main@958d186`(로컬 브랜치 삭제, 원격 `feat/phase-10-m3-crouch` 남아 있음) · `blender feat/phase-10-m3-crouch@337d8e0`(PR #16 열림, reword 됨) · `wiki master` push 됨
 
 ---
 
@@ -248,3 +248,4 @@ _2026-09-12 18:59 기준_
 | 2026-09-12 18:00 | #151 육안 2 — 가장자리 빠져나오며 기립: `_stand_solution()` 이 접촉 법선 수평 성분으로 반경까지 밀어 프로브·`test_move` 가 비면 이동 후 기립, 경계 = 축이 슬래브 끝(절반 벗어남, 실측). test_crouch 49단언, 게이트 15 + 반입 green. ADR-020 결정 4 개정. `godot 3b04974` | [#151](https://github.com/align-seongjun/motion-lab-godot/issues/151) |
 | 2026-09-12 18:42 | M3-I 마감 — 위키 `d669a5e`(ADR-020 Accepted · FR-ML-039 · 계획 M3-I 완료 · 아키텍처 3종 · 가이드 행), godot README(`77b7a33`). push + [PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152)(Closes #144~#151) · blender [PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16)(Closes #15), 보드 In Review. 머지는 사용자 | [PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152) |
 | 2026-09-12 18:59 | godot [PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152) 머지 확인(`main@958d186`), 로컬 동기화·브랜치 삭제, 마일스톤 16 닫음. 커밋 규칙 위반 지적(Co-Authored-By · `refs #N` 앞머리) → 메모리 기록, 이후 커밋부터 적용. blender PR #16 대기 | [PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152) |
+| 2026-09-12 19:05 | 커밋 메시지 규칙 정정 — blender `927e9ab` → `337d8e0`(amend + force-with-lease, PR #16 반영). godot main 은 분류기가 `filter-branch` 를 막아 미실행(스크립트·명령 준비됨, 사용자 결정 대기) | [PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16) |
