@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-12 11:59 기준_
+_2026-09-12 12:00 기준_
 
 - **Phase 10 M3-I 크라우치 착수** — [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Proposed(스탠스 오버라이드·`STANCES` 등록형·라우터 없음·콜라이더 1.2 + 천장 검사·토글 기본), godot [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16) [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144) 설계 ✓ · [#145](https://github.com/align-seongjun/motion-lab-godot/issues/145)~[#151](https://github.com/align-seongjun/motion-lab-godot/issues/151), blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15). 계획 M3 를 I 크라우치 / II enhanced movement / III 슬라이드로 분리
-- **다음**: blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15) `crouch.glb` 빌드(`clips.TIERS` 에 `crouch`) → godot [#145 M3-2](https://github.com/align-seongjun/motion-lab-godot/issues/145) 반입 + parity + `crouch` 기본 액션. 그다음 [#146 M3-3](https://github.com/align-seongjun/motion-lab-godot/issues/146) `AnimSet` 등록형
-- **브랜치**: `godot feat/phase-10-m3-crouch@87a69cf`(= main, 커밋 없음) · `blender main@1dfd0cd` · `wiki master` push 됨
+- **다음**: godot [#145 M3-2](https://github.com/align-seongjun/motion-lab-godot/issues/145) `crouch.glb` 반입(.glb 는 이미 작업 트리에 빌드됨) + `.import` + `test_bundle_parity` 목록 + `motion_lab.gd` `crouch: KEY_C`. 그다음 [#146 M3-3](https://github.com/align-seongjun/motion-lab-godot/issues/146) `AnimSet` 등록형
+- **브랜치**: `godot feat/phase-10-m3-crouch@87a69cf`(= main, 커밋 없음) · `blender feat/phase-10-m3-crouch@927e9ab`(미push — 마일스톤 PR 때) · `wiki master` push 됨
 
 ---
 
@@ -237,3 +237,4 @@ _2026-09-12 11:59 기준_
 | 2026-09-11 11:30 | #141 — basic 카메라 조작 2종(FR-ML-038): `camera_rig.align_yaw` 글라이드 + host `camera_align_action`/`camera_steer_action` + `is_facing_camera()` 유효 정책(상태 상한도), 플러그인 기본 액션 표 마우스 버튼 지원, project.godot 액션 2개, 4개 씬 HUD 조작 행, README. rig·basic_player 테스트 + 반입 검증 마우스 등록 단언, 게이트 12종 green, 스크린샷 확인. FR-ML-038·dual-pov 가이드. `godot 424eab3` push + [PR #142](https://github.com/align-seongjun/motion-lab-godot/pull/142)(Closes #141, #140 위 스택) | [#141](https://github.com/align-seongjun/motion-lab-godot/issues/141) |
 | 2026-09-11 11:45 | #139·#141 머지 확인(`godot main@87a69cf`, PR #140·#142), 로컬 동기화·브랜치 삭제. 다음 미정 | [PR #142](https://github.com/align-seongjun/motion-lab-godot/pull/142) |
 | 2026-09-12 11:59 | Phase 10 M3-I 크라우치 착수 — 마일스톤 16 + 이슈 #144~#151·blender #15, 보드 등록, `feat/phase-10-m3-crouch`. #144 ADR-020 Proposed + adr-index + 계획 M3 절/seam 표 개정(`wiki 5a70bad`) | [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144) |
+| 2026-09-12 12:00 | blender #15 — `clips.TIERS` 에 `crouch`(Crouch_Idle·Crouch_Walk) + `build-bundle.py -- crouch` → `crouch.glb` 172 KB·66본·2클립(경고는 jump 빌드와 동일, jump 재빌드 byte-identical). `blender 927e9ab` | [blender #15](https://github.com/align-seongjun/motion-lab-blender/issues/15) |
