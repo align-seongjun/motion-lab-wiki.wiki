@@ -36,3 +36,4 @@ opt-in 능력 모듈([ADR-010](motion-lab-adr-010-opt-in-capability-modules))마
 | `training_interaction.tscn` | basic + `InteractionModule` (+ 씬 로컬 레버·문 `scenes/props/` — 모듈이 아니라 게임 레이어 예시, [#137](https://github.com/align-seongjun/motion-lab-godot/issues/137)) | `test_training_interaction` |
 | `training_step_up.tscn` | basic + `StepUpModule` | `test_training_step_up` |
 | `training_jump.tscn` | basic + `JumpModule` | `test_training_jump` |
+| `training_crouch.tscn` | basic + `CrouchModule` (통로 3개 — 벽 없이 천장 슬래브만, 기립 불가 자리는 빨간 오버레이) | `test_training_crouch` |

@@ -118,11 +118,13 @@ seam은 `bb.move_wish` 한 필드뿐이라 basic 위에 순수 가산이고, 육
 
 basic이 의도적으로 지지 않은 것들을 얹는다.
 
-#### M3-I — 크라우치 (착수 2026-09-12)
+#### M3-I — 크라우치
 
-> [ADR-020](motion-lab-adr-020-crouch-stance-override) Proposed, godot
-> [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16)(#144 설계·#145~#151),
-> blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15) 번들.
+> **완료 2026-09-12** — [ADR-020](motion-lab-adr-020-crouch-stance-override) Accepted, godot
+> `feat/phase-10-m3-crouch`([마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16)
+> #144 설계·#145~#151), blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15) 번들, FR-ML-039.
+> 육안 피드백 2건 반영: 자동 기립 제거(기립은 키 이벤트에만, 거부 시 의사 소멸 + `stand_refused`) ·
+> 슬래브 가장자리에 절반 이상 벗어났으면 옆으로 밀려나며 기립.
 
 - 설계 결정(ADR): 스탠스 오버라이드(상태 없음, `CrouchModule` 이 `bb.applied_stance` 첫 writer) ·
   `STANCES` 등록형(`ensure_stance` + `Stance` Transition, `gait_speed` 클램프) · 라우터 없음 ·

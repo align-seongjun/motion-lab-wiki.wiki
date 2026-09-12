@@ -35,7 +35,8 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
        ├─ LocomotionModule     (basic tier — player_basic.tscn 에 유일)
        ├─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
        ├─ StepUpModule         (opt-in, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
-       └─ JumpModule           (opt-in, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
+       ├─ JumpModule           (opt-in, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
+       └─ CrouchModule         (opt-in, ADR-020 Phase 10 M3-I — training_crouch.tscn 이 붙인다, 상태 없음 · crouch 스탠스 등록)
 
    ParkourModule / SwimModule / StanceModule / CombatModule / EmoteModule
    는 ADR-011로 on-demand 포팅 대상(현재 미존재).
@@ -73,6 +74,18 @@ Space + 접지/코요테 창 → `velocity.y`, 락아웃, `bb.airborne`, `Jump_S
 확장(재발사 판정은 `internal_active`). 게임 훅 `jumped`/`landed` + `jump() -> bool`, 관측
 `is_airborne`/`is_coyote`.
 
+**`CrouchModule`**([ADR-020](motion-lab-adr-020-crouch-stance-override)) — C(`crouch`) 로 숙이고
+일어선다. **상태를 등록하지 않는다** — 크라우치는 스탠스 오버라이드라 지상 물리가 basic 과 같고
+꺼야 할 형제 동작도 없다(경계가 필요했던 `Airborne` 과 대비). `setup()` 이 `crouch.glb` 를 등록하고
+`AnimSet.ensure_stance("crouch", …)` 로 `Loco_crouch` + `Stance` Transition 을 얹으며(첫 등록이
+`Stance` 를 만들어 `Loco_unarmed` 자리에 끼운다 — `ensure_action_slot` 과 순서 독립), `physics_pre`
+는 `Locomotion` 중 키 **이벤트**가 있는 프레임에만 요청한다. 숙이기는 `bb.applied_stance = "crouch"`
+(유일한 writer) + `request_stance()` + 캡슐 복제본 1.2/0.6 + 리그 `eye_offset` −0.6. 일어서기는
+서 있는 캡슐 윗부분 프로브가 비어야 하고, 겹치면 접촉 법선 수평 성분으로 반경까지 밀어 빠질 수
+있으면(절반 이상 벗어난 가장자리) 밀려나며, 아니면 거부(`stand_refused`, 의사 소멸 — 자동 기립
+없음). 공중·상호작용 중엔 입력을 버리고 스탠스는 유지된다(크라우치 점프). `StanceModule` 이 오면
+`applied_stance` writer 를 그리로 넘기고 `bb.crouching` 만 쓴다(ADR-020 결정 1 인계 규약).
+
 - `player_host`가 `Modules` 자식을 **트리 순서**로 `bind → setup` → 매 프레임
   `physics_pre → machine.physics_process → physics_post` → `reset` 구동한다.
   트리 자식 순서 = 라이프사이클 훅 순서 = 우선순위.
@@ -88,10 +101,11 @@ Space + 접지/코요테 창 → `velocity.y`, 락아웃, `bb.airborne`, `Jump_S
   `blend_position` + 걸을 수 있는 경사. **계단·연석·턱은 못 넘는다**(step-up 없음, `#43`
   되돌림). 점프·파쿠르·수영·상호작용·전투·스탠스·감정표현과 함께 수직 이동은 전부
   opt-in 모듈 — 계단·연석은 `StepUpModule`([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)),
-  점프·낙하는 `JumpModule`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)), 나머지
+  점프·낙하는 `JumpModule`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)), 크라우치는
+  `CrouchModule`([ADR-020](motion-lab-adr-020-crouch-stance-override)), 나머지
   수직 이동(파쿠르·수영)은 미포팅. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
   `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)) +
-  `scenes/training_step_up.tscn`(step-up 레인) + `scenes/training_jump.tscn`(점프 레인) — 모듈
+  `scenes/training_step_up.tscn`(step-up 레인) + `scenes/training_jump.tscn`(점프 레인) + `scenes/training_crouch.tscn`(통로 3개) — 모듈
   검증 씬은 basic + 그 모듈만([가이드라인](motion-lab-guide-module-scenes)), 공용 HUD
   `scenes/hud/training_hud.tscn`.
 

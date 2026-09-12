@@ -16,6 +16,19 @@
 > 열므로 **모듈이 없으면 슬롯도 없다**(`tests/test_interaction.gd` 격리 단언). 아래의 ActionA/B +
 > ActionMix 크로스페이드·ActionSpeed·hold/sticky/next 체인은 아직 없고, 점프·감정표현·앉기가
 > 올 때 같은 클래스를 확장한다. 클립 참조는 `{tier}/{클립}`([ADR-016]) — `interaction/Interact`.
+>
+> **[ADR-019](motion-lab-adr-019-jump-module-airborne-state) Phase 10 M2:** 슬롯이 ActionA/B +
+> `ActionMix`(xfade 0.14) 2슬롯 크로스페이드 + hold 루프 + `next` 체인으로 확장됐다(OneShot 은 하나).
+>
+> **[ADR-020](motion-lab-adr-020-crouch-stance-override) Phase 10 M3-I:** `Stance`(Transition,
+> xfade 0.25, 입력별 `reset=false`) 가 **등록형**으로 돌아왔다 — `AnimSet.STANCES` 는 `static var`,
+> `AnimSet.ensure_stance(tree, player, name, def)`(멱등)가 `Loco_<name>` 을 `build()` 와 같은 절차로
+> 조립하고 첫 등록에 `Stance` 를 만들어 `Loco_unarmed` 가 먹이던 곳(`output` 또는 `Action.in`)에
+> 끼운다. `ensure_action_slot()` 은 `_trunk()`(`Stance` 있으면 그것, 없으면 `Loco_unarmed`)를 `in` 에
+> 물려 두 함수의 호출 순서와 무관하게 `output ← Action ← Stance ← Loco_*` 다. `request_stance()` 가
+> `parameters/Stance/transition_request` 를 아는 유일한 곳. `gait_speed()` 는 스탠스에 없는 gait 를 그
+> 스탠스 최고 속력으로 클램프. 첫 등록자는 `CrouchModule`(`crouch`: idle/walk + 옆·뒤 = `Crouch_Walk`),
+> 스탠스 모듈은 같은 함수를 12번 부른다. 모듈이 없으면 여전히 `Loco_unarmed → output`.
 
 ## 개요
 `AnimSet.build()`(모놀리식 원본 `scenes/_legacy/player/anim_set.gd`, 현재는

@@ -1,10 +1,11 @@
 # ADR-020: 크라우치는 `CrouchModule` 의 스탠스 오버라이드 — FSM 상태 없음, `STANCES` 는 모듈이 등록, 라우터 없음, 콜라이더는 줄이고 천장을 본다
 
 > 최초 작성일: 2026-09-12
-> 상태: Proposed — 구현 중 ([Phase 10 M3](motion-lab-plan-phase-10) 크라우치, godot
+> 상태: Accepted — 구현 완료 2026-09-12 ([Phase 10 M3-I](motion-lab-plan-phase-10) 크라우치, godot
 > [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16)
 > [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144)~[#151](https://github.com/align-seongjun/motion-lab-godot/issues/151),
-> blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15)).
+> blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15)). 육안 통과(#151 피드백 2건 반영 —
+> 아래 "구현 중 개정"), FR-ML-039.
 > 개정 대상: [Phase 10 계획](motion-lab-plan-phase-10) M3 절(크라우치를 첫 항목으로 분리)과
 > seam 표 두 행 — `PlayerInputRouter`(크라우치는 안 세움 → 슬라이드 때 재판단),
 > `AnimSet.STANCES` 데이터 주도화(스탠스 착수 직전 → **여기서** 등록형으로 갚음).
