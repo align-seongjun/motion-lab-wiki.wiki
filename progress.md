@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-09-12 12:33 기준_
+_2026-09-12 12:37 기준_
 
 - **Phase 10 M3-I 크라우치 착수** — [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Proposed(스탠스 오버라이드·`STANCES` 등록형·라우터 없음·콜라이더 1.2 + 천장 검사·토글 기본), godot [마일스톤 16](https://github.com/align-seongjun/motion-lab-godot/milestone/16) [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144) 설계 ✓ · [#145](https://github.com/align-seongjun/motion-lab-godot/issues/145)~[#151](https://github.com/align-seongjun/motion-lab-godot/issues/151), blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15). 계획 M3 를 I 크라우치 / II enhanced movement / III 슬라이드로 분리
-- **다음**: godot [#150 M3-7](https://github.com/align-seongjun/motion-lab-godot/issues/150) `test_crouch` 마감 — 이슈 목록 대비 빠진 단언 점검(대부분 #147·#148 에서 선반영), run.sh 게이트 확인. 그다음 [#151 M3-8](https://github.com/align-seongjun/motion-lab-godot/issues/151) 육안(사용자) + 문서 마감
-- **브랜치**: `godot feat/phase-10-m3-crouch@1548556`(미push) · `blender feat/phase-10-m3-crouch@927e9ab`(미push — 마일스톤 PR 때) · `wiki master` push 됨
+- **다음**: godot [#151 M3-8](https://github.com/align-seongjun/motion-lab-godot/issues/151) — **육안 확인 대기(사용자)**: `scenes/training_crouch.tscn` 실행 → (a) 낮은 통로 숙여서 통과 (b) 긴 통로 안 C → 빨간 오버레이 → 나가면 자동 기립 (c) 높은 통로 · 토글/1인칭 눈높이 · 숙인 채 이동 속력/포즈 · 크라우치 점프는 `test_crouch` 헤드리스만(씬엔 Jump 없음). 피드백은 #151 에 항목별로. 그 뒤 문서 마감(ADR-020 Accepted · 계획 M3-I · FR-ML-039 · 모듈 검증 씬 가이드 행 · progress Phase 표) → PR(godot·blender)
+- **브랜치**: `godot feat/phase-10-m3-crouch@d4805bf`(미push, main 대비 7커밋) · `blender feat/phase-10-m3-crouch@927e9ab`(미push) · `wiki master` push 됨
 
 ---
 
@@ -243,3 +243,4 @@ _2026-09-12 12:33 기준_
 | 2026-09-12 12:18 | #147 — `CrouchModule` 스켈레톤: `crouch` 라이브러리 + `ensure_stance` + C 토글/홀드(지상 게이트) + `bb.applied_stance` 유일 writer + `request_stance` + 시그널/관측/`set_crouching`. blackboard 인계 규약 주석. `test_crouch` 29단언(격리·토글·HOLD·클램프·스트레이프·Interaction/Airborne 게이트·크라우치 점프). 게이트 14종 green. `godot 70e71c4` | [#147](https://github.com/align-seongjun/motion-lab-godot/issues/147) |
 | 2026-09-12 12:25 | #148 — 캡슐 복제본 1.2/0.6 + 천장 프로브(`intersect_shape`, 윗부분만·반경 −1 cm) + 거부 시 매 프레임 재시도/자동 기립 + `CameraRig.eye_offset`(3 m/s 추종). `test_crouch` 천장 슬래브 10단언 + `test_camera_rig` 4단언. 게이트 14종 green. `godot eac7c47` | [#148](https://github.com/align-seongjun/motion-lab-godot/issues/148) |
 | 2026-09-12 12:33 | #149 — `training_crouch.tscn`(낮은 1.4×4 · 긴 1.4×12 빨강 · 높은 2.2, 벽 없이 슬래브만) + `training_crouch.gd` 기립 거부 빨간 오버레이 + HUD 상태 '숙임 (천장에 막힘)' + `test_training_crouch` 29단언(계약·기하·baseline·부착 골든패스). 스크린샷 6장 확인(라벨 y 3.4 로 조정). 게이트 15종 green. `godot 1548556` | [#149](https://github.com/align-seongjun/motion-lab-godot/issues/149) |
+| 2026-09-12 12:37 | #150 — `test_crouch` 41단언(격리 캡슐/eye_offset 무변경 · Ctrl 클램프 추가), `verify_addon_walk` 에 CrouchModule(crouch.glb 동반 반입 · C 스탠스/캡슐). 게이트 15종 + 반입 검증 green. `godot d4805bf`. #145~#150 구현 완료 — #151 육안 대기 | [#150](https://github.com/align-seongjun/motion-lab-godot/issues/150) |
