@@ -9,6 +9,7 @@
 |--------|----------|------|-----------|
 | `motion-lab-blender.git`(예정) | `blender/` | Blender 원본 에셋(`.blend`), LFS로 바이너리 관리 | private |
 | `motion-lab-godot.git`(예정) | `godot-test/` | Godot 검증 플레이그라운드 프로젝트 | private |
+| `motion-lab-addon.git` | (없음 — `git subtree split --prefix=addons/motion_lab` 파생) | `motion_lab` 애드온 배포 채널. 정본은 `godot-test/addons/motion_lab/`, 릴리스마다 태그(`v0.1.0`…). 이슈·PR 없음([ADR-021](motion-lab-adr-021-addon-subtree-release-channel)) | private |
 | `motion-lab-wiki.git`(예정) | (carrier repo, README만) | "코드는 여기 없다" 랜딩 페이지 + Wiki 링크 안내 | **public** |
 | `motion-lab-wiki.wiki.git`(예정) | `motion-lab-wiki.wiki/` | 이 위키 전체(Home 이하) | **public** (carrier repo에 종속) |
 
