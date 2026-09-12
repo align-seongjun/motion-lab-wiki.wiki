@@ -9,6 +9,10 @@
 > seam 표 두 행 — `PlayerInputRouter`(크라우치는 안 세움 → 슬라이드 때 재판단),
 > `AnimSet.STANCES` 데이터 주도화(스탠스 착수 직전 → **여기서** 등록형으로 갚음).
 > `PlayerBlackboard.applied_stance` 주석의 "StanceModule 이 쓴다" 는 인계 규약(결정 1)으로 개정.
+> **구현 중 개정(2026-09-12, #151 육안)**: 초안의 "거부된 기립 의사를 버리지 않고 매 프레임 재시도 →
+> 통로를 벗어나는 프레임에 자동 기립" 을 **제거**했다 — 플레이어는 "못 일어나는 자리구나" 하고
+> 나갈 뿐 다시 서려는 의사가 아니라서, 트리거를 인지하지 못한 채 벌떡 일어서는 상태 변화가
+> 혼동을 준다는 사용자 판단. 기립은 키 이벤트 프레임에만 시도하고 거부되면 의사를 버린다(결정 4·5).
 
 ## 배경
 
@@ -120,8 +124,11 @@ Crouch(C)로 키가 다 달라 같은 프레임에 둘이 반응해도 충돌이
 - **천장 검사**: 기립 요청이 있을 때 서 있는 캡슐 부피(서 있는 중심·높이)에 다른 콜라이더가
   겹치면 기립을 **거부**하고 숙인 채 둔다. 검사는 `PhysicsDirectSpaceState3D.intersect_shape`
   (host 자신 제외, host 의 collision mask)로 — 캡슐을 실제로 바꿔 보고 `test_move` 하는 것보다
-  부작용이 없다. 거부된 기립 의사는 **버리지 않고** 매 프레임 재시도한다 — 통로를 벗어나는
-  프레임에 자동으로 일어선다.
+  부작용이 없다. 프로브는 서 있는 캡슐의 **윗부분만**(높이 `(1.8 - crouch_height) + 2r`, 반경·꼭대기
+  1 cm 안쪽) — 바닥은 절대 안 닿고 옆벽 접촉은 1 cm 밖이라 거짓 거부가 안 난다. 거부된 기립 의사는
+  **버린다** — 재시도도 자동 기립도 없다(2026-09-12 개정). 거부 순간 `stand_refused` 시그널이 나서
+  게임이 효과음·흔들림 같은 인지 큐를 걸 수 있고, `is_stand_blocked`("숙인 채 지금 일어설 수 없는
+  자리", 의사와 무관)는 통로 안에 있는 동안 계속 참이라 누르기 **전에** 알 수 있다.
 - **눈높이**: `CameraRig` 에 `eye_offset`(기본 0, m) 하나를 둔다. 1인칭 `first_person_eye_height`
   와 3인칭 피벗 y **둘 다에** 더해지고 리그가 `mode_blend_speed` 로 lerp 한다. 모듈이 숙일 때
   `-(서 있는 높이 - crouch_height)` = -0.6 을 넣고 일어설 때 0. 리그가 host/모듈을 아는 역참조는
@@ -130,19 +137,21 @@ Crouch(C)로 키가 다 달라 같은 프레임에 둘이 반응해도 충돌이
 ### 5. 토글 기본 + HOLD 옵션, 지상에서만 읽고, 공중에서도 스탠스는 유지
 
 - `crouch_input_mode`: `LocomotionModule` 의 `InputMode`(HOLD 0 / TOGGLE 1) 와 같은 정수 규약,
-  기본 **TOGGLE**(레거시). 모듈은 "원하는 상태"(`_want_crouch`)와 "실제 상태"(`is_crouching`)를
-  나눠 들고, 둘이 다르면 매 프레임 맞추려 한다 — 숙이기는 항상 되고, 일어서기는 결정 4 의
-  천장 검사를 통과할 때만. HOLD 에서 키를 놓았는데 천장이 있으면 "원하는 상태 = 서기" 가
-  남아 통로를 벗어나는 순간 일어선다.
-- 입력도 상태 맞추기도 `current_name == Locomotion` 에서만 — 공중·상호작용 중엔 `C` 를 안 읽고
-  기립도 안 한다. 숙인 채 Space 를 누르면 `JumpModule` 이 평소처럼 이륙하고(`JumpModule`
+  기본 **TOGGLE**(레거시). 요청은 **키 이벤트가 있는 프레임에만** — TOGGLE 은 탭마다 반대로,
+  HOLD 는 누름 = 숙이기 · 해제 = 일어서기. 숙이기는 항상 되고, 일어서기는 결정 4 의 천장 검사를
+  통과할 때만이며 거부되면 그 요청은 끝이다. HOLD 에서 천장 아래 키를 놓으면 거부돼 숙인 채
+  남고, 다음 누름→해제에서 다시 시도한다(2026-09-12 개정 — 초안의 "원하는 상태" 유지 + 벗어나는
+  순간 자동 기립은 폐기).
+- 입력은 `current_name == Locomotion` 에서만 — 공중·상호작용 중엔 `C` 를 안 읽고(이벤트는 그
+  프레임에 버려진다) `set_crouching()` 도 거부(false). 숙인 채 Space 를 누르면 `JumpModule` 이 평소처럼 이륙하고(`JumpModule`
   무변경, 크라우치를 모른다) **스탠스는 `crouch` 로 남는다** — 캡슐 1.2 로 뛰어 낮은 틈을
   통과하는 크라우치 점프가 그냥 된다. `Airborne` 도 `loco_node(applied_stance)` 로
   `blend_position` 을 쓰므로 공중 이동 포즈는 `Crouch_Walk` 위에 `Jump_*` OneShot 이 얹힌다.
-- 게임의 직접 호출 `set_crouching(bool)` 은 키 경로와 같은 함수를 탄다(`JumpModule.jump()` 와
-  같은 꼴 — `crouch_action` 을 비우고 이것만 부르는 모드).
-- 관측 표면: `is_crouching`·`is_stand_blocked`, 시그널 `crouched`/`stood_up`. 검증 씬이
-  `is_stand_blocked` 로 오버레이를 얹는다(점프 씬의 코요테 표시와 같은 방식).
+- 게임의 직접 호출 `set_crouching(bool) -> bool` 은 키 경로와 같은 함수를 탄다(`JumpModule.jump()`
+  와 같은 꼴 — `crouch_action` 을 비우고 이것만 부르는 모드). 지상이 아니거나 거부되면 false.
+- 관측 표면: `is_crouching`·`is_stand_blocked`(의사 무관 — 숙인 채 지금 일어설 수 없는 자리),
+  시그널 `crouched`/`stood_up`/`stand_refused`. 검증 씬이 `is_stand_blocked` 로 통로 안 내내
+  빨간 오버레이를 얹는다(점프 씬의 코요테 표시와 같은 방식).
 
 ### 6. 클립은 tier 번들 `crouch.glb`, 옆·뒤는 `Crouch_Walk` 재사용
 
@@ -175,11 +184,12 @@ M2M 벤더의 `walk-stealth`/`run-stealth` 는 크라우치 달리기가 필요�
 ### 8. 검증 지형·테스트 ([#149](https://github.com/align-seongjun/motion-lab-godot/issues/149)·[#150](https://github.com/align-seongjun/motion-lab-godot/issues/150)) — basic 씬과 분리, 모듈은 basic + Crouch 만
 
 `training_crouch.tscn` 은 [모듈 검증 씬 가이드](motion-lab-guide-module-scenes)대로 `Modules` 에
-`LocomotionModule` + `CrouchModule` 만 둔다. 레인 셋 — 낮은 통로(천장 1.4 m: 서면 못 들어가고
-숙이면 통과), 그 통로 안에서 기립 시도(거부 표시 → 나가면 자동 기립), 높은 통로(2.2 m, 대조군).
-통로는 벽 없이 천장 슬래브만이라 옆으로 빠져 baseline(모듈 뗀 사본) 비교가 성립한다.
-`test_crouch.gd` 가 격리·토글·HOLD·속력 클램프·1인칭 스트레이프·천장 거부/자동 기립·게이트
-(Interaction·Airborne 중 무시, 크라우치 점프 유지)를 헤드리스로 고정한다.
+`LocomotionModule` + `CrouchModule` 만 둔다. 통로 셋 — 낮은 통로(천장 1.4 × 4 m: 서면 못 들어가고
+숙이면 통과), 긴 통로(1.4 × 12 m: 안에서 C → 거부, 나와서 다시 C), 높은 통로(2.2 m, 대조군).
+통로는 벽 없이 천장 슬래브만이라 옆으로 빠져 baseline(모듈 뗀 사본) 비교가 성립하고, 지형에
+경사·단차가 없어 진입에 다른 모듈이 필요 없다. `test_crouch.gd` 가 격리·토글·HOLD·속력 클램프·
+1인칭 스트레이프·천장 거부(자동 기립 없음)·게이트(Interaction·Airborne 중 무시, 크라우치 점프
+유지)를, `test_training_crouch.gd` 가 씬 계약·통로 기하·baseline·오버레이/HUD 를 헤드리스로 고정한다.
 
 ## 근거
 
@@ -207,8 +217,10 @@ M2M 벤더의 `walk-stealth`/`run-stealth` 는 크라우치 달리기가 필요�
   누르면 머리가 천장을 뚫는다. 크라우치 전용 상호작용/점프 클립이 생기기 전까지의 비용이고,
   낮은 통로에 상호작용 대상을 두지 않는 건 씬 설계 몫이다.
 - **옆·뒤 발 미끄러짐** — 결정 6. 껍질이 마름모(1.6)라 대각은 1.13 m/s 까지만.
-- **HOLD 모드에서 키를 놓고 통로에 갇힌 상태** — "일어서고 싶은데 못 서는" 구간이 보인다.
-  `is_stand_blocked` 로 표시해 의도된 거부임을 알린다.
+- **거부된 기립은 플레이어가 다시 눌러야 한다** — 통로를 나와도 숙인 채다. 초안의 자동 기립은
+  "트리거 없는 상태 변화" 라서 뺐고(#151), 대신 통로 안에 있는 동안 `is_stand_blocked` 표시와
+  거부 순간의 `stand_refused` 로 "여기선 못 일어선다 / 방금 거부됐다" 를 알린다. HOLD 에서
+  놓았는데 거부된 경우도 같아, 그 뒤엔 누름→해제 한 번이 더 든다.
 - **`STANCES` 가 더는 `const` 가 아니다** — 테스트 프로세스 안에서 등록이 누적된다(멱등이라
   무해하지만, 모듈 없는 씬을 **같은 프로세스에서 뒤에** 띄우면 `STANCES` 에 `crouch` 정의는
   남아 있다). 트리는 `build()` 가 `unarmed` 만 조립하므로 격리 단언은 트리 기준으로 한다.
