@@ -45,4 +45,5 @@
 
 ### 기타
 - [용어 사전](motion-lab-glossary)
+- [패치노트](patch-notes)
 - [QA 인덱스](qa-index)

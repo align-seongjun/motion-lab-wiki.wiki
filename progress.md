@@ -8,11 +8,12 @@
 
 ## 현재 상태
 
-_2026-09-12 20:45 기준_
+_2026-09-12 20:50 기준_
 
 - **Phase 10 M3-I 크라우치 — 완료(양 레포 머지)** `godot main@0faabdb`([PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152), 마일스톤 16 닫힘) · `blender main@11f1b01`([PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16), #15 닫힘, 마일스톤 blender 5 닫힘). [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Accepted, FR-ML-039
-- **다음**: **애드온 배포 채널(subtree split)** — [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) 작성 완료, godot [마일스톤 17](https://github.com/align-seongjun/motion-lab-godot/milestone/17) ~~#153 릴리스 스크립트~~(`14ff69e`) → ~~#154 README 개정~~(`a5a141f`) → [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) **머지 대기(사용자)** → 머지 후 [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) `main` 에서 `scripts/release-addon.sh v0.1.0` + `patch-notes.md` 신설(레포 `motion-lab-addon` 은 생성됨, 빈 상태). 그다음 Phase 10 후보(M3-II · M3-III · #133 · blender #13)는 [Phase 10 계획](plan/phase-10/motion-lab-plan-phase-10.md)에서 선택
-- **브랜치**: `godot chore/addon-subtree-channel@a5a141f`(main@0faabdb 기반) · `blender main@11f1b01`(로컬 브랜치 삭제, 원격 `feat/phase-10-m3-crouch@337d8e0` 남아 있음) · `wiki master`
+- **애드온 배포 채널 — 완료(v0.1.0 릴리스)** [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) Accepted, [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) 머지(`godot main@c2ea90c`), 파생 레포 `motion-lab-addon` `main@81023de` + 태그 `v0.1.0`, [patch-notes](patch-notes.md) v0.1.0 · [QA v0.1.0](qa/motion-lab-qa-v0.1.0.md)(검증 대기). [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) 는 PR #157 머지 후 닫음
+- **다음**: 미지정(Phase 10 M3-I 경계 + 애드온 v0.1.0 릴리스 완료). 후보: M3-II enhanced movement · M3-III 슬라이드 · [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133) 복합 검증 씬 · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 추천은 M3-II + #133 동일 마일스톤. [Phase 10 계획](plan/phase-10/motion-lab-plan-phase-10.md)에서 선택 후 진입. 별건: [PR #157](https://github.com/align-seongjun/motion-lab-godot/pull/157)(릴리스 스크립트 HTTPS·가드) 머지 대기 — 머지되면 로컬 동기화 + 마일스톤 17 닫기. 세션 경계
+- **브랜치**: `godot main@c2ea90c`(원격 `fix/release-addon-https-guard` PR #157 대기) · `blender main@11f1b01`(로컬 브랜치 삭제, 원격 `feat/phase-10-m3-crouch@337d8e0` 남아 있음) · `wiki master`
 
 ---
 
@@ -255,3 +256,4 @@ _2026-09-12 20:45 기준_
 | 2026-09-12 20:40 | #153 `scripts/release-addon.sh` — 가드 4종 + split(-q) + push + 태그(로컬 잔존 0), 로컬 bare 드라이런 v0.0.0-test 통과 | [#153](https://github.com/align-seongjun/motion-lab-godot/issues/153) `14ff69e` |
 | 2026-09-12 20:42 | #154 애드온 README 재사용 절 → subtree 채널(소비자 add/pull/push, clean tree, tier ≠ 브랜치, 릴리스 한 줄). `verify_addon_import.sh` 통과 | [#154](https://github.com/align-seongjun/motion-lab-godot/issues/154) `a5a141f` |
 | 2026-09-12 20:45 | [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) 생성(#153·#154, 마일스톤 17, 게이트 전부 통과). `motion-lab-addon` private 레포 생성(빈 상태, 이슈·위키 off) + CLAUDE.md 레포 구조 표·SETUP_STATUS 에 파생 레포 행 | [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) |
+| 2026-09-12 20:50 | PR #156 머지 확인(`main@c2ea90c`), `release-addon.sh v0.1.0` → `motion-lab-addon main@81023de` + 태그(HTTPS 오버라이드 — SSH host key 부재). `patch-notes.md` 신설 + QA v0.1.0 + Home/Sidebar 링크, ADR-021 구현 완료. 스크립트 HTTPS 기본값·ls-remote 가드 PR #157 | [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) [PR #157](https://github.com/align-seongjun/motion-lab-godot/pull/157) |

@@ -50,6 +50,7 @@
 | [개발 계획](plan-index) | Phase별 구현 계획 | 세분화 (Phase별 독립 파일) |
 | [진행 상태](progress) | 현재 Phase, 다음 작업, 변경 로그 | **가변 문서** (직접 갱신) |
 | [ADR 인덱스](adr-index) | 아키텍처 결정 기록 | 결정당 1파일 (불변) |
+| [패치노트](patch-notes) | 애드온 릴리스별 사용자 체감 변경(Added/Changed/Fixed) | 릴리스마다 누적 ([QA 인덱스](qa-index)와 짝) |
 | [용어 사전](motion-lab-glossary) | 도메인·기술 용어 정의 | 세분화 문서와 동일 (제자리 수정) |
 | [환경 설정 가이드](motion-lab-setup) | 빌드·검증 게이트·에디터 실행 명령 | 제자리 수정 |
 

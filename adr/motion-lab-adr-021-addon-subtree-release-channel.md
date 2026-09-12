@@ -1,9 +1,13 @@
 # ADR-021: 애드온 배포 채널은 `git subtree split` — 정본은 `motion-lab-godot` 에 그대로, tier 는 브랜치가 아니라 파일 부분집합
 
 > 최초 작성일: 2026-09-12
-> 상태: Accepted — 구현 중 2026-09-12 (godot
+> 상태: Accepted — 구현 완료 2026-09-12 (godot
 > [마일스톤 17](https://github.com/align-seongjun/motion-lab-godot/milestone/17)
-> [#153](https://github.com/align-seongjun/motion-lab-godot/issues/153)~[#155](https://github.com/align-seongjun/motion-lab-godot/issues/155)).
+> [#153](https://github.com/align-seongjun/motion-lab-godot/issues/153)~[#155](https://github.com/align-seongjun/motion-lab-godot/issues/155),
+> [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156)). 첫 릴리스 `v0.1.0` = 파생 레포 `main@81023de`(60커밋),
+> [patch-notes](patch-notes) v0.1.0 · [QA v0.1.0](motion-lab-qa-v0.1.0).
+> **구현 중 정정**: 릴리스 스크립트 기본 원격을 SSH → HTTPS 로(다른 레포와 동일, 이 환경은 SSH host key 없음),
+> `ls-remote` 접근 실패가 "태그 없음" 으로 읽히던 가드 보강 — [PR #157](https://github.com/align-seongjun/motion-lab-godot/pull/157).
 > 개정 대상: 애드온 `README.md` "재사용 방식 — 복사, subtree 승격 조건" 절(승격 조건 "사본 2개+ &
 > 반영 반복" 을 **이 ADR 로 대체** — 조건 미충족이어도 채널을 선행) 과 "벤더 에셋 provenance" 절의
 > "승격 시 `ADDON_ASSETS` 출력 경로를 옮긴다" 서술(정본이 안 움직이므로 해당 없음).
