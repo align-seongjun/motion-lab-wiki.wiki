@@ -8,14 +8,14 @@
 
 ## 현재 상태
 
-_2026-09-16 01:40 기준_
+_2026-09-16 02:05 기준_
 
 - **Phase 10 M3-I 크라우치 — 완료(양 레포 머지)** `godot main@0faabdb`([PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152), 마일스톤 16 닫힘) · `blender main@11f1b01`([PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16), #15 닫힘, 마일스톤 blender 5 닫힘). [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Accepted, FR-ML-039
 - **애드온 배포 채널 — 완료(v0.1.0 릴리스)** [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) Accepted, [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) 머지(`godot main@c2ea90c`), 파생 레포 `motion-lab-addon` `main@81023de` + 태그 `v0.1.0`, [patch-notes](patch-notes.md) v0.1.0 · [QA v0.1.0](qa/motion-lab-qa-v0.1.0.md)(검증 대기). [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) 닫힘(PR #157 머지 `main@288aa65`, 2026-09-15)
 - **ADR-022 용어 정정(tier 폐기) — 완료** [ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) 구현 완료 2026-09-15: blender [#18](https://github.com/align-seongjun/motion-lab-blender/pull/18)(`main@80a3c1d`) · godot [#161](https://github.com/align-seongjun/motion-lab-godot/pull/161)(`main@420528b`) 머지, 애드온 **v0.2.0**(breaking, 파생 `main@141e6d7`) [patch-notes](patch-notes.md) · [QA v0.2.0](qa/motion-lab-qa-v0.2.0.md)(검증 대기), 살아있는 문서 치환 위키 `95e8e28`, [#160](https://github.com/align-seongjun/motion-lab-godot/issues/160) 닫힘·마일스톤 18 닫힘. 누락분 blender `PIPELINE.md` → [#19](https://github.com/align-seongjun/motion-lab-blender/issues/19) PR [#20](https://github.com/align-seongjun/motion-lab-blender/pull/20) **머지 대기**(머지 후 blender 마일스톤 6 닫기)
 - **ADR-023 스탠스 레이어 — Accepted** 2026-09-16(`5e5ca47`) [ADR-023](adr/motion-lab-adr-023-stance-layer-action-matrix.md) — 결정 1~8 + S1 마스크 성립(`cb510e6`) + S2′ 로 결정 5 **이탈**(반동 점프)·9·11(카메라 Y 스무딩) 확정, ADR-020 결정 5 크라우치 점프 폐기. [마일스톤 19](https://github.com/align-seongjun/motion-lab-godot/milestone/19), [#133](https://github.com/align-seongjun/motion-lab-godot/issues/133) 범위를 스탠스×액션 육안 씬으로 조정
-- **다음**: **ADR-023 Task 표 이슈 미러링** — godot 마일스톤 19 에 T1~T8(순서 T1→T2→T3→T4→T5→B1→T7→T8→T6) + blender B1(`crouch` 번들에 `Hit_Chest`) 이슈 생성 → `feat/stance-layer` 브랜치 → T1 부터 → v0.3.0. 그 뒤: 프리셋 2개(Interaction+Crouch, Jump+Crouch, 이름 미정, 별도 마일스톤) · [blender #20](https://github.com/align-seongjun/motion-lab-blender/pull/20) 머지 후 blender 마일스톤 6 닫기. 후보: M3-II · M3-III · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 스파이크 스크립트는 레포 밖(세션 스크래치패드)으로 옮김, `godot main` 깨끗
-- **브랜치**: `godot main@420528b` · `blender chore/adr-022-pipeline-doc`(PR #20, main@80a3c1d) · `wiki master`
+- **다음**: **ADR-023 Task 표 이슈 미러링** — godot 마일스톤 19 에 T1~T8(순서 T1→T2→T3→T4→T5→B1→T7→T8→T6) + blender B1(`crouch` 번들에 `Hit_Chest`) 이슈 생성 → `feat/stance-layer` 브랜치 → T1 부터 → v0.3.0. 그 뒤: 프리셋 2개(Interaction+Crouch, Jump+Crouch, 이름 미정, 별도 마일스톤). 후보: M3-II · M3-III · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13). 스파이크 스크립트는 레포 밖(세션 스크래치패드)으로 옮김, `godot main` 깨끗
+- **브랜치**: `godot main@420528b` · `blender main@2bc8a2e` · `wiki master`
 
 ---
 
@@ -268,3 +268,4 @@ _2026-09-16 01:40 기준_
 | 2026-09-15 23:45 | [ADR-023](adr/motion-lab-adr-023-stance-layer-action-matrix.md) Proposed(`bd4893a`) — 스탠스 레이어(모듈=액션, 스탠스 `.tres` + `StanceLayer`, `resolve()` 3값 폴백 없음, 완결성 게이트). 마일스톤 19 + 스파이크 #162·#163, #133 범위 조정. 세션 경계 | [마일스톤 19](https://github.com/align-seongjun/motion-lab-godot/milestone/19) |
 | 2026-09-16 00:20 | 스파이크 S1 [#162](https://github.com/align-seongjun/motion-lab-godot/issues/162) 성립 — `spine_01` 필터로 `Crouch_Idle` 위 Interact 재생, 머리 본 1.01~1.03(마스크 없음 1.53 완전 기립), 관통 없음, 육안 판정 OK. ADR-023 결정 9 `crouch × interact` = 마스크(`cb510e6`). 코드 커밋 없음, 다음 S2 | [ADR-023](adr/motion-lab-adr-023-stance-layer-action-matrix.md) |
 | 2026-09-16 01:40 | 스파이크 S2 [#163](https://github.com/align-seongjun/motion-lab-godot/issues/163) — 질문 재정의: 앉은 점프 클립 유무(없음)가 아니라 **반동 점프**(숙이기=윈드업). S2′ 플레이그라운드(임시 컨트롤러, 육안+프레임 수치)로 이륙 k 0.4·속도 6.0·착지 STAND(export CROUCH: 닿는 순간 전환+최저점 중심 페이드)·거부 `Hit_Chest` 마스크·카메라 Y 스무딩 0.18+eye 1.2 확정. ADR-023 결정 5 이탈·9·11 + ADR-020 결정 5 폐기 → **Accepted**(`5e5ca47`). 코드 커밋 없음 | [ADR-023](adr/motion-lab-adr-023-stance-layer-action-matrix.md) |
+| 2026-09-16 02:05 | [blender #20](https://github.com/align-seongjun/motion-lab-blender/pull/20)(`PIPELINE.md` tier → 번들, #19) 머지 `blender main@2bc8a2e`, 브랜치 삭제, blender 마일스톤 6 닫힘(3/3). ADR-022 잔여 0 | [ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) |
