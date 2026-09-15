@@ -8,13 +8,13 @@
 
 ## 현재 상태
 
-_2026-09-15 22:05 기준_
+_2026-09-15 22:20 기준_
 
 - **Phase 10 M3-I 크라우치 — 완료(양 레포 머지)** `godot main@0faabdb`([PR #152](https://github.com/align-seongjun/motion-lab-godot/pull/152), 마일스톤 16 닫힘) · `blender main@11f1b01`([PR #16](https://github.com/align-seongjun/motion-lab-blender/pull/16), #15 닫힘, 마일스톤 blender 5 닫힘). [ADR-020](adr/motion-lab-adr-020-crouch-stance-override.md) Accepted, FR-ML-039
 - **애드온 배포 채널 — 완료(v0.1.0 릴리스)** [ADR-021](adr/motion-lab-adr-021-addon-subtree-release-channel.md) Accepted, [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156) 머지(`godot main@c2ea90c`), 파생 레포 `motion-lab-addon` `main@81023de` + 태그 `v0.1.0`, [patch-notes](patch-notes.md) v0.1.0 · [QA v0.1.0](qa/motion-lab-qa-v0.1.0.md)(검증 대기). [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) 닫힘(PR #157 머지 `main@288aa65`, 2026-09-15)
-- **ADR-022 용어 정정(tier 폐기) — 착수** [ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) Accepted(위키 `bfd335f`), blender #17 커밋(`539ec9c`), godot #158~#160 대기
-- **다음**: **[ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) 용어 정정 — tier 폐기, 번들/모듈/프리셋** — ~~blender #17~~(`chore/adr-022-locomotion-bundle@539ec9c`, `locomotion.glb` = `basic.glb` 바이트 동일) → **godot [#158](https://github.com/align-seongjun/motion-lab-godot/issues/158)(`basic.glb→locomotion.glb` 반입·참조 치환) → [#159](https://github.com/align-seongjun/motion-lab-godot/issues/159)(주석·README 문구) → 양 레포 PR → 머지 후 [#160](https://github.com/align-seongjun/motion-lab-godot/issues/160)(v0.2.0 릴리스 + 위키 치환), [마일스톤 18](https://github.com/align-seongjun/motion-lab-godot/milestone/18). 그 뒤 후보: M3-II enhanced movement · M3-III 슬라이드 · [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133) 복합 검증 씬 · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13)
-- **브랜치**: `godot main@288aa65`(PR #157 머지, #155·마일스톤 17 닫힘) · `blender chore/adr-022-locomotion-bundle@539ec9c`(main@11f1b01, 미push) · `wiki master`
+- **ADR-022 용어 정정(tier 폐기) — 착수** [ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) Accepted(위키 `bfd335f`), blender #17(`539ec9c`) · godot #158(`7238e8d`) 커밋, #159 → PR → #160 대기
+- **다음**: **[ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) 용어 정정 — tier 폐기, 번들/모듈/프리셋** — ~~blender #17~~(`chore/adr-022-locomotion-bundle@539ec9c`, `locomotion.glb` = `basic.glb` 바이트 동일) → ~~godot #158~~(`chore/adr-022-drop-tier@7238e8d`, 게이트 15/15 + 반입 OK) → **[#159](https://github.com/align-seongjun/motion-lab-godot/issues/159)(주석·README 문구) → 양 레포 PR → 머지 후 [#160](https://github.com/align-seongjun/motion-lab-godot/issues/160)(v0.2.0 릴리스 + 위키 치환), [마일스톤 18](https://github.com/align-seongjun/motion-lab-godot/milestone/18). 그 뒤 후보: M3-II enhanced movement · M3-III 슬라이드 · [godot #133](https://github.com/align-seongjun/motion-lab-godot/issues/133) 복합 검증 씬 · [blender #13](https://github.com/align-seongjun/motion-lab-blender/issues/13)
+- **브랜치**: `godot chore/adr-022-drop-tier@7238e8d`(main@288aa65, 미push) · `blender chore/adr-022-locomotion-bundle@539ec9c`(main@11f1b01, 미push) · `wiki master`
 
 ---
 
@@ -260,3 +260,4 @@ _2026-09-15 22:05 기준_
 | 2026-09-12 20:50 | PR #156 머지 확인(`main@c2ea90c`), `release-addon.sh v0.1.0` → `motion-lab-addon main@81023de` + 태그(HTTPS 오버라이드 — SSH host key 부재). `patch-notes.md` 신설 + QA v0.1.0 + Home/Sidebar 링크, ADR-021 구현 완료. 스크립트 HTTPS 기본값·ls-remote 가드 PR #157 | [#155](https://github.com/align-seongjun/motion-lab-godot/issues/155) [PR #157](https://github.com/align-seongjun/motion-lab-godot/pull/157) |
 | 2026-09-15 22:00 | PR #157 머지 확인(`godot main@288aa65`), #155 닫음 + 마일스톤 17 닫음. ADR-022 초안(용어 사전·ADR-011/012/016/021 상태줄) 커밋 `bfd335f`, "다음" → blender #17 | [PR #157](https://github.com/align-seongjun/motion-lab-godot/pull/157) [ADR-022](adr/motion-lab-adr-022-drop-tier-bundle-module-preset.md) |
 | 2026-09-15 22:05 | blender #17 `clips.py TIERS→BUNDLES`·`basic→locomotion`·`build-bundle.py -- <module>`, `locomotion.glb` 빌드(7클립, `basic.glb` 와 바이트 동일) | [blender #17](https://github.com/align-seongjun/motion-lab-blender/issues/17) `539ec9c` |
+| 2026-09-15 22:20 | godot #158 `basic.glb→locomotion.glb`(.import 해시 재계산, uid 유지) · `player_basic.tscn` 라이브러리 키 `locomotion` · `anim_set.gd` 참조 11곳 · 테스트 3종. `run.sh` 15/15 + `verify_addon_import.sh` OK | [godot #158](https://github.com/align-seongjun/motion-lab-godot/issues/158) `7238e8d` |
