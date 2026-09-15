@@ -42,7 +42,7 @@
 
 ### FR-ML-037: 점프·낙하·착지 (opt-in `JumpModule` + `Airborne` 상태)
 - **우선순위**: P1
-- **설명**: `Player/Modules` 밑에 `JumpModule` 노드를 두면 Space(`jump`)로 이륙(`jump_velocity` 4.6 → 정점 ≈ 1.08 m), 발판에서 걸어나가면 낙하, 접지하면 착지한다. 공중은 FSM `Airborne` 상태 — 지상 전용 동작(상호작용 E·step-up latch)이 점프를 몰라도 `Locomotion` 가드 하나로 꺼진다. 코요테 창 0.2 s(막 벗어난 뒤에도 점프 성립, `is_coyote` 관측), 락아웃 0.12 s, 발밑 `fall_probe`(0.6 m) 안에 바닥이 있으면 낙하 상태로 안 간다(연석·계단 내려서기). 공중 조향은 가속만(`air_accel` 6.0, 상한 `max(이륙 시 수평 속력, walk)`, 놓으면 관성). 클립 `Jump_Start → Jump_air(hold) → Jump_Land`(tier 번들 `jump.glb`), 정지 착지만 착지 클립·이동 착지는 곧장 걷기. 게임 훅 `jumped`/`landed` 시그널 + `jump() -> bool`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)).
+- **설명**: `Player/Modules` 밑에 `JumpModule` 노드를 두면 Space(`jump`)로 이륙(`jump_velocity` 4.6 → 정점 ≈ 1.08 m), 발판에서 걸어나가면 낙하, 접지하면 착지한다. 공중은 FSM `Airborne` 상태 — 지상 전용 동작(상호작용 E·step-up latch)이 점프를 몰라도 `Locomotion` 가드 하나로 꺼진다. 코요테 창 0.2 s(막 벗어난 뒤에도 점프 성립, `is_coyote` 관측), 락아웃 0.12 s, 발밑 `fall_probe`(0.6 m) 안에 바닥이 있으면 낙하 상태로 안 간다(연석·계단 내려서기). 공중 조향은 가속만(`air_accel` 6.0, 상한 `max(이륙 시 수평 속력, walk)`, 놓으면 관성). 클립 `Jump_Start → Jump_air(hold) → Jump_Land`(번들 `jump.glb`), 정지 착지만 착지 클립·이동 착지는 곧장 걷기. 게임 훅 `jumped`/`landed` 시그널 + `jump() -> bool`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)).
 - **수용 기준**: `training_jump.tscn`(basic + JumpModule 만)에서 0.8 단은 점프로 오르고 1.5 단은 막히며, 덱 끝에서 걸어나가면 `Airborne` 을 거쳐 착지하고, sprint 점프로 1.5 m 간격을 넘는다. 모듈 없는 basic 은 Space 무반응·0.8 단 막힘·낙하해도 `Locomotion`. 2단 점프 없음, 공중 E 무시, 연석 0.3 오르내림에 낙하 상태·클립 없음, 이동 착지 직후 재점프에도 클립이 보인다.
 
 ### FR-ML-039: 크라우치 (opt-in `CrouchModule`, 스탠스 오버라이드)

@@ -1,7 +1,7 @@
 # AnimationTree 블렌드 구조
 
 > **[ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) #76:** 애드온의
-> `AnimSet.build()` 는 basic tier 용으로 **`Loco_unarmed` BlendSpace2D → output** 만
+> `AnimSet.build()` 는 basic 프리셋 용으로 **`Loco_unarmed` BlendSpace2D → output** 만
 > 만든다. 아래에 서술된 12-스탠스 `Stance`(Transition), `ActionA/B/ActionMix/
 > ActionSpeed/Action`(OneShot) 서브트리, `ActionAnim` 컴포넌트는 basic 에서 제거됐고
 > (모놀리식 `scenes/_legacy/player/` + git 이력으로 참조), Stance/Jump/Combat/Emote
@@ -15,7 +15,7 @@
 > `build()` 는 여전히 `Loco_unarmed → output` 만 만든다 — `InteractionModule.setup()` 이 슬롯을
 > 열므로 **모듈이 없으면 슬롯도 없다**(`tests/test_interaction.gd` 격리 단언). 아래의 ActionA/B +
 > ActionMix 크로스페이드·ActionSpeed·hold/sticky/next 체인은 아직 없고, 점프·감정표현·앉기가
-> 올 때 같은 클래스를 확장한다. 클립 참조는 `{tier}/{클립}`([ADR-016]) — `interaction/Interact`.
+> 올 때 같은 클래스를 확장한다. 클립 참조는 `{모듈}/{클립}`([ADR-016]) — `interaction/Interact`.
 >
 > **[ADR-019](motion-lab-adr-019-jump-module-airborne-state) Phase 10 M2:** 슬롯이 ActionA/B +
 > `ActionMix`(xfade 0.14) 2슬롯 크로스페이드 + hold 루프 + `next` 체인으로 확장됐다(OneShot 은 하나).

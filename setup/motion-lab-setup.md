@@ -13,12 +13,12 @@
 ```
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 cd blender
-$BLENDER -b --python scripts/build-bundle.py -- basic                  # → godot-test/addons/motion_lab/assets/basic.glb (7 클립, 애드온)
+$BLENDER -b --python scripts/build-bundle.py -- locomotion                  # → godot-test/addons/motion_lab/assets/locomotion.glb (7 클립, 애드온)
 $BLENDER -b characters/mannequin.blend --python scripts/build-character.py  # → godot-test/addons/motion_lab/assets/mannequin.glb (메시)
 $BLENDER -b --python scripts/build-quaternius.py                       # → godot-test/assets/pool/quaternius.glb (82 클립, 풀)
 $BLENDER -b --python scripts/build-m2m.py                              # → godot-test/assets/pool/m2m.glb (7 클립, 풀)
 ```
-클립을 손질하면 그 클립이 속한 **풀과 번들 둘 다** 재빌드하고(정합성 테스트가 둘을 비교한다), 이후 헤드리스 게이트로 회귀를 확인한다. 어떤 클립이 어느 번들에 들어가는지는 `blender/scripts/clips.py`의 `TIERS`가 단일 소스다.
+클립을 손질하면 그 클립이 속한 **풀과 번들 둘 다** 재빌드하고(정합성 테스트가 둘을 비교한다), 이후 헤드리스 게이트로 회귀를 확인한다. 어떤 클립이 어느 번들에 들어가는지는 `blender/scripts/clips.py`의 `BUNDLES`가 단일 소스다.
 
 ## 헤드리스 검증 게이트
 ```
@@ -27,14 +27,14 @@ bash tests/run.sh                 # --import + 테스트 6종 + 경고 게이트
 GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 ```
 - 통과: 마지막 줄 `run.sh: 전부 통과 (실패 0 / 경고 0)`, 종료 코드 0.
-- 게이트 6종(ADR-011로 basic tier 전용으로 축소; `tests/run.sh`의 `TESTS` 배열이 정본):
+- 게이트 6종(ADR-011로 basic 프리셋 전용으로 축소; `tests/run.sh`의 `TESTS` 배열이 정본):
   ```
   $GODOT --headless --path . --script tests/test_state_machine.gd      # FSM 전이 시맨틱
-  $GODOT --headless --path . --script tests/test_basic_player.gd       # basic tier 조립·opt-out 스모크 + 옆·뒤 클립 반입
+  $GODOT --headless --path . --script tests/test_basic_player.gd       # basic 프리셋 조립·opt-out 스모크 + 옆·뒤 클립 반입
   $GODOT --headless --path . --script tests/test_module_isolation.gd   # 모듈/상태 class_name 결합 차단
   $GODOT --headless --path . --script tests/test_training_basic.gd     # training_basic.tscn 보행·경사·수직장애물 막힘 + 격리(모듈 없음)
   $GODOT --headless --path . --script tests/test_camera_rig.gd         # 카메라 리그 캡처 opt-out·시점 모드
-  $GODOT --headless --path . --script tests/test_bundle_parity.gd      # basic.glb ↔ assets/pool 원본 본 트랙 수치 일치 + 애드온 용량 상한 (ADR-016)
+  $GODOT --headless --path . --script tests/test_bundle_parity.gd      # locomotion.glb ↔ assets/pool 원본 본 트랙 수치 일치 + 애드온 용량 상한 (ADR-016)
   ```
 - 반입 검증: `bash tests/verify_addon_import.sh` — 빈 프로젝트에 `addons/motion_lab/` 폴더만 복사해 걷기·2D 블렌드까지 확인(#96).
 - 이전 검증 레이어의 테스트(`test_playground`/`test_stage`/`test_training_grounds`/`test_clips`/`test_clip_probe_smoke`/`test_clip_inspector`)와 `tests/golden/clip_metrics.json`은 `tests/_legacy/`로 아카이브됐다([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)). 게이트에서 제외이며 유지보수 대상이 아니다.
@@ -46,7 +46,7 @@ GODOT=/path/to/Godot bash tests/run.sh   # Godot 경로 지정
 cd godot-test
 /Applications/Godot.app/Contents/MacOS/Godot --path . --editor
 ```
-- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic tier("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인. 모듈은 basic 뿐, 루트 스크립트 없음. I/O 시점·정면 토글([ADR-015](motion-lab-adr-015-dual-pov-facing-policy))은 공용 `scenes/hud/training_pov_toggles.tscn` 이 4개 씬 전부에 붙는다(#139) — HUD 처럼 인스턴스 노드, 애드온 계약 밖.
+- **`scenes/training_basic.tscn`**(`main_scene`, F5): basic 프리셋("휠체어 모델", [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) 검증 씬. 60×60 평지 + x=0 계단·x=-8 벽 = "basic이 못 넘는 것"(앞에서 막힘), x=8 경사 ~20° = "basic이 하는 것". WASD 이동·3인칭 카메라·중력·경사 오르내림·수직 장애물 막힘 확인. 모듈은 basic 뿐, 루트 스크립트 없음. I/O 시점·정면 토글([ADR-015](motion-lab-adr-015-dual-pov-facing-policy))은 공용 `scenes/hud/training_pov_toggles.tscn` 이 4개 씬 전부에 붙는다(#139) — HUD 처럼 인스턴스 노드, 애드온 계약 밖.
 - **`scenes/training_interaction.tscn`**: `InteractionModule` 검증 씬([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical), basic + Interaction 만 — #135 로 basic 씬에서 분리, #137 로 오브젝트) — 평지 + 레버 A/B(`scenes/props/lever.tscn`, 파란 원 = `Area3D` 범위) + 문 A/B(`props/door.tscn`). **씬 로컬 게임 레이어 예시**(ADR-017 결정 2): 모듈은 `interact_action = ""` 로 키를 안 읽고, 씬이 범위 안 레버가 있을 때만 `interact()` → `interacted` 뒤 `use_delay`(0.6 s) 에 그 레버 `use()` → 문이 올라감. 범위 밖 E 는 무시. 공용 HUD 에 `대상`·`상호작용` 행.
 - **`scenes/training_step_up.tscn`**: `StepUpModule` 검증 씬([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)) — x=-8 연석 0.15→0.3·x=0 계단 0.5×3(파랑, 넘음) / x=8 턱 0.7·x=16 벽 1.2(빨강, 막힘). basic 씬은 불변.
 - **`scenes/training_jump.tscn`**: `JumpModule` 검증 씬([ADR-019](motion-lab-adr-019-jump-module-airborne-state), basic + Jump 만) — x=-8 경사로→덱 1.0→낙하(코요테, 마네킹 노란 오버레이) · x=0 단 0.8(점프로 오름) · x=8 단 1.5(막힘) · x=16 경사로→덱→간격 1.5 m→덱(Shift 달리기 점프). 장애물 위 `Label3D` 라벨 + 공용 HUD(`scenes/hud/training_hud.tscn` — 조작·모듈·시점·상태·범례).
@@ -89,7 +89,7 @@ addons/motion_lab/
     anim_set.gd          Loco_unarmed BlendSpace → output 트리 조립 + STANCES(unarmed)
     camera_rig.gd        CamPivot 3인칭 카메라
   modules/
-    locomotion_module.gd  LocomotionModule — basic tier 유일 능력
+    locomotion_module.gd  LocomotionModule — basic 프리셋 유일 능력
     interaction_module.gd InteractionModule — opt-in, E → 단발 클립 + 이동 잠금 (ADR-017)
     step_up_module.gd     StepUpModule — opt-in, 계단·연석 수직 성분만 주입, 상태 없음 (ADR-018)
     jump_module.gd        JumpModule — opt-in, Space 이륙/걸어나감/착지 훅, Airborne 등록, jump.glb (ADR-019)
@@ -99,7 +99,7 @@ addons/motion_lab/
   scenes/
     player_basic.tscn     Player(player_host) + Modules/LocomotionModule
   assets/
-    mannequin.glb / basic.glb   blender 빌드 산출물 (풀 quaternius.glb·m2m.glb 는 애드온 밖 res://assets/pool/)
+    mannequin.glb / locomotion.glb   blender 빌드 산출물 (풀 quaternius.glb·m2m.glb 는 애드온 밖 res://assets/pool/)
     LICENSE-quaternius.txt / LICENSE-mesh2motion.txt
 ```
 

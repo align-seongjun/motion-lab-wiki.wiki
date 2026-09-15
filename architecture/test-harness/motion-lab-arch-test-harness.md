@@ -1,6 +1,6 @@
 # 헤드리스 테스트 하네스
 
-> [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 게이트가 basic tier
+> [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 게이트가 basic 프리셋
 > 로 축소됐다. 현행 `run.sh` 게이트 7종: `test_state_machine` · `test_basic_player` ·
 > `test_module_isolation` · `test_training_basic` · `test_camera_rig`(Phase 11) ·
 > `test_bundle_parity`([ADR-016]) · `test_interaction`([ADR-017] — 모듈 없으면 basic 그대로 +

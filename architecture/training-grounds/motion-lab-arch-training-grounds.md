@@ -5,7 +5,7 @@
 > **Dormant** — [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 이
 > 씬들(`playground.tscn` · 훈련장 5종 + 허브 · `ZoneManifest`)이 `scenes/_legacy/`로
 > 아카이브됐다. ADR-009 결정은 유효하며, 구역 상호작용·파쿠르·전투 능력을 모듈로
-> 포팅할 때 되살린다. basic tier 검증은 `scenes/training_basic.tscn`. 아래 서술과
+> 포팅할 때 되살린다. basic 프리셋 검증은 `scenes/training_basic.tscn`. 아래 서술과
 > 경로는 `_legacy/` 기준.
 
 ## 개요

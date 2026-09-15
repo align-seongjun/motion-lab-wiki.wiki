@@ -12,7 +12,7 @@ Godot에서 `quaternius`·`m2m` 애니메이션 라이브러리를 리타겟 없
 
 ### FR-ML-002: 커스텀 포즈/애니메이션 확장
 - **우선순위**: P1
-- **설명**: 두 소스(Quaternius 팩·M2M 클립) 어디에도 없는 동작이 필요하면 **`rig-human.blend` 컨트롤 릭**으로 클립당 `.blend` 1개를 `blender/animations/`에 저작하고(Library Override로 링크 + Action Editor, `DRV_*`/`CTRL_*` 회전·hip 위치 키프레임만), `clips.py`의 `M2M`과 쓰는 tier의 `TIERS`에 추가해 번들을 재빌드한다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). Godot `.tres`에 직접 키를 찍는 방식은 쓰지 않는다. 현재 자체 저작 클립은 0개다(`custom/Hang` → `m2m/Ledge_Hang`).
+- **설명**: 두 소스(Quaternius 팩·M2M 클립) 어디에도 없는 동작이 필요하면 **`rig-human.blend` 컨트롤 릭**으로 클립당 `.blend` 1개를 `blender/animations/`에 저작하고(Library Override로 링크 + Action Editor, `DRV_*`/`CTRL_*` 회전·hip 위치 키프레임만), `clips.py`의 `M2M`과 쓰는 번들의 `BUNDLES`에 추가해 번들을 재빌드한다([motion-lab-adr-004-provenance-split-animation-libraries](motion-lab-adr-004-provenance-split-animation-libraries)). Godot `.tres`에 직접 키를 찍는 방식은 쓰지 않는다. 현재 자체 저작 클립은 0개다(`custom/Hang` → `m2m/Ledge_Hang`).
 - **수용 기준**: 커스텀 애니메이션이 원본 애니메이션과 같은 스켈레톤에서 이질감 없이 블렌딩되고, 재익스포트 후 [헤드리스 골든패스 테스트](motion-lab-req-validation)가 통과한다.
 
 ## 제약사항

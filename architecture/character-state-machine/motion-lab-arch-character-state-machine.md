@@ -8,7 +8,7 @@
 > 항상 켜진 한 덩어리가 아니라 자식 노드 단위로 켜고 끄는 능력 모듈이 된다는 점이다.
 >
 > [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)로 롤아웃 전략이 바뀌었다.
-> 활성 트리에는 **basic tier(`LocomotionModule`)만** 산다. 이 문서 본문(모놀리식 기준)이
+> 활성 트리에는 **basic 프리셋(`LocomotionModule`)만** 산다. 이 문서 본문(모놀리식 기준)이
 > 서술하는 코드는 `scenes/_legacy/player/`로 아카이브됐다 — jump/parkour/
 > combat/stance/swim/emote 상태·컴포넌트를 모듈로 포팅할 때 참조할 **동결 소스**이며,
 > 현재 빌드에서는 Dormant다. 상호작용은 [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)로
@@ -32,7 +32,7 @@
 Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig)
   └─ Modules (Node)
-       ├─ LocomotionModule     (basic tier — player_basic.tscn 에 유일)
+       ├─ LocomotionModule     (basic 프리셋 — player_basic.tscn 에 유일)
        ├─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
        ├─ StepUpModule         (opt-in, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
        ├─ JumpModule           (opt-in, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
@@ -96,7 +96,7 @@ Space + 접지/코요테 창 → `velocity.y`, 락아웃, `bb.airborne`, `Jump_S
   소유 모듈이 경로로 `preload()`), 전이는 문자열만(`ctx.machine.transition_to(&"Name")`).
   모듈 간 공유 런타임 값은 `PlayerBlackboard`(필드당 writer 1개).
   `tests/test_module_isolation.gd`가 형제 `class_name` 참조를 매 커밋 차단한다.
-- **basic tier = `LocomotionModule` 하나 = "휠체어 모델"**([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) —
+- **basic 프리셋 = `LocomotionModule` 하나 = "휠체어 모델"**([ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up)) —
   WASD 이동 + 3인칭 카메라 + 진행방향 회전 + 중력/접지 + `move_and_slide` +
   `blend_position` + 걸을 수 있는 경사. **계단·연석·턱은 못 넘는다**(step-up 없음, `#43`
   되돌림). 점프·파쿠르·수영·상호작용·전투·스탠스·감정표현과 함께 수직 이동은 전부
@@ -109,7 +109,7 @@ Space + 접지/코요테 창 → `velocity.y`, 락아웃, `bb.airborne`, `Jump_S
   검증 씬은 basic + 그 모듈만([가이드라인](motion-lab-guide-module-scenes)), 공용 HUD
   `scenes/hud/training_hud.tscn`.
 
-배포(ADR-011): Stage A가 basic tier를 애드온으로 세운 뒤, 모놀리식 `scenes/player/` +
+배포(ADR-011): Stage A가 basic 프리셋을 애드온으로 세운 뒤, 모놀리식 `scenes/player/` +
 Phase 6/8 검증 레이어는 `scenes/_legacy/`로 통째 아카이브했다. `test_playground.gd`
 골든패스가 밟던 능력들은 다운스트림 수요가 확정되면 `_legacy/` 소스에서 모듈로 개별
 포팅하고, 그때 검증 씬·테스트도 그 능력에 맞춰 새로 만든다. 원안(strangler Stage A–G,

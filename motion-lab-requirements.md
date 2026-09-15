@@ -12,13 +12,13 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 자세히: [motion-lab-req-character-rig](motion-lab-req-character-rig)
 
 ## 애니메이션 라이브러리
-- FR-ML-010(P0) 출처별 소스 + tier별 번들 — 소스는 `blender/animations/<출처>/` 클립별 `.blend`([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)), 애드온은 `basic.glb` 번들 하나를 `libraries/basic`으로 얹고 풀 `.glb`는 `assets/pool/`에 참고용([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)); 번들↔풀 수치 정합은 `test_bundle_parity.gd`
+- FR-ML-010(P0) 출처별 소스 + 모듈별 번들 — 소스는 `blender/animations/<출처>/` 클립별 `.blend`([ADR-004](motion-lab-adr-004-provenance-split-animation-libraries)·[ADR-005](motion-lab-adr-005-quaternius-per-clip-blend-files)), 애드온은 모듈별 번들(`locomotion.glb` 등)을 `libraries/<모듈>`로 얹고 풀 `.glb`는 `assets/pool/`에 참고용([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)); 번들↔풀 수치 정합은 `test_bundle_parity.gd`
 - FR-ML-011(P1) 두 라이브러리 애니메이션 전량 사용 보장(죽은 에셋 금지, 커버리지 감사로 클립 선별)
 
 자세히: [motion-lab-req-animation-library](motion-lab-req-animation-library)
 
 ## Blender-Godot 익스포트 파이프라인
-- FR-ML-020(P0) glTF(`.glb`) 익스포트, 스켈레톤·이름 보존 — 애니는 출처별 풀(`assets/pool/{quaternius,m2m}.glb`) + 애드온용 tier 번들(`basic.glb`)로 빌드([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles))
+- FR-ML-020(P0) glTF(`.glb`) 익스포트, 스켈레톤·이름 보존 — 애니는 출처별 풀(`assets/pool/{quaternius,m2m}.glb`) + 애드온용 모듈별 번들(`locomotion.glb` 등)로 빌드([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles))
 - FR-ML-021(P1) 소스(`blender/`)-파생물(`godot-test/`) 추적 분리, 재익스포트는 수동
 
 자세히: [motion-lab-req-export-pipeline](motion-lab-req-export-pipeline)
@@ -69,7 +69,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 
 ## 에셋 네이밍 규칙
 - FR-ML-080(P1) 캐릭터 파일명(Blender 저작 원본 ↔ Godot export 산출물 베이스네임 통일: `mannequin.blend` ↔ `mannequin.glb`)
-- FR-ML-081(P1) 애니메이션 이름(`{tier}/Category_Detail`, 예 `basic/Walk` — 출처는 참조에 안 나옴)
+- FR-ML-081(P1) 애니메이션 이름(`{모듈}/Category_Detail`, 예 `locomotion/Walk` — 출처는 참조에 안 나옴)
 
 자세히: [motion-lab-req-asset-naming](motion-lab-req-asset-naming)
 

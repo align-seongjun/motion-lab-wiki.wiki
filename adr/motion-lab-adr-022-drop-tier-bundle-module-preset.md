@@ -1,7 +1,7 @@
 # ADR-022: "tier" 를 폐기한다 — 세 층위는 번들(모듈별 클립 묶음) · 모듈(능력) · 프리셋(능력 조합 씬)
 
 > 최초 작성일: 2026-09-12
-> 상태: Accepted — 구현 중 2026-09-12 (godot 마일스톤 "용어 정정 — tier 폐기", blender 동명 마일스톤).
+> 상태: Accepted — 구현 완료 2026-09-15 (blender [#18](https://github.com/align-seongjun/motion-lab-blender/pull/18) · godot [#161](https://github.com/align-seongjun/motion-lab-godot/pull/161) 머지, 애드온 `v0.2.0` 릴리스, 살아있는 위키 문서 치환 [#160](https://github.com/align-seongjun/motion-lab-godot/issues/160)).
 > 개정 대상(문구만, 결정은 유지): [ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles) "tier별 번들"
 > → "모듈별 번들", `basic.glb` → `locomotion.glb`; [ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)·
 > [ADR-012](motion-lab-adr-012-basic-tier-wheelchair-no-step-up) 의 "basic tier" → "basic 프리셋";

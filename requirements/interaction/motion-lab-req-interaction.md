@@ -17,7 +17,7 @@
   클립이 이동 위에 재생되고, 클립이 도는 동안 이동 입력이 무시되며(수평 속도 0, 중력·접지 유지),
   클립이 끝나면 `Locomotion` 으로 돌아온다. 재생 중의 재입력은 무시한다. 모듈은 액션 시작 시
   `interacted` 시그널을 내고, 키 대신 게임이 부를 수 있는 `interact() -> bool` 을 제공한다.
-  `interact_action` 을 비우면 키 입력을 읽지 않는다. 클립은 tier 번들 `interaction.glb`
+  `interact_action` 을 비우면 키 입력을 읽지 않는다. 클립은 번들 `interaction.glb`
   (참조 `interaction/Interact`)에서 오며 모듈이 `setup()` 에서 등록한다([ADR-016](motion-lab-adr-016-tier-scoped-animation-bundles)).
 - **수용 기준**: `tests/test_interaction.gd` — 모듈 없는 `player_basic.tscn` 은 트리·상태·라이브러리가
   Phase 12 이전과 동일(격리) · 모듈 부착 시 E → `Interaction` 진입, `interacted` 1회, OneShot 활성,

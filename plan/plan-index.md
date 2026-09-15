@@ -30,9 +30,9 @@
 >
 > Phase 6·7·8도 마찬가지로 Phase 4보다 먼저 진행한다 — 검증 하네스 정비와 컨트롤러 구조 정리는 게임 장르와 무관하다. Phase 6이 Phase 7 리팩터의 회귀 안전망(매니페스트화 골든패스 + `test_clips` + `run.sh`)을 먼저 갖춘다([ADR-008](motion-lab-adr-008-player-state-machine)). Phase 8은 그 위에서 검증 세트장을 동작 패밀리별 훈련장으로 분리한다([ADR-009](motion-lab-adr-009-training-ground-scene-split)).
 >
-> Phase 9도 Phase 4보다 먼저 진행한다 — 컨트롤러를 opt-in 능력 모듈로 재구성하고 재사용 애드온으로 추출하는 것은 게임 장르와 무관한 기반 정비다([ADR-010](motion-lab-adr-010-opt-in-capability-modules), ADR-008 대체). Stage A(basic tier + 애드온 골격)가 독립 출하 단위이고, Stage B–G가 능력 모듈을 하나씩 얹는다.
+> Phase 9도 Phase 4보다 먼저 진행한다 — 컨트롤러를 opt-in 능력 모듈로 재구성하고 재사용 애드온으로 추출하는 것은 게임 장르와 무관한 기반 정비다([ADR-010](motion-lab-adr-010-opt-in-capability-modules), ADR-008 대체). Stage A(basic 프리셋 + 애드온 골격)가 독립 출하 단위이고, Stage B–G가 능력 모듈을 하나씩 얹는다.
 >
-> Phase 10은 Phase 4보다 먼저 진행한다 — basic tier 위에 어떤 능력을 어떤 순서로 얹을지는 장르 확정과 무관하고, 오히려 장르가 정해졌을 때 필요한 능력을 바로 꺼내 쓰기 위한 사전 정리다([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)의 on-demand 포팅 우선순위 근거).
+> Phase 10은 Phase 4보다 먼저 진행한다 — basic 프리셋 위에 어떤 능력을 어떤 순서로 얹을지는 장르 확정과 무관하고, 오히려 장르가 정해졌을 때 필요한 능력을 바로 꺼내 쓰기 위한 사전 정리다([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)의 on-demand 포팅 우선순위 근거).
 >
 > Phase 11은 Phase 10보다 **먼저** 진행한다 — facing policy와 2D 이동 블렌드는 수직 이동이 올라탈 기반이라, 순서를 뒤집으면 `climbup-1m` 통합과 오르기 중 facing 처리를 1D/turn-to-move 전제로 만들었다가 다시 손대게 된다([ADR-015](motion-lab-adr-015-dual-pov-facing-policy)).
 >
