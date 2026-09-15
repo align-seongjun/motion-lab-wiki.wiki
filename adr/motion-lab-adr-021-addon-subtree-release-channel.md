@@ -2,6 +2,7 @@
 
 > 최초 작성일: 2026-09-12
 > 상태: Accepted — 구현 완료 2026-09-12 (godot
+> 용어: 결정 5 의 "tier" 는 [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 로 "프리셋" — 결정은 그대로.
 > [마일스톤 17](https://github.com/align-seongjun/motion-lab-godot/milestone/17)
 > [#153](https://github.com/align-seongjun/motion-lab-godot/issues/153)~[#155](https://github.com/align-seongjun/motion-lab-godot/issues/155),
 > [PR #156](https://github.com/align-seongjun/motion-lab-godot/pull/156)). 첫 릴리스 `v0.1.0` = 파생 레포 `main@81023de`(60커밋),

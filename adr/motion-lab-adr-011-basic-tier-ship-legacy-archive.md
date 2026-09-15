@@ -2,6 +2,7 @@
 
 > 최초 작성일: 2026-09-08
 > 상태: Accepted
+> 용어: "basic tier" 는 [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 로 "basic 프리셋" — 결정은 그대로.
 >
 > [ADR-010](motion-lab-adr-010-opt-in-capability-modules)의 **모듈 시스템·중립 공유
 > 레이어·basic tier 정의·애드온 추출은 그대로 계승**한다. 이 ADR이 대체하는 것은

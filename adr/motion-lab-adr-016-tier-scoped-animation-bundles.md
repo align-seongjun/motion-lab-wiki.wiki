@@ -2,6 +2,7 @@
 
 > 최초 작성일: 2026-09-09
 > 상태: Accepted — 구현 완료 2026-09-10 (blender [#7](https://github.com/align-seongjun/motion-lab-blender/issues/7)·[#8](https://github.com/align-seongjun/motion-lab-blender/issues/8), godot [#110](https://github.com/align-seongjun/motion-lab-godot/issues/110)~[#112](https://github.com/align-seongjun/motion-lab-godot/issues/112))
+> 용어: "tier별 번들"·`TIERS`·`basic.glb` 는 [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 로 "모듈별 번들"·`BUNDLES`·`locomotion.glb` — 결정(번들 1개/모듈, 출처는 빌드 안쪽)은 그대로.
 > **2026-09-10 전제 정정**: "세 파일의 deform 66본이 완전히 동일" 은 이름·순서·계층까지만
 > 참이다 — **rest 변환은 다르다**(translation 59본·rotation 62본). glTF 트랙이 절대 로컬
 > 변환이라 재생에는 문제가 없었지만, Blender 베이크는 rest 기준 델타를 기록하므로 M2M 릭
