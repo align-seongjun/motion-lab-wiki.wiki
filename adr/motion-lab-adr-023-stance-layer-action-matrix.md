@@ -152,10 +152,16 @@ basic + 모듈 하나)은 대상이 아니다 — 거기엔 스탠스와 액션�
 | | `interact` (UPPER) | `jump` (FULL) | `step_up` (NONE) |
 |---|---|---|---|
 | `unarmed` | 원본 | 원본 | — |
-| `crouch` | **S1** — 마스크 신뢰 시 `upper_body_actions = true`. 실패 시 `Crouch_Interact` 제작(ADR-002) 또는 `forbidden` | **S2** — 풀에 앉은 점프 클립이 있으면 치환, 없으면 `forbidden` 으로 시작하고 클립은 후속(blender) | `params.max_step_height` 낮춤(값은 구현 시) |
+| `crouch` | **마스크** — `upper_body_actions = true` (S1 성립 2026-09-15, 아래) | **S2** — 풀에 앉은 점프 클립이 있으면 치환, 없으면 `forbidden` 으로 시작하고 클립은 후속(blender) | `params.max_step_height` 낮춤(값은 구현 시) |
 
-**S1 스파이크**: `Interact` 에 결정 7 마스크를 걸어 `Crouch_Idle` 위에서 재생, 스크린샷 3장(시작·중간·끝)
-육안. 판정 기준 — 허리 경계에서 상체가 일어서 보이거나 팔이 다리를 관통하면 실패.
+**S1 스파이크 — 성립** ([#162](https://github.com/align-seongjun/motion-lab-godot/issues/162), 2026-09-15):
+`training_crouch.tscn` 에 Interaction 을 얹고 `Action` OneShot 에 `spine_01` 서브트리(54본, Interact 트랙
+55개 중 45개 on / pelvis·다리 10개 통과)를 filter 로 걸어 `Crouch_Idle` 위에서 재생, 3/4 정면·측면 각 3장
+육안. 골반·다리는 앉은 채 유지되고 상체만 재생 — 머리 본 높이 서 있음 1.53 / `Crouch_Idle` 0.82 /
+마스크 없음(현재) **1.53**(완전 기립) / 마스크 1.01~1.03(crouch 캡슐 1.2 안, 1.4 m 통로 관통 없음) /
+종료 후 0.81 복귀. 허리 경계에서 웅크린 앞기울임이 Interact 의 직립 척추로 펴지긴 하지만 실루엣은
+앉은 채로 읽히고 팔·다리 관통 없음 — 판정 기준(상체 기립 · 관통) 통과. 리그 계층은 결정 7 전제
+그대로(`root > pelvis > spine_01`, 다리는 `pelvis` 직속). 스크린샷은 커밋하지 않았다(스파이크 규약).
 **S2 스파이크**: Quaternius 82 · M2M 7 풀에서 앉은/낮은 자세 점프 클립 유무 확인 + 현재 "선 채 점프 모션이
 앉은 몸에" 상태 스크린샷.
 
