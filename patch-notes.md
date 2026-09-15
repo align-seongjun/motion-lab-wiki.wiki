@@ -5,6 +5,14 @@
 > 릴리스마다 **소비자가 체감하는 변경**만 Added / Changed / Fixed 로 한 줄씩. "왜/어떻게"는 [진행 상태](progress)·ADR·커밋이 정본.
 > 반입·갱신 명령은 애드온 `README.md` "재사용 방식" 절. QA 체크리스트는 [qa-index](qa-index)에 릴리스마다 짝으로.
 
+## v0.2.0 — 2026-09-15
+
+**Breaking.** `git subtree pull --prefix=addons/motion_lab motion-lab-addon v0.2.0 --squash` 뒤 아래 참조를 고친다. 기능 변화 없음 — [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 용어 정정.
+
+### Changed (breaking)
+- `assets/basic.glb` → `assets/locomotion.glb`, `AnimationLibrary` 키 `basic` → `locomotion` — 클립 참조 `basic/Walk` 등은 `locomotion/Walk` 로. 번들 이름은 이제 전부 모듈 이름(`locomotion`/`interaction`/`jump`/`crouch`)
+- 용어 "tier" 폐기 — README·`plugin.cfg`·코드 주석에서 **번들**(모듈별 클립 묶음) · **모듈**(능력) · **프리셋**(능력 조합 씬, `basic` 은 모듈 0개 프리셋) 로. 식별자 변화는 위 한 건뿐
+
 ## v0.1.0 — 2026-09-12
 
 첫 릴리스. Godot 4.7, 폴더 복사 또는 `git subtree add --prefix=addons/motion_lab motion-lab-addon v0.1.0 --squash`.
