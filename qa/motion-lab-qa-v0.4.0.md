@@ -1,7 +1,7 @@
 # motion_lab 애드온 v0.4.0 QA 체크리스트
 
 > 최초 작성일: 2026-09-16
-> 대상: 파생 레포 `motion-lab-addon` 태그 `v0.4.0`(릴리스 대기). 프리셋 씬 2개(FR-ML-101, [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 결정 3) — breaking 없음. 패치노트: [patch-notes](patch-notes) v0.4.0. 각 모듈의 동작 자체는 [v0.3.0 체크리스트](motion-lab-qa-v0.3.0)에서 판정한 것을 전제로, 여기서는 **씬 조합이 basic 상속 + 노드 2개만으로 같은 결과를 내는지**만 본다.
+> 대상: 파생 레포 `motion-lab-addon` 태그 `v0.4.0`(2026-09-16 릴리스, 파생 `main@a19b2b8`). 프리셋 씬 2개(FR-ML-101, [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 결정 3) — breaking 없음. 패치노트: [patch-notes](patch-notes) v0.4.0. 각 모듈의 동작 자체는 [v0.3.0 체크리스트](motion-lab-qa-v0.3.0)에서 판정한 것을 전제로, 여기서는 **씬 조합이 basic 상속 + 노드 2개만으로 같은 결과를 내는지**만 본다.
 > 육안은 프리셋 씬을 소비자처럼 얹어서 — godot 레포에 프리셋별 검증 씬은 없다(조합 육안은 `training_combined.tscn`). 판정 보조가 필요하면 `training_combined.tscn` 의 `Player` 를 프리셋 씬으로 갈아끼운 임시 사본을 쓴다.
 
 ## 갱신 — v0.3.0 소비자

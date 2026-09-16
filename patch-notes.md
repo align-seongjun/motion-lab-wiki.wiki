@@ -5,7 +5,7 @@
 > 릴리스마다 **소비자가 체감하는 변경**만 Added / Changed / Fixed 로 한 줄씩. "왜/어떻게"는 [진행 상태](progress)·ADR·커밋이 정본.
 > 반입·갱신 명령은 애드온 `README.md` "재사용 방식" 절. QA 체크리스트는 [qa-index](qa-index)에 릴리스마다 짝으로.
 
-## v0.4.0 — (릴리스 대기)
+## v0.4.0 — 2026-09-16
 
 [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 결정 3 "프리셋 = 씬" 의 첫 실체. 새 씬 2개뿐, breaking 없음 — `git subtree pull --prefix=addons/motion_lab motion-lab-addon v0.4.0 --squash`.
 
