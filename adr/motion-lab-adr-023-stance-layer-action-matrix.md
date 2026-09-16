@@ -6,7 +6,8 @@
 > 을 추가. 구현은 애드온 **v0.3.0**(breaking) — **구현 2026-09-16** godot `feat/stance-layer`(마일스톤 19
 > T1~T8 [#164](https://github.com/align-seongjun/motion-lab-godot/issues/164)~[#171](https://github.com/align-seongjun/motion-lab-godot/issues/171),
 > 게이트 15 → **18종**) + blender [#21](https://github.com/align-seongjun/motion-lab-blender/issues/21)(`crouch` 번들에 `Hit_Chest`);
-> 육안([#133](https://github.com/align-seongjun/motion-lab-godot/issues/133) `training_combined.tscn`)·PR 머지·릴리스 대기.
+> 육안([#133](https://github.com/align-seongjun/motion-lab-godot/issues/133) `training_combined.tscn`) 판정 → **구현 완료 2026-09-16**:
+> godot [PR #172](https://github.com/align-seongjun/motion-lab-godot/pull/172)(`main@15cd277`) · blender [PR #22](https://github.com/align-seongjun/motion-lab-blender/pull/22)(`main@8fa905b`) 머지, 애드온 v0.3.0 릴리스(파생 `1e62012`).
 > 구현 중 결정 8 을 한 단계 넓혔다 — 게이트는 씬뿐 아니라 **애드온이 싣는 스탠스 파일 × 액션 모듈 전부**를 훑는다
 > (프리셋 씬이 아직 없어 씬 기준만으로는 비고, 애드온은 모듈을 전부 실으므로 소비자가 어떤 조합을 만들어도 셀이
 > 있어야 한다). 결정 2 표의 "착지 후 자세 export" 는 두지 않았다 — `return_to_stance` 는 `crouch.tres` 한 곳.
