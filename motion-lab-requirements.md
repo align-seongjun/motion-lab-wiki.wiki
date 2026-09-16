@@ -36,6 +36,7 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 - FR-ML-038(P1) basic 카메라 조작 2종 — 카메라 정렬(MMB, 글라이드) · 홀드 조향(RMB, 유효 facing 만 `CAMERA`, authoring 값 불변). [ADR-015] 결정 2 위의 런타임 모듈레이션, 액션 비우면 끔 ([#141](https://github.com/align-seongjun/motion-lab-godot/issues/141))
 
 - FR-ML-100(P1) 스탠스 × 액션 매트릭스 — core **스탠스 레이어**(`ctx.stance`, basic 에도) + `Stance` 리소스(스탠스당 `.tres`: 모습·캡슐·액션 정책·수치)가 스탠스 전환의 유일한 writer 이고, 액션 모듈은 종류(`Body.UPPER/FULL/NONE`)만 선언하고 시작 지점에서 `resolve()` 로 답을 받는다(원본/마스크/치환/이탈/금지 — **조용한 폴백 없음**, 미기입은 거부 + `action_refused`). 첫 행 `crouch`: E 상체 마스크 · Space 반동 점프(즉시 기립 → 0.1 s 뒤 6.0 m/s, 통로 안 거부 + `Hit_Chest`) · 계단 0.25. 완결성 게이트가 애드온의 모든 스탠스 파일 × 액션 모듈 셀을 검사. 카메라 3인칭 피벗 Y 스무딩 0.18 s ([ADR-023](motion-lab-adr-023-stance-layer-action-matrix))
+- FR-ML-101(P2) 프리셋 씬 — `player_explorer.tscn`(Interaction → Crouch) · `player_platformer.tscn`(Jump → Crouch): `player_basic.tscn` 상속 + `Modules` 자식 순서만, 코드·번들 0([ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 결정 3 첫 실체, 애드온 v0.4.0). 계약·골든패스 `test_presets`(게이트 19번째), 셀은 `test_stance_matrix` 자동 집계
 
 자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
 

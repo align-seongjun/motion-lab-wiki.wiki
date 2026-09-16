@@ -34,7 +34,8 @@ Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   ├─ ctx.stance = StanceLayer  (core, 항상 — ADR-023: bb.applied_stance·Stance Transition·캡슐·눈높이의 유일한 writer,
   │                             stances/unarmed.tres 를 build() 전에 등록; 액션 정책 resolve/param)
   └─ Modules (Node)
-       ├─ LocomotionModule     (basic 프리셋 — player_basic.tscn 에 유일)
+       ├─ LocomotionModule     (basic 프리셋 — player_basic.tscn 에 유일; 프리셋 씬 player_explorer(Interaction→Crouch) ·
+       │                         player_platformer(Jump→Crouch) 은 이 씬을 상속해 아래 모듈을 붙인 것, FR-ML-101)
        ├─ InteractionModule    (액션 모듈 UPPER, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
        ├─ StepUpModule         (액션 모듈 NONE, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
        ├─ JumpModule           (액션 모듈 FULL, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
@@ -118,7 +119,8 @@ Space + 접지/코요테 창 → `velocity.y`, 락아웃, `bb.airborne`, `Jump_S
   opt-in 모듈 — 계단·연석은 `StepUpModule`([ADR-018](motion-lab-adr-018-step-up-module-vertical-only)),
   점프·낙하는 `JumpModule`([ADR-019](motion-lab-adr-019-jump-module-airborne-state)), 크라우치는
   `CrouchModule`([ADR-020](motion-lab-adr-020-crouch-stance-override)), 나머지
-  수직 이동(파쿠르·수영)은 미포팅. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn`, 검증 씬
+  수직 이동(파쿠르·수영)은 미포팅. 배포 씬 `addons/motion_lab/scenes/player_basic.tscn` + 프리셋
+  `player_explorer.tscn` · `player_platformer.tscn`(basic 상속, [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 결정 3), 검증 씬
   `scenes/training_basic.tscn`([ADR-011](motion-lab-adr-011-basic-tier-ship-legacy-archive)) +
   `scenes/training_step_up.tscn`(step-up 레인) + `scenes/training_jump.tscn`(점프 레인) + `scenes/training_crouch.tscn`(통로 3개) — 모듈
   검증 씬은 basic + 그 모듈만([가이드라인](motion-lab-guide-module-scenes)), 공용 HUD

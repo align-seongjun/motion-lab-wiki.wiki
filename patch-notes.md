@@ -5,6 +5,17 @@
 > 릴리스마다 **소비자가 체감하는 변경**만 Added / Changed / Fixed 로 한 줄씩. "왜/어떻게"는 [진행 상태](progress)·ADR·커밋이 정본.
 > 반입·갱신 명령은 애드온 `README.md` "재사용 방식" 절. QA 체크리스트는 [qa-index](qa-index)에 릴리스마다 짝으로.
 
+## v0.4.0 — (릴리스 대기)
+
+[ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 결정 3 "프리셋 = 씬" 의 첫 실체. 새 씬 2개뿐, breaking 없음 — `git subtree pull --prefix=addons/motion_lab motion-lab-addon v0.4.0 --squash`.
+
+### Added
+- **프리셋 씬 2개** `scenes/player_explorer.tscn`(`player_basic` 상속 + `Modules/InteractionModule → CrouchModule` — E 상호작용 + C 크라우치, 앉은 채 E 는 상체 마스크) · `scenes/player_platformer.tscn`(`Modules/JumpModule → CrouchModule` — Space 점프 + C 크라우치, 앉은 채 Space 는 반동 점프·천장 아래선 거부). 코드·번들 추가 없음 — 모듈이 자기 번들을 싣는다. 노드를 빼거나 basic 에 직접 붙여 자기 조합을 만드는 건 그대로
+- README "씬" 표에 두 프리셋 행 + 프리셋 절
+
+### Changed
+- 없음(기존 씬·API 불변)
+
 ## v0.3.0 — 2026-09-16
 
 **Breaking.** [ADR-023](motion-lab-adr-023-stance-layer-action-matrix) 스탠스 레이어 — 스탠스는 데이터(`stances/*.tres`), 액션은 선언, 조합은 매트릭스. `git subtree pull --prefix=addons/motion_lab motion-lab-addon v0.3.0 --squash` 뒤 아래 Changed 를 확인한다.
