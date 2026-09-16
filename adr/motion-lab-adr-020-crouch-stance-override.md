@@ -6,6 +6,10 @@
 > [#144](https://github.com/align-seongjun/motion-lab-godot/issues/144)~[#151](https://github.com/align-seongjun/motion-lab-godot/issues/151),
 > blender [#15](https://github.com/align-seongjun/motion-lab-blender/issues/15)). 육안 통과(#151 피드백 2건 반영 —
 > 아래 "구현 중 개정"), FR-ML-039.
+> [ADR-023](motion-lab-adr-023-stance-layer-action-matrix)(2026-09-16)로 개정: 결정 1(writer)·4(천장 검사·캡슐·눈높이)의 **효과 적용**이 `CrouchModule` 에서 core
+> `StanceLayer` 로 이관(모듈은 키 → `ctx.stance.request()` 만), `crouch_height` export → `crouch.tres.capsule_height`,
+> 결정 5 의 "숙인 채 Space → 캡슐 1.2 로 뛰는 크라우치 점프" 는 **폐기** — 반동 점프(이탈 액션: 그 프레임 기립 →
+> 0.1 s 뒤 6.0 m/s 이륙, 통로 안이면 거부 + `Hit_Chest`). 결정 2(등록형 STANCES)는 리소스 레지스트리로 유지.
 > 개정 대상: [Phase 10 계획](motion-lab-plan-phase-10) M3 절(크라우치를 첫 항목으로 분리)과
 > seam 표 두 행 — `PlayerInputRouter`(크라우치는 안 세움 → 슬라이드 때 재판단),
 > `AnimSet.STANCES` 데이터 주도화(스탠스 착수 직전 → **여기서** 등록형으로 갚음).

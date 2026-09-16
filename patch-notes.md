@@ -5,6 +5,33 @@
 > 릴리스마다 **소비자가 체감하는 변경**만 Added / Changed / Fixed 로 한 줄씩. "왜/어떻게"는 [진행 상태](progress)·ADR·커밋이 정본.
 > 반입·갱신 명령은 애드온 `README.md` "재사용 방식" 절. QA 체크리스트는 [qa-index](qa-index)에 릴리스마다 짝으로.
 
+## v0.3.0 — (릴리스 대기, 2026-09-16 구현)
+
+**Breaking.** [ADR-023](motion-lab-adr-023-stance-layer-action-matrix) 스탠스 레이어 — 스탠스는 데이터(`stances/*.tres`), 액션은 선언, 조합은 매트릭스. `git subtree pull --prefix=addons/motion_lab motion-lab-addon v0.3.0 --squash` 뒤 아래 Changed 를 확인한다.
+
+### Added
+- **스탠스 레이어** `ctx.stance`(`core/stance_layer.gd`) — basic 에도 항상 있다. `register` / `can_request` / `request`(천장 검사 포함, 캡슐·눈높이·`Stance` Transition·`bb.applied_stance` 를 한 프레임에) + 시그널 `changed` / `refused` / `action_refused(action, reason)`
+- **`Stance` 리소스**(`core/stance.gd`) + `stances/unarmed.tres` · `stances/crouch.tres` — 스탠스 하나의 모습(gaits/strafe/diagonals)·캡슐 높이·액션 정책(`upper_body_actions` · `full_body_actions` · `forbidden_actions` · `exit_actions` · `params`)이 파일 하나. 새 스탠스(prone 등)는 `.tres` + writer 모듈 하나로 들어온다
+- **스탠스 × 액션 매트릭스** — 액션 모듈이 `ctx.stance.resolve(ACTION, BODY, clips)` 로 답을 받는다: 원본 / 상체 마스크 / 치환 / 이탈 / 거부. 셀이 비어 있으면 액션이 **시작되지 않고** `action_refused` 가 난다(조용한 폴백 없음)
+- **상체 마스크** — 앉은 채 E: 골반·다리는 `Crouch_Idle` 그대로, 상체만 `Interact`(`ActionAnim.play(anim, mask)`, 첫 `spine*` 본 서브트리 filter)
+- **반동 점프** — 앉은 채 Space: 그 프레임 기립 → 0.1 s 뒤 6.0 m/s 이륙(정점 1.84 m, 보통 1.08) → 착지 후 선 채(`crouch.tres` `return_to_stance` 로 다시 숙이게 바꿀 수 있음). 통로 안(기립 불가)이면 거부 + `crouch/Hit_Chest` 상체 반응
+- 앉은 채 계단 — `StepUpModule` 상한이 `crouch.tres` `params.step_up.max_step_height` 0.25 (연석은 넘고 턱은 막힘)
+- `CameraRig.follow_y_smoothing`(0.18 s) — 3인칭 피벗 Y 가 몸을 지수 추종해 착지가 순간 정지 대신 한 번의 감속이 된다. 0 이면 종전
+- `ActionAnim.stop_at(at, fade)` · `.masked` · `AnimSet.upper_body_paths()` · `PlayerModule.Body` enum · `action_clips()`
+- `crouch.glb` 에 `Hit_Chest` 추가(3클립)
+
+### Changed (breaking)
+- **`CrouchModule.crouch_height` export 제거** → `stances/crouch.tres` 의 `capsule_height`(`stance` export 로 리소스를 갈아끼운다). 모듈은 이제 키 → `ctx.stance.request()` 만 하는 스탠스 writer — `crouched` / `stood_up` / `stand_refused` / `set_crouching` / `is_crouching` / `is_stand_blocked` 는 그대로
+- **숙인 채 Space 의 의미** — 종전 "캡슐 1.2 로 뛰는 크라우치 점프(착지해도 숙인 채)" 는 **폐기**, 반동 점프로 대체(위 Added)
+- `AnimSet.STANCES` 가 코드 상수가 아니라 리소스 레지스트리 — `AnimSet.ensure_stance(tree, player, def: Stance)`(종전 `(tree, player, name, dict)`), `AnimSet.register_stance(def)`, `AnimSet.BASE`. `AnimSet.build()` 전에 base 가 등록돼 있어야 한다(host 가 한다)
+- `StanceLayer` 생성자가 host `ctx` 를 받는다(내부)
+- **`CameraRig.eye_offset_speed` 기본 3.0 → 1.2**, `follow_y_smoothing` 0.18 이 **basic 에도** 적용 — 모듈 없는 보통 점프의 착지 느낌이 바뀐다(순간 정지 → 감속). 종전으로 두려면 `follow_y_smoothing = 0`, `eye_offset_speed = 3.0`
+- `JumpModule.jump()` / `InteractionModule.interact()` 가 스탠스가 거부하면 `false` 를 돌려준다(종전엔 Locomotion 이면 항상 시작)
+- 격리 테스트 허용 목록에 `Stance` · `StanceLayer`(core 클래스)
+
+### Fixed
+- (없음 — 기능 변경만)
+
 ## v0.2.0 — 2026-09-15
 
 **Breaking.** `git subtree pull --prefix=addons/motion_lab motion-lab-addon v0.2.0 --squash` 뒤 아래 참조를 고친다. 기능 변화 없음 — [ADR-022](motion-lab-adr-022-drop-tier-bundle-module-preset) 용어 정정.

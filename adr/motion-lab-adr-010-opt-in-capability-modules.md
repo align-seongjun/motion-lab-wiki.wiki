@@ -1,7 +1,9 @@
 # ADR-010: 플레이어 이동 능력을 opt-in 모듈 레이어로 분해 + `motion_lab` 애드온 추출 (ADR-008 대체)
 
 > 최초 작성일: 2026-09-08
-> 상태: Accepted
+> 상태: Accepted — [ADR-023](motion-lab-adr-023-stance-layer-action-matrix)(2026-09-16)로 개정: "능력 모듈" 은 **액션 모듈**(종류만 선언, 스탠스 이름 모름)과
+> **스탠스 writer**(자기 `.tres` 를 core 스탠스 레이어에 등록)의 두 분류가 되고, 스탠스 정의는 코드가 아니라
+> `stances/*.tres` 다. 모듈의 opt-in 규약 자체는 그대로.
 >
 > [ADR-008](motion-lab-adr-008-player-state-machine)을 대체(Superseded)한다. ADR-008이 도입한
 > 이동모드 FSM + 재생 컴포넌트 분해 자체는 이 ADR의 모듈 *안에서* 그대로 존속한다 —

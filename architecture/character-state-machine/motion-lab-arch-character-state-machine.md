@@ -31,19 +31,34 @@
 ```
 Player (CharacterBody3D, addons/motion_lab/core/player_host.gd)
   ├─ Mannequin · AnimationPlayer · AnimationTree · CamPivot(CameraRig)
+  ├─ ctx.stance = StanceLayer  (core, 항상 — ADR-023: bb.applied_stance·Stance Transition·캡슐·눈높이의 유일한 writer,
+  │                             stances/unarmed.tres 를 build() 전에 등록; 액션 정책 resolve/param)
   └─ Modules (Node)
        ├─ LocomotionModule     (basic 프리셋 — player_basic.tscn 에 유일)
-       ├─ InteractionModule    (opt-in, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
-       ├─ StepUpModule         (opt-in, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
-       ├─ JumpModule           (opt-in, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
-       └─ CrouchModule         (opt-in, ADR-020 Phase 10 M3-I — training_crouch.tscn 이 붙인다, 상태 없음 · crouch 스탠스 등록)
+       ├─ InteractionModule    (액션 모듈 UPPER, ADR-017 Phase 12 — 검증 씬·소비자가 붙인다)
+       ├─ StepUpModule         (액션 모듈 NONE, ADR-018 Phase 10 M1 — training_step_up.tscn 이 붙인다)
+       ├─ JumpModule           (액션 모듈 FULL, ADR-019 Phase 10 M2 — training_jump.tscn 이 붙인다, Airborne 상태 등록)
+       └─ CrouchModule         (스탠스 writer, ADR-020·023 Phase 10 M3-I — training_crouch.tscn 이 붙인다, 상태 없음 · crouch.tres 등록)
 
    ParkourModule / SwimModule / StanceModule / CombatModule / EmoteModule
    는 ADR-011로 on-demand 포팅 대상(현재 미존재).
 ```
 
-**`InteractionModule`**([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical)) — E(`interact`)
-→ `Interaction` 상태(`states/interaction_state.gd`, class_name 없음): `ctx.anim.play("interaction/Interact")`,
+**스탠스 레이어**([ADR-023](motion-lab-adr-023-stance-layer-action-matrix)) — 모듈은 두 분류다: **액션 모듈**(Interaction · Jump · StepUp)은 `const ACTION`/
+`const BODY`(`PlayerModule.Body.UPPER/FULL/NONE`)와 `action_clips()` 만 선언하고 스탠스 이름을 코드 어디에도 쓰지
+않는다 — 액션 시작 지점에서 `var r := ctx.stance.resolve(ACTION, BODY, action_clips()); if not r.ok: return false`
+한 줄로 답(원본/마스크/치환/이탈+`delay`/거부)을 받는다. **스탠스 writer**(Crouch)는 자기 `Stance` 리소스
+(`stances/crouch.tres` — 모습·캡슐·액션 정책·수치 한 파일)를 `ctx.stance.register()` 하고 키 이벤트를
+`ctx.stance.request(name)` 로 옮긴다. 레이어(`core/stance_layer.gd`)가 `bb.applied_stance` · `Stance` Transition ·
+캡슐 복제본 · `CameraRig.eye_offset` 을 한 프레임에 바꾸고, 더 높은 캡슐로 갈 때만 천장 프로브(가장자리
+밀어내기 포함)를 본다. `AnimSet.STANCES` 는 이제 리소스에서 채우는 런타임 레지스트리(`unarmed.tres` 는
+host 가 `build()` 전에). 정책 답은 `cell()`(순수) — `test_stance_matrix` 가 애드온의 모든 스탠스 파일 × 액션
+모듈 셀을 훑어 `unspecified` 를 잡는다. 이탈 액션(`exit_actions`, 첫 셀 `crouch × jump` 반동 점프)은
+`resolve()` 가 `request(BASE)` 를 하고 `delay` 를 답하며, 모듈이 끝(착지)에 `action_ended()` 를 부르면
+`return_to_stance` 정책이 돈다. 이탈 중 `param()` 은 빠져나온 행(6.0 m/s 는 crouch 행의 수치).
+
+**`InteractionModule`**([ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical), 액션 모듈 `UPPER`) — E(`interact`)
+→ `resolve()` → `Interaction` 상태(`states/interaction_state.gd`, class_name 없음): `ctx.anim.play(r.clips[0], …, r.mask)`(숙인 채면 상체 마스크),
 매 프레임 중력·감속·`move_and_slide` 만 하고 입력을 안 읽으며, 클립이 끝나면 `&"Locomotion"`.
 `setup()` 이 `AnimSet.ensure_action_slot()` + `interaction.glb` 라이브러리 등록 + `ctx.anim`(`ActionAnim`,
 없을 때만 생성·생성자만 `tick`) + 상태 등록을 한다. 게임 훅은 `interacted` 시그널과 `interact() -> bool`

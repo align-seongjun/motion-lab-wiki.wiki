@@ -32,8 +32,10 @@ motion-lab은 아직 장르·플랫폼이 정해지지 않은 미래 3D 게임�
 - FR-ML-035(P1) 1인칭에서 자기 몸 처리 2모드(`HIDE_BODY`/`HIDE_HEAD`)
 - FR-ML-036(P1) 계단·연석 걸어 넘기 — opt-in `StepUpModule`: 수직만 부드럽게, 수평 Locomotion 불변, 상태 없음, 닿기 전 선행 감지([ADR-018](motion-lab-adr-018-step-up-module-vertical-only))
 - FR-ML-037(P1) 점프·낙하·착지 — opt-in `JumpModule` + `Airborne` 상태: Space 이륙(코요테 0.2 s·락아웃), 걸어나감 낙하(발밑 `fall_probe` 안 바닥이면 낙하 아님), 가속 조향(`air_accel`, 상한 `max(이륙 속력, walk)`), 정지 착지 클립/이동 착지 즉시 복귀([ADR-019](motion-lab-adr-019-jump-module-airborne-state))
-- FR-ML-039(P1) 크라우치 — opt-in `CrouchModule`, 스탠스 오버라이드(FSM 상태 없음): C 토글/홀드로 `Loco_crouch`(`Crouch_Idle`/`Crouch_Walk`, walk 1.6 클램프) + 캡슐 1.8→1.2 + 리그 눈높이 −0.6, 천장 프로브가 막히면 기립 거부(키 이벤트에만 시도, 자동 기립 없음, 가장자리는 절반 이상 벗어났으면 밀려나며 기립), 공중·상호작용 중 무시, 숙인 채 점프 유지 ([ADR-020](motion-lab-adr-020-crouch-stance-override))
+- FR-ML-039(P1) 크라우치 — opt-in `CrouchModule` = **스탠스 writer**(FSM 상태 없음): C 토글/홀드 → `ctx.stance.request()`; 모습·캡슐 1.2·눈높이 −0.6·액션 정책은 `stances/crouch.tres`, 천장 프로브가 막히면 기립 거부(키 이벤트에만 시도, 자동 기립 없음, 가장자리는 절반 이상 벗어났으면 밀려나며 기립)는 레이어가, 공중·상호작용 중 무시는 모듈이. 숙인 채 Space 는 FR-ML-100 의 이탈 셀(반동 점프) ([ADR-020](motion-lab-adr-020-crouch-stance-override) → [ADR-023](motion-lab-adr-023-stance-layer-action-matrix) 개정)
 - FR-ML-038(P1) basic 카메라 조작 2종 — 카메라 정렬(MMB, 글라이드) · 홀드 조향(RMB, 유효 facing 만 `CAMERA`, authoring 값 불변). [ADR-015] 결정 2 위의 런타임 모듈레이션, 액션 비우면 끔 ([#141](https://github.com/align-seongjun/motion-lab-godot/issues/141))
+
+- FR-ML-100(P1) 스탠스 × 액션 매트릭스 — core **스탠스 레이어**(`ctx.stance`, basic 에도) + `Stance` 리소스(스탠스당 `.tres`: 모습·캡슐·액션 정책·수치)가 스탠스 전환의 유일한 writer 이고, 액션 모듈은 종류(`Body.UPPER/FULL/NONE`)만 선언하고 시작 지점에서 `resolve()` 로 답을 받는다(원본/마스크/치환/이탈/금지 — **조용한 폴백 없음**, 미기입은 거부 + `action_refused`). 첫 행 `crouch`: E 상체 마스크 · Space 반동 점프(즉시 기립 → 0.1 s 뒤 6.0 m/s, 통로 안 거부 + `Hit_Chest`) · 계단 0.25. 완결성 게이트가 애드온의 모든 스탠스 파일 × 액션 모듈 셀을 검사. 카메라 3인칭 피벗 Y 스무딩 0.18 s ([ADR-023](motion-lab-adr-023-stance-layer-action-matrix))
 
 자세히: [motion-lab-req-locomotion-system](motion-lab-req-locomotion-system)
 

@@ -33,7 +33,7 @@ seam 2개를 함께 갚아야 한다).
 | `ActionAnim` + `AnimationTree` Action/OneShot 서브트리 | ~~#76으로 제거~~ → **[ADR-017] Phase 12 가 최소형으로 개방**(단일 슬롯, `ensure_action_slot`) | ~~점프~~ → **상호작용**(필요분만) — 점프는 hold 루프·크로스페이드를 **확장** | `jump-start/air/land`은 BlendSpace 밖 단발 클립 |
 | ~~`LeaveGroundRouter` + `bb.airborne`/`air_time`/`jump_lock`~~ → **[ADR-019](motion-lab-adr-019-jump-module-airborne-state) `bb.airborne` 1필드 + `Airborne` 상태**(라우터 없음 — 훅 순서 = 우선권, `air_time`/`jump_lock` 은 모듈 사설) | #76으로 제거 → M2 에서 개방 | **점프** | 파쿠르·수영은 훅 순서로 앞에 서고, 그래도 안 풀리면 그때 라우터([ADR-019] 번복 조건) |
 | `PlayerInputRouter` (자유 입력 사다리) | #76으로 제거 — **[ADR-020](motion-lab-adr-020-crouch-stance-override) 결정 3: 크라우치도 안 세움**(자식 순서 + `current_name` 게이트) | ~~크라우치~~ → **슬라이드**(sprint 중 `C` 충돌이 생기는 첫 모듈) | 프레임당 "한 동작" early-return 규약 |
-| `AnimSet.STANCES` 데이터 주도화 | ~~`const` 고정~~ → **[ADR-020] 결정 2 로 등록형**(`ensure_stance()` 멱등 + 첫 등록이 `Stance` Transition 생성) | ~~스탠스~~ → **크라우치**(두 번째 stance 가 먼저 왔다) | 스탠스 모듈은 같은 함수를 12번 부른다 |
+| `AnimSet.STANCES` 데이터 주도화 | ~~`const` 고정~~ → ~~[ADR-020] 결정 2 로 등록형~~ → **[ADR-023](motion-lab-adr-023-stance-layer-action-matrix) 로 리소스 레지스트리**(`stances/*.tres` `Stance` Resource + core `StanceLayer` 가 유일한 writer, 액션 정책 `resolve()` 포함) | ~~스탠스~~ → **크라우치**(두 번째 stance 가 먼저 왔다) → 레이어는 ADR-023 이 상환 | 새 스탠스(prone 등) = `.tres` + writer 모듈 하나. 12스탠스 `StanceModule` 인계 규약은 더 필요 없다 |
 | 물 감지 `bb.in_water` | 레거시에선 `ZoneInteractor` 소유 | **수영** | 마이크로 water sensor 분리 선행([ADR-010] 트레이드오프에 별건으로 명시) |
 | `ZoneManifest` + 세트장 | [ADR-013](motion-lab-adr-013-retire-legacy-archive)로 트리에서 제거 — **[ADR-017]로 포팅 안 함 확정** | ~~구역 상호작용~~ (상호작용은 구역 없이 Phase 12 로 감) | 되살리려면 새 ADR |
 
@@ -47,7 +47,7 @@ seam 2개를 함께 갚아야 한다).
 | 지형 오르기(step-up) | 중 | 중 — [ADR-018](motion-lab-adr-018-step-up-module-vertical-only) `StepUpModule`, 상태 없이 수직 속도만 주입 | `bb.move_wish` 1필드(writer LocomotionState) | **없음** — Locomotion 블렌드 그대로(`climbup-1m` 은 파쿠르로) | `_try_step_up` 감지 5조건 재사용, 순간이동 한 줄만 교체 |
 | 점프 | 낮 | 중~높 — [ADR-019](motion-lab-adr-019-jump-module-airborne-state) `JumpModule` + `Airborne` 상태, seam 2개 상환(Action 은 확장분만) | ActionAnim 확장(hold·next·2슬롯 xfade), `bb.airborne`, `Airborne` 상태 | `Jump_Start`/`Jump_air`/`Jump_Land` (`jump.glb`) | `states/airborne_state.gd` 82줄 — 조향·물·닌자·구역 결합은 뗌 |
 | 가속·모멘텀(enhanced movement) | 낮 | 낮 — 신규, seam 0 | 없음 | 기존 BlendSpace | 없음(신규) |
-| 크라우치 | 낮 | 낮~중 — [ADR-020](motion-lab-adr-020-crouch-stance-override) `CrouchModule`, 상태 없이 스탠스 오버라이드 + 콜라이더 수축/천장 검사 | ~~입력 라우터~~ → `bb.applied_stance` writer + `STANCES` 등록형 | `crouch-idle`/`crouch-walk` (`crouch.glb`) | `_free_input` 의 `C` 분기 + `_apply_stance` 규약 |
+| 크라우치 | 낮 | 낮~중 — [ADR-020](motion-lab-adr-020-crouch-stance-override) `CrouchModule`, 상태 없이 스탠스 오버라이드 + 콜라이더 수축/천장 검사 → [ADR-023](motion-lab-adr-023-stance-layer-action-matrix) 로 효과 적용은 `StanceLayer`, 모듈은 writer | ~~입력 라우터~~ → `bb.applied_stance` writer + `STANCES` 등록형 | `crouch-idle`/`crouch-walk` (`crouch.glb`) | `_free_input` 의 `C` 분기 + `_apply_stance` 규약 |
 | 슬라이드 | 중 | 중 | 입력 라우터, Action | `slide-start`/`slide`/`slide-exit` | `states/slide_state.gd` 61줄 |
 | 수영 | 중 | 중~높 | 물 감지 마이크로 모듈, 부력 | `swim-fwd`/`swim-idle` | 부력 분기(locomotion/airborne) |
 | 파쿠르(mantle/vault/hang) | 높 | 높 — 부채꼴 레이, 점프키 우선권 | leave-ground(점프 뒤) | `climbup-1m`(지형 오르기에서 이관, [ADR-018]), `ledge-hang`(m2m) | `ledge_sensor.gd` 121 + `climb_state` 80 + `hang_state` 58 |

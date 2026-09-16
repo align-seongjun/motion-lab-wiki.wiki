@@ -25,6 +25,6 @@
 
 ## 모듈 검증 씬
 - 모듈마다 검증 씬 하나(`scenes/training_<모듈>.tscn`), `Player/Modules` 는 **basic + 그 모듈만**. 지형은 basic 이 다닐 수 있게(덱 진입은 계단이 아니라 경사로) — baseline 비교가 성립하도록.
-- 모듈 조합은 이 씬들에서 보지 않는다 — 경계 조건은 헤드리스 단언이 고정하고, 눈으로 보는 조합은 별도 복합 검증 씬(백로그).
+- 모듈 조합은 이 씬들에서 보지 않는다 — 경계 조건은 헤드리스 단언이 고정하고, 눈으로 보는 조합은 복합 검증 씬 `scenes/training_combined.tscn`(액션 모듈 전부 + Crouch, 스탠스 × 액션 매트릭스 육안 — [#133](https://github.com/align-seongjun/motion-lab-godot/issues/133), [ADR-023](motion-lab-adr-023-stance-layer-action-matrix)).
 
 자세히: [motion-lab-guide-module-scenes](motion-lab-guide-module-scenes)

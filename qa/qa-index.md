@@ -4,5 +4,6 @@
 
 | 기능 | 최신 파일 | 완료일 |
 |------|----------|--------|
+| motion_lab 애드온 v0.3.0(breaking — 스탠스 레이어 ADR-023: `crouch.tres`·상체 마스크·반동 점프·카메라 Y 스무딩) | [motion-lab-qa-v0.3.0](motion-lab-qa-v0.3.0) | 2026-09-16 작성, 릴리스·검증 대기 |
 | motion_lab 애드온 v0.2.0(breaking 개명 — `basic.glb` → `locomotion.glb`, tier 폐기) | [motion-lab-qa-v0.2.0](motion-lab-qa-v0.2.0) | 2026-09-15 작성, 검증 대기 |
 | motion_lab 애드온 v0.1.0(첫 릴리스 — basic + 모듈 4종) | [motion-lab-qa-v0.1.0](motion-lab-qa-v0.1.0) | 2026-09-12 작성, 검증 대기 |

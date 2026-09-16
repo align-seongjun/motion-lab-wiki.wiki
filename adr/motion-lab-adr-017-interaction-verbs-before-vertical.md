@@ -2,6 +2,9 @@
 
 > 최초 작성일: 2026-09-10
 > 상태: Accepted — 구현 완료 2026-09-10 (blender [#10](https://github.com/align-seongjun/motion-lab-blender/issues/10), godot [#114](https://github.com/align-seongjun/motion-lab-godot/issues/114)~[#121](https://github.com/align-seongjun/motion-lab-godot/issues/121), [Phase 12 계획](motion-lab-plan-phase-12)). 육안 2조합은 PR 머지 전 사용자 확인
+> [ADR-023](motion-lab-adr-023-stance-layer-action-matrix)(2026-09-16)로 개정: 최소형 Action seam 에 **상체 마스크**(`ensure_action_slot` 이 첫 `spine*` 본 서브트리를
+> OneShot filter 로 등록, `ActionAnim.play(anim, mask)`)가 붙고, `interact()` 는 `ctx.stance.resolve()` 의 답(마스크 여부)으로
+> 시작한다 — 앉은 채 E 는 상체만 재생.
 > 개정 대상: [Phase 10 계획](motion-lab-plan-phase-10)의 착수 순서(M1 수직 이동이 다음)와
 > seam 부채 표의 두 행 — `ActionAnim` 최초 부담자(점프 → 이 모듈), `ZoneManifest` + 세트장
 > (구역 상호작용의 전제 → 포팅 안 함). 요구사항 FR-ML-060~062(구역 기반)는 Phase 12 마감 때

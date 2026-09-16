@@ -3,7 +3,13 @@
 > 최초 작성일: 2026-09-15
 > 상태: **Accepted** 2026-09-16 — 결정 1~8 은 2026-09-15 합의, 스파이크 S1(상체 마스크 성립)·S2′(반동 점프
 > 플레이그라운드)로 결정 9 를 채우고 결정 5 에 네 번째 답 **이탈**(액션이 스탠스를 빠져나감)과 결정 11(카메라)
-> 을 추가. 구현은 애드온 **v0.3.0**(breaking).
+> 을 추가. 구현은 애드온 **v0.3.0**(breaking) — **구현 2026-09-16** godot `feat/stance-layer`(마일스톤 19
+> T1~T8 [#164](https://github.com/align-seongjun/motion-lab-godot/issues/164)~[#171](https://github.com/align-seongjun/motion-lab-godot/issues/171),
+> 게이트 15 → **18종**) + blender [#21](https://github.com/align-seongjun/motion-lab-blender/issues/21)(`crouch` 번들에 `Hit_Chest`);
+> 육안([#133](https://github.com/align-seongjun/motion-lab-godot/issues/133) `training_combined.tscn`)·PR 머지·릴리스 대기.
+> 구현 중 결정 8 을 한 단계 넓혔다 — 게이트는 씬뿐 아니라 **애드온이 싣는 스탠스 파일 × 액션 모듈 전부**를 훑는다
+> (프리셋 씬이 아직 없어 씬 기준만으로는 비고, 애드온은 모듈을 전부 실으므로 소비자가 어떤 조합을 만들어도 셀이
+> 있어야 한다). 결정 2 표의 "착지 후 자세 export" 는 두지 않았다 — `return_to_stance` 는 `crouch.tres` 한 곳.
 > 개정 대상(결정은 유지, 경계만 이동): [ADR-010](motion-lab-adr-010-opt-in-capability-modules) "능력 모듈" →
 > 액션 모듈 + 스탠스 writer 의 두 분류; [ADR-017](motion-lab-adr-017-interaction-verbs-before-vertical) 최소형
 > Action seam 에 상체 마스크 추가; [ADR-020](motion-lab-adr-020-crouch-stance-override) 결정 1(writer)·4(천장
